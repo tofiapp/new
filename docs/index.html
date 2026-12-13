@@ -544,6 +544,20 @@ body::before{
 .mt .sh.tri.hollow::after{background:var(--card)}
 .mt.last{border-color:var(--acc); border-bottom-color:var(--acc); background:var(--card); box-shadow:0 0 0 2px var(--acc)}
 #rmMine{border-top:3px solid var(--bone); background:var(--black); padding:12px 4px calc(10px + env(safe-area-inset-bottom))}
+#rmApp.cast #rmMine{padding-top:30px}
+.rmbw{position:relative; display:inline-flex}
+.rmbg{position:absolute; left:0; right:0; bottom:100%; margin-bottom:3px; font-style:normal; font-weight:900; text-align:center;
+  font-size:clamp(9px,1.6vw,13px); line-height:1; color:var(--bone); white-space:nowrap; pointer-events:none}
+.rmbg s{text-decoration:none; color:var(--grey); margin-left:3px; font-size:.82em}
+.rmbg.top{color:var(--black); background:var(--acc); padding:2px 0}
+.rmbg.top s{color:var(--black)}
+.rmbg.bad{color:var(--grey)}
+.rmst{font-style:normal; font-size:9px; font-weight:900; letter-spacing:.1em; color:var(--grey); white-space:nowrap}
+.rmst b{color:var(--acc); font-size:1.25em}
+.rmst2{margin-top:2px}
+.rmcard .rmst{display:block}
+.rmoh{display:flex; flex-wrap:wrap; gap:2px; margin:6px 0 4px; padding-bottom:6px; border-bottom:2px dashed var(--line)}
+.rmdraw{font-style:normal; color:var(--grey)}
 #rmTip{border-top:3px solid var(--bone); background:var(--bone); color:var(--black);
   padding:6px 10px; display:flex; align-items:center; gap:10px; height:84px; flex:0 0 84px; overflow:hidden}
 #rmTip.off{display:none}
@@ -670,6 +684,15 @@ body::before{
   #rmTip .tx{font-size:clamp(12px,.85vw,17px)} #rmTip .tx small{font-size:clamp(10px,.66vw,14px)} #rmTip .tk{font-size:clamp(9px,.6vw,12px)}
   #rmCtl.flow{flex-basis:clamp(96px,11vh,150px); height:clamp(96px,11vh,150px)} #rmCtl.flow #rmTip .tx{max-height:none}
   #rmActs button{font-size:clamp(11px,.8vw,16px)}
+  #rmTable .rmst{font-size:clamp(9px,.7vw,14px)}
+  /* počítač: stůl, pod ním ruka, úplně dole pevný pruh rádce */
+  #rmTW{display:contents}
+  #rmStage>#rmTW>#rmTable, #rmTable{order:1}
+  #rmMine{order:2}
+  #rmCtl, #rmCtl.show, #rmCtl.flow{order:3; position:static; display:flex; flex:0 0 clamp(104px,12vh,150px); height:clamp(104px,12vh,150px);
+    border:0; border-top:3px solid var(--bone); box-shadow:none; margin:0}
+  #rmCtl #rmTip{min-height:0}
+  #rmMine{border-top:3px solid var(--bone)}
   #rmTable .rmh b{font-size:clamp(11px,.85vw,17px)} #rmTable .rmh>i{font-size:clamp(8.5px,.62vw,12px)}
   .rmmid i{font-size:clamp(10px,.7vw,14px)} .rmmid b{font-size:clamp(12px,.95vw,20px)}
   #rmTip{justify-content:center}
@@ -946,6 +969,8 @@ body::before{
     <span class="rmseg" id="rmLaySeg"><button data-lay="kompas">KOMPAS</button><button data-lay="stul">STŮL</button><button data-lay="seznam">SEZNAM</button></span></span></div>
   <div class="opt" style="cursor:default"><span class="code">FA</span><span class="tx">MINIMUM FANŮ NA VÝHRU<small>0 = VYHRAJE JAKÁKOLI SLOŽENÁ RUKA. 1 = STAČÍ SKRYTÁ RUKA NEBO VLASTNÍ TAH. 3 = JAKO V HONGKONGU, JDI NA BARVU A DRAKY — ČASTO KONČÍ REMÍZOU.</small>
     <span class="rmseg" id="rmFanSeg"><button data-f="0">0</button><button data-f="1">1 FAN</button><button data-f="3">3 FANY</button></span></span></div>
+  <div class="opt" style="cursor:default"><span class="code">TV</span><span class="tx">PŘENOS (UČENÍ)<small>JAKO V PŘENOSECH POKERU: ODKRYTÉ RUCE SOUPEŘŮ, KOLIK KOMU CHYBÍ, ŠANCE NA VÝHRU A NAD TVÝMI DLAŽDICEMI, CO UDĚLÁ KTERÝ ODHOZ.</small>
+    <span class="rmseg" id="rmCastSeg"><button data-c="0">VYP</button><button data-c="1">ZAP</button></span></span></div>
   <button class="opt" id="rmTradB"><span class="code">ZN</span><span class="tx">DLAŽDICE: <span id="rmTradS"></span><small>ČÍNSKÉ ZNAKY, NEBO JEDNODUCHÉ BETONOVÉ ZNAČKY</small></span></button>
   <button class="opt" id="rmAdvB"><span class="code">RA</span><span class="tx">RÁDCE: <span id="rmAdvS"></span><small>ZAPNUTÝ RADÍ KAŽDÝ TAH. VYPNUTÝ: NAHOŘE MÁŠ TLAČÍTKO ? S JEDNOU NÁPOVĚDOU ZA KOLO A PRUH S RADOU SE UKÁŽE, JEN KDYŽ HO CHCEŠ.</small></span></button>
   <button class="opt" id="rmLvlB"><span class="code">AU</span><span class="tx">AUTOMATY: <span id="rmLvlS"></span><small>LEHČÍ NEBEROU ODHOZY, TĚŽŠÍ HRAJÍ NA VÝHRU</small></span></button>
@@ -3141,6 +3166,38 @@ function rmFastest(c,nm,seen){
     if(!b||u.s<b.s||(u.s===b.s&&u.live>b.live)) b=Object.assign({d},u); }
   return b;
 }
+/* ---- PŘENOS: odkryté ruce a odhad šance na výhru (vidí skutečnou zeď) ---- */
+var rmCast=false;
+try{ rmCast=localStorage.getItem("rmCast")==="1"; }catch(e){}
+function rmUkW(c,nm,wc){ const s=rmShanten(c,nm), kinds=[]; let live=0;
+  for(let x=0;x<34;x++){ if(!wc[x]) continue; c[x]++; if(rmShanten(c,nm)<s){ kinds.push(x); live+=wc[x]; } c[x]--; }
+  return {s,kinds,live}; }
+function rmCastCalc(){
+  const key=rmDecKey()+"|"+rm.hands.map(h=>h.length).join(",");
+  if(rm.castC&&rm.castC.key===key) return rm.castC;
+  const wc=rmCnt(rm.wall), U=rm.wall.length, pl=[];
+  for(let p=0;p<4;p++){
+    const h=rm.hands[p], nm=rm.melds[p].length, c=rmCnt(h);
+    let r;
+    if(h.length===14-3*nm){
+      if(rmCanWin(p,null,true)) r={s:-1,live:0};
+      else { r=null; for(let d=0;d<34;d++){ if(!c[d]) continue; c[d]--; const u=rmUkW(c,nm,wc); c[d]++;
+        if(!r||u.s<r.s||(u.s===r.s&&u.live>r.live)) r=u; } }
+    } else r=rmUkW(c,nm,wc);
+    pl.push({s:r.s,live:r.live,win:0});
+  }
+  /* pořadí líznutí od dalšího hráče; každé vlastní líznutí posune s pravděpodobností live/U (negativně binomicky) */
+  const start=(rm.turn+1)%4, F=[0,0,0,0], K=[0,0,0,0];
+  const pmf=(k,n,q)=>{ if(k<n||q<=0) return 0; let co=1; for(let i=1;i<n;i++) co=co*(k-i)/i; return co*Math.pow(q,n)*Math.pow(1-q,k-n); };
+  if(pl.some(x=>x.s<0)){ pl.forEach(x=>x.win=x.s<0?1:0); }
+  else for(let g=0;g<U;g++){ const i=(start+g)%4, k=++K[i], n=pl[i].s+1, q=Math.min(1,pl[i].live/Math.max(1,U));
+    const f=pmf(k,n,q); if(!f) continue;
+    let alive=1; for(let j=0;j<4;j++) if(j!==i) alive*=1-F[j];
+    pl[i].win+=f*alive; F[i]+=f; }
+  const draw=pl.some(x=>x.s<0)?0:F.reduce((a,x)=>a*(1-x),1);
+  rm.castC={key,pl,draw};
+  return rm.castC;
+}
 const rmPct=x=>x<.01&&x>0?"<1":String(Math.round(x*100));
 /* šance, že z U neviděných dlaždic s M „dobrými“ lízneš aspoň jednu během D líznutí */
 function rmPdraw(M,U,D){ if(M<=0||U<=0||D<=0) return 0; let q=1; for(let i=0;i<D;i++){ if(U-i<=0) break; q*=Math.max(0,(U-M-i))/(U-i); } return 1-q; }
@@ -3399,6 +3456,8 @@ function rmRender(){
           :'<i>'+(rm.last?"PRÁVĚ ODHODIL ":"NAPOSLEDY ODHODIL ")+RNAME[rm.seen.by]+'</i>'+rmT(rm.seen.k,big,rm.last?" last":"")+'<b>'+RTN(rm.seen.k)+'</b>')
       :'<i>ZATÍM NIKDO NIC NEODHODIL</i>')+(row?'':'<i>VE ZDI ZBÝVÁ '+rm.wall.length+'</i>')+'</div>';
   let html="";
+  const CB=rmCast?rmCastCalc():null; $("rmApp").classList.toggle("cast",!!CB);
+  const cst=p=>CB?'<em class="rmst">'+(CB.pl[p].s<0?"SLOŽENO":"CHYBÍ "+(CB.pl[p].s+1))+' · <b>'+rmPct(CB.pl[p].win)+' %</b></em>':"";
   /* velikost odhozených dlaždic: co největší, aby se na stůl vešlo celé kolo (až 22 odhozů na hráče);
      počítá se jen z rozměru stolu, takže se během hry nemění */
   const TB=$("rmTable"), W0=TB.clientWidth||innerWidth, H0=TB.clientHeight||400, MAXD=22, th=t=>Math.round(t*1.34)+6;
@@ -3407,8 +3466,9 @@ function rmRender(){
   if(L==="desk"||L==="seznam"){
     let dz=34, dr=26, mz=20, MIDD=90;
     if(L==="desk"){                      /* počítač: dlaždice rostou s oknem, aby se vešlo celé kolo a nezbývalo prázdno */
-      const z=fit((t,force)=>{ const sideW=4*(t+2)+28, cW=W0-2*sideW-40, n=Math.max(1,Math.floor((cW-28)/(t+2))),
-          rowH=46+Math.ceil(MAXD/n)*th(t)+14, sideH=48+Math.ceil(MAXD/4)*th(t)+Math.round(t*1.2)+20, midMin=Math.round(t*1.6)+40;
+      const z=fit((t,force)=>{ const sideW=4*(t+2)+28, cW=W0-2*sideW-40, n=Math.max(1,Math.floor((cW-28)/(t+2))), oh=Math.max(14,Math.round(t*.55)),
+          ex=CB?th(oh)+10:0, exS=CB?Math.ceil(13/Math.max(1,Math.floor((sideW-28)/(oh+2))))*th(oh)+10:0,
+          rowH=46+Math.ceil(MAXD/n)*th(t)+14+ex, sideH=48+Math.ceil(MAXD/4)*th(t)+Math.round(t*1.2)+20+exS, midMin=Math.round(t*1.6)+40;
           return (force||(cW>=W0*.3&&2*rowH+midMin+40<=H0&&sideH<=H0-20))?{sideW,rowH}:null; },84);
       dz=dr=z.t; mz=Math.max(18,Math.round(z.t*.62));
       TB.style.cssText="grid-template-columns:"+z.sideW+"px minmax(0,1fr) "+z.sideW+"px;grid-template-rows:"+z.rowH+"px minmax(0,1fr) "+z.rowH+"px";
@@ -3416,10 +3476,13 @@ function rmRender(){
     }
     if(L==="seznam"){ const z=fit((t,force)=>{ const n=Math.max(1,Math.floor((W0-18)/(t+2))), h=34+Math.ceil(MAXD/n)*th(t)+8;
         return (force||4*h<=H0)?{}:null; }); dz=dr=z.t; }
-    const blk=p=>'<div class="rmp p'+p+on(p)+'"><div class="rmh"><b>'+RNAME[p]+'</b><i>'+WN[rmWind(p)]+(p===rm.dealer?" · ROZDÁVÁ":"")+'</i>'+
-        (p?'<span class="rmbk">'+"<i></i>".repeat(rm.hands[p].length)+'</span>':"")+'<span class="rmml">'+mld(p,mz)+'</span></div>'+
+    const oh=Math.max(14,Math.round(dz*.55));
+    const blk=p=>'<div class="rmp p'+p+on(p)+'"><div class="rmh"><b>'+RNAME[p]+'</b><i>'+WN[rmWind(p)]+(p===rm.dealer?" · ROZDÁVÁ":"")+'</i>'+cst(p)+
+        (p&&!(CB&&L==="desk")?'<span class="rmbk">'+"<i></i>".repeat(rm.hands[p].length)+'</span>':"")+'<span class="rmml">'+mld(p,mz)+'</span></div>'+
+        (CB&&L==="desk"&&p?'<div class="rmoh">'+rm.hands[p].slice().sort((a,b)=>a-b).map(k=>rmT(k,oh)).join("")+'</div>':"")+
         '<div class="rmd">'+dsc(p,L==="desk"&&(p===1||p===3)?dz:dr)+'</div></div>';
     html=blk(1)+blk(2)+blk(3)+blk(0)+(L==="desk"?midH(MIDD):"");
+    if(CB&&L==="desk") html=html.replace(/<\/div>$/,'<i class="rmdraw">REMÍZA (NIKDO NESLOŽÍ) · '+rmPct(CB.draw)+' %</i></div>');
   } else if(L==="stul"){
     const MID=74;
     const z=fit((t,force)=>{ const sideW=3*t+4+18, cW=W0-2*sideW-24, n=Math.max(1,Math.floor((cW-18)/(t+2))),
@@ -3427,7 +3490,7 @@ function rmRender(){
         return (force||(cW>=120&&2*rowH+MID+24<=H0&&sideH<=H0-12))?{sideW,rowH}:null; });
     TB.style.cssText="grid-template-columns:"+z.sideW+"px minmax(0,1fr) "+z.sideW+"px;grid-template-rows:"+z.rowH+"px minmax("+MID+"px,1fr) "+z.rowH+"px;--t:"+z.t+"px";
     const blk=(p,side)=>'<div class="rmp p'+p+(side?" side":"")+on(p)+'"><div class="rmh"><b>'+(p?"AUT "+"·ABC"[p]:"TY")+'</b><i>'+rmWind(p)+'</i>'+
-        (p?'<s>'+rm.hands[p].length+'</s>':"")+'</div>'+(rm.melds[p].length?'<div class="rmml">'+mld(p,13)+'</div>':"")+
+        (p?'<s>'+rm.hands[p].length+'</s>':"")+'</div>'+(CB?'<div class="rmst2">'+cst(p)+'</div>':"")+(rm.melds[p].length?'<div class="rmml">'+mld(p,13)+'</div>':"")+
         '<div class="rmd">'+dsc(p,z.t)+'</div></div>';
     html=blk(1,1)+blk(2)+blk(3,1)+blk(0)+midH(58);
   } else {
@@ -3437,13 +3500,13 @@ function rmRender(){
         return (force||oppH+meH+MID+24<=H0)?{oppH,meH}:null; });
     TB.style.cssText="--oppH:"+z.oppH+"px;--meH:"+z.meH+"px";
     const card=p=>'<div class="rmcard'+on(p)+'"><b>'+RNAME[p]+'</b><i>'+WN[rmWind(p)]+(p===rm.dealer?" · ROZDÁVÁ":"")+'</i>'+
-        '<div class="n">'+rm.hands[p].length+'<small>V RUCE</small></div><div class="ml">'+mld(p,12)+'</div><div class="ds">'+dsc(p,z.t)+'</div></div>';
+        '<div class="n">'+rm.hands[p].length+'<small>V RUCE</small></div>'+(CB?cst(p):"")+'<div class="ml">'+mld(p,12)+'</div><div class="ds">'+dsc(p,z.t)+'</div></div>';
     html='<div class="rmopp">'+card(3)+card(2)+card(1)+'</div>'+midH(74,1)+
-      '<div class="rmme'+on(0)+'"><b>TVOJE ODHOZENÉ'+(rm.melds[0].length?' · VYLOŽENO '+rm.melds[0].length:'')+'</b><div class="ds">'+dsc(0,z.t)+'</div></div>';
+      '<div class="rmme'+on(0)+'"><b>TVOJE ODHOZENÉ'+(rm.melds[0].length?' · VYLOŽENO '+rm.melds[0].length:'')+(CB?' '+cst(0):'')+'</b><div class="ds">'+dsc(0,z.t)+'</div></div>';
   }
   $("rmTable").innerHTML=html;
   const mm=document.querySelector("#rmTable .rmmid");
-  if(mm&&mm.offsetParent&&L!=="kompas"){ const t=mm.querySelector(".mt"), avail=mm.clientHeight-84;
+  if(mm&&mm.offsetParent&&L!=="kompas"){ const t=mm.querySelector(".mt"), avail=mm.clientHeight-(CB&&L==="desk"?116:84);
     mm.classList.toggle("tight",L==="stul"||avail<70);
     if(t){ const w=Math.max(24,Math.min(L==="stul"?46:L==="desk"?160:90,Math.floor((L==="stul"?mm.clientHeight-30:mm.classList.contains("tight")?mm.clientHeight-14:avail)/1.34))); t.style.setProperty("--w",w+"px"); } }
   if(mm&&L==="kompas"){ const t=mm.querySelector(".mt"); if(t) t.style.setProperty("--w",Math.max(30,Math.min(52,Math.floor((mm.clientHeight-16)/1.34)))+"px"); }
@@ -3487,9 +3550,18 @@ function rmRender(){
     rows=best.r;
   }
   const rowH=Math.round(hw*1.34)+6, nR=two?2:1;
-  const HE=$("rmHand"); HE.style.height=(nR*rowH+(nR-1)*12)+"px";
+  const HE=$("rmHand"), rg=rmCast?26:12; HE.style.height=(nR*rowH+(nR-1)*rg)+"px"; HE.style.gap=rg+"px";
+  let BD=null;
+  if(CB&&live&&rm.phase==="discard"&&rm.turn===0&&h.length===14-3*rm.melds[0].length){
+    const seen=rmSeen(0), U=136-seen.reduce((a,x)=>a+x,0), c=rmCnt(h); BD={}; let top=null;
+    for(let d=0;d<34;d++){ if(!c[d]) continue; c[d]--; const u=rmUk(c,rm.melds[0].length,seen); c[d]++;
+      BD[d]={s:u.s,p:u.live/Math.max(1,U)}; if(!top||u.s<BD[top].s||(u.s===BD[top].s&&u.live/U>BD[top].p)) top=d; }
+    BD.top=top;
+  }
+  const tl=i=>{ const t=rmT(h[i],hw,cls(i),' data-h="'+i+'"'); if(!BD) return t; const b=BD[h[i]];
+    return '<span class="rmbw">'+t+'<i class="rmbg'+(h[i]===BD.top?" top":b.s>BD[BD.top].s?" bad":"")+'">'+rmPct(b.p)+'%<s>'+(b.s<0?"✓":"−"+(b.s+1))+'</s></i></span>'; };
   HE.innerHTML=rows.map(r=>'<div class="rmrow" style="height:'+rowH+'px">'+r.map(g=>'<span class="rmg '+g.t+'">'+
-      g.ix.map(i=>rmT(h[i],hw,cls(i),' data-h="'+i+'"')).join("")+'</span>').join("")+'</div>').join("");
+      g.ix.map(tl).join("")+'</span>').join("")+'</div>').join("");
   /* nabídka tahů */
   const A=$("rmActs"); let a="";
   if(rm.phase==="claim"){
@@ -3617,6 +3689,10 @@ const rmTradLbl=()=>{ $("rmTradS").textContent=rmTrad?"ČÍNSKÉ ZNAKY":"BETONOV
 rmTradLbl();
 const rmLayLbl=()=>{ document.querySelectorAll("#rmLaySeg button").forEach(b=>b.classList.toggle("on",b.dataset.lay===rmLay)); };
 rmLayLbl();
+const rmCastLbl=()=>{ document.querySelectorAll("#rmCastSeg button").forEach(b=>b.classList.toggle("on",(+b.dataset.c===1)===rmCast)); };
+rmCastLbl();
+document.querySelectorAll("#rmCastSeg button").forEach(b=>b.onclick=()=>{ rmCast=b.dataset.c==="1";
+  try{ localStorage.setItem("rmCast",rmCast?"1":"0"); }catch(e){} rmCastLbl(); rmRender(); });
 const rmFanLbl=()=>{ document.querySelectorAll("#rmFanSeg button").forEach(b=>b.classList.toggle("on",+b.dataset.f===rmMinFan)); };
 rmFanLbl();
 document.querySelectorAll("#rmFanSeg button").forEach(b=>b.onclick=()=>{ rmMinFan=+b.dataset.f;
