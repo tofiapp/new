@@ -528,7 +528,7 @@ body::before{
 .mt .sh.hollow{background:transparent; border:2px solid currentColor}
 .mt .sh.tri.hollow{background:currentColor; border:0}
 .mt .sh.tri.hollow::after{background:var(--card)}
-.mt.last{border-color:var(--acc); border-bottom-color:var(--acc); background:var(--bone)}
+.mt.last{border-color:var(--acc); border-bottom-color:var(--acc); background:var(--card); box-shadow:0 0 0 2px var(--acc)}
 #rmMine{border-top:3px solid var(--bone); background:var(--black); padding:12px 4px calc(10px + env(safe-area-inset-bottom))}
 #rmTip{border-top:3px solid var(--bone); background:var(--bone); color:var(--black);
   padding:6px 10px; display:flex; align-items:center; gap:10px; height:84px; flex:0 0 84px; overflow:hidden}
@@ -923,6 +923,8 @@ body::before{
   <button class="opt" id="rmRulesB"><span class="code">?</span><span class="tx">JAK HRÁT<small>PRAVIDLA ZA MINUTU, CO JE NA DLAŽDICÍCH A CO ZNAMENAJÍ ČÁRY POD RUKOU</small></span></button>
   <div class="opt" style="cursor:default"><span class="code">RO</span><span class="tx">ROZLOŽENÍ NA MOBILU<small>NA POČÍTAČI JE VŽDY STŮL</small>
     <span class="rmseg" id="rmLaySeg"><button data-lay="kompas">KOMPAS</button><button data-lay="stul">STŮL</button><button data-lay="seznam">SEZNAM</button></span></span></div>
+  <div class="opt" style="cursor:default"><span class="code">FA</span><span class="tx">MINIMUM FANŮ NA VÝHRU<small>0 = VYHRAJE JAKÁKOLI SLOŽENÁ RUKA. 1 = STAČÍ SKRYTÁ RUKA NEBO VLASTNÍ TAH. 3 = JAKO V HONGKONGU, JDI NA BARVU A DRAKY — ČASTO KONČÍ REMÍZOU.</small>
+    <span class="rmseg" id="rmFanSeg"><button data-f="0">0</button><button data-f="1">1 FAN</button><button data-f="3">3 FANY</button></span></span></div>
   <button class="opt" id="rmTradB"><span class="code">ZN</span><span class="tx">DLAŽDICE: <span id="rmTradS"></span><small>ČÍNSKÉ ZNAKY, NEBO JEDNODUCHÉ BETONOVÉ ZNAČKY</small></span></button>
   <button class="opt" id="rmAdvB"><span class="code">RA</span><span class="tx">RÁDCE: <span id="rmAdvS"></span><small>ZAPNUTÝ RADÍ KAŽDÝ TAH. VYPNUTÝ: NAHOŘE MÁŠ TLAČÍTKO ? S JEDNOU NÁPOVĚDOU ZA KOLO A PRUH S RADOU SE UKÁŽE, JEN KDYŽ HO CHCEŠ.</small></span></button>
   <button class="opt" id="rmLvlB"><span class="code">AU</span><span class="tx">AUTOMATY: <span id="rmLvlS"></span><small>LEHČÍ NEBEROU ODHOZY, TĚŽŠÍ HRAJÍ NA VÝHRU</small></span></button>
@@ -1127,6 +1129,7 @@ const THEMES=[
 const famOf=t=>t.fam||[t.v.cardink,t.v.red,t.v.acc,"#1F7A3E","#6B3FA0","#B5651D"];
 function applyTheme(i){
   meta.theme=i; const t=THEMES[i], R=document.documentElement;
+  try{ localStorage.setItem("betonTheme",String(i)); }catch(e){}
   Object.keys(t.v).forEach(k=>R.style.setProperty("--"+k, t.v[k]));
   famOf(t).forEach((c,k)=>R.style.setProperty("--f"+k, c));
   CC=null;
@@ -3094,8 +3097,10 @@ function rmBestDiscard(p){
       c[x]++; if(rmShanten(c,nm)<s) uk+=left; c[x]--; }
     c[d]++;
     const iso = d>=27 ? 3 : (d%9===0||d%9===8 ? 2 : (d%9===1||d%9===7 ? 1 : 0));
-    const sc=-s*1000+uk*4+iso+Math.random();
-    if(!best||sc>best.sc) best={d,sc,s,uk};
+    const pot=rmPot(c,rm.melds[p],p);
+    let val=pot*60; if(rmMinFan>0&&pot+.6<rmMinFan) val-=(rmMinFan-pot-.6)*700;
+    const sc=-s*1000+uk*4+iso+val+Math.random();
+    if(!best||sc>best.sc) best={d,sc,s,uk,pot};
   }
   return best;
 }
@@ -3109,8 +3114,10 @@ function rmChows(c,k){
 /* automat bere odhoz jen tehdy, když ho to posune blíž ke složení */
 function rmBotClaim(q,k,canChow){
   const nm=rm.melds[q].length, c=rmCnt(rm.hands[q]);
-  c[k]++; const win=rmWinCnt(c,nm); c[k]--;
-  if(win) return {t:"win"};
+  if(rmCanWin(q,k,false)) return {t:"win"};
+  const valH=k===31||k===32||k===33||k===RWK.V||k===RWK[rmWind(q)];
+  if(rmMinFan>0){ const potNow=rmPot(c,rm.melds[q],q), potAfter=potNow-(nm?0:1)+(valH&&c[k]>=2?.55:0);
+    if(potAfter+.6<rmMinFan) return null; }
   const cur=rmShanten(c,nm);
   const after=use=>{ use.forEach(x=>c[x]--); let b=9;
     for(let d=0;d<34;d++){ if(!c[d]) continue; c[d]--; b=Math.min(b,rmShanten(c,nm+1)); c[d]++; }
@@ -3120,6 +3127,40 @@ function rmBotClaim(q,k,canChow){
   if(canChow) for(const use of rmChows(c,k)) if(after(use)<cur) return {t:"chow",use};
   return null;
 }
+/* minimum fanů pro výhru (0 / 1 / 3) */
+var rmMinFan=1;
+try{ const v=localStorage.getItem("rmMinFan"); if(v!==null) rmMinFan=+v; }catch(e){}
+/* odhad, kolik fanů ruka nejspíš bude mít (c = počty v ruce, melds = vyložené sady) */
+function rmPot(c,melds,p){
+  let v=melds.length?0:1;                                  /* skrytá ruka */
+  [31,32,33,RWK.V,RWK[rmWind(p)]].forEach(k=>{
+    if(melds.some(m=>m.t!=="chow"&&m.tiles[0]===k)||c[k]>=3) v+=1; else if(c[k]===2) v+=.45; });
+  const st=[0,0,0]; let h=0;
+  for(let k=0;k<34;k++){ if(!c[k]) continue; if(k<27) st[Math.floor(k/9)]+=c[k]; else h+=c[k]; }
+  melds.forEach(m=>m.tiles.forEach(k=>{ if(k<27) st[Math.floor(k/9)]++; else h++; }));
+  const bs=Math.max(st[0],st[1],st[2]), other=st[0]+st[1]+st[2]-bs;
+  if(other===0) v+=h?3:6; else if(other<=3&&bs+h>=8) v+=3*(1-other/4)*.7;
+  return v;
+}
+function rmPlan(c,melds,p){                                /* slovní popis, na co ruka jde */
+  const st=[0,0,0]; let h=0;
+  for(let k=0;k<34;k++){ if(!c[k]) continue; if(k<27) st[Math.floor(k/9)]+=c[k]; else h+=c[k]; }
+  melds.forEach(m=>m.tiles.forEach(k=>{ if(k<27) st[Math.floor(k/9)]++; else h++; }));
+  const bs=Math.max(st[0],st[1],st[2]), si=st.indexOf(bs), other=st[0]+st[1]+st[2]-bs, out=[];
+  if(other<=3&&bs+h>=8) out.push((other?"JDEŠ NA BARVU ":"MÁŠ BARVU ")+["KRUHY","ZNAKY","BAMBUSY"][si]+(h?" (+3 FANY)":" (+6 FANŮ)"));
+  [31,32,33,RWK.V,RWK[rmWind(p)]].forEach((k,i)=>{ if(c[k]===2&&!out.some(x=>x.includes(RTN(k)))) out.push("DRŽ PÁR "+RTN(k)+" (TROJICE = +1 FAN)"); });
+  return out;
+}
+/* může hráč p vyhrát? (extra = dlaždice od soupeře, nebo null) */
+function rmCanWin(p,extra,self){
+  const h=rm.hands[p], nm=rm.melds[p].length;
+  if(extra!==null&&extra!==undefined) h.push(extra);
+  let ok=rmIsWin(h,nm);
+  if(ok&&rmMinFan>0) ok=rmFan(p,self).fan>=rmMinFan;
+  if(extra!==null&&extra!==undefined) h.pop();
+  return ok;
+}
+function rmWinFan(p,extra,self){ const h=rm.hands[p]; if(extra!=null) h.push(extra); const f=rmFan(p,self).fan; if(extra!=null) h.pop(); return f; }
 /* body: 10 × 2^násobky (nejvýš 6 násobků) */
 function rmFan(p,self){
   const c=rmCnt(rm.hands[p]), melds=rm.melds[p], f=[];
@@ -3145,10 +3186,11 @@ let rmAdv=true, rmHard=false;
 try{ rmHard = localStorage.getItem("rmHard")==="1"; }catch(e){}
 function rmBotDiscard(p){
   if(rmHard) return rmBestDiscard(p).d;
-  /* lehcí automat: jen hlídá, ať se nevzdaluje od složení, jinak hází dost náhodně */
-  const c=rmCnt(rm.hands[p]), nm=rm.melds[p].length; let best=9, opts=[];
-  for(let d=0;d<34;d++){ if(!c[d]) continue; c[d]--; const s=rmShanten(c,nm); c[d]++;
-    if(s<best){ best=s; opts=[d]; } else if(s===best) opts.push(d); }
+  /* lehcí automat: nevzdaluje se od složení, dbá na minimum fanů, jinak hází dost náhodně */
+  const c=rmCnt(rm.hands[p]), nm=rm.melds[p].length; let best=-1e9, opts=[];
+  for(let d=0;d<34;d++){ if(!c[d]) continue; c[d]--; const s=rmShanten(c,nm), pot=rmPot(c,rm.melds[p],p); c[d]++;
+    const sc=-s*1000+(rmMinFan>0&&pot+.6<rmMinFan?-(rmMinFan-pot-.6)*700:0);
+    if(sc>best+1){ best=sc; opts=[d]; } else if(Math.abs(sc-best)<=1) opts.push(d); }
   return opts[Math.floor(Math.random()*opts.length)];
 }
 try{ rmAdv = localStorage.getItem("rmAdv")!=="0"; }catch(e){}
@@ -3169,14 +3211,15 @@ function rmAdvice(){
     const rec=rm.advK.rec;
     let ri=-1;
     if(rec) ri=rm.opts.findIndex(o=>o.t===rec.t&&(o.t!=="chow"||String(o.use)===String(rec.use)));
-    const why = !rec ? "NEVZAL BYCH — NEPŘIBLÍŽÍ TĚ TO K VÝHŘE. ŤUKNI NA DÁL."
+    const why = !rec ? (rmMinFan>0&&!nm&&rm.opts.some(o=>o.t!=="win")?"NEVZAL BYCH — PŘIŠEL BYS O BONUS ZA SKRYTOU RUKU A NEMĚL BYS NA MINIMUM "+rmMinFan+" "+(rmMinFan===1?"FAN":"FANY")+". ŤUKNI NA DÁL.":"NEVZAL BYCH — NEPŘIBLÍŽÍ TĚ TO K VÝHŘE. ŤUKNI NA DÁL.")
       : rec.t==="win" ? "TOUHLE DLAŽDICÍ VYHRÁVÁŠ! ŤUKNI NA MAHJONG."
       : "VZAL BYCH — "+({pung:"MÁŠ DVĚ STEJNÉ, BUDE TROJICE.",kong:"MÁŠ TŘI STEJNÉ, BUDE ČTVEŘICE.",chow:"DOPLNÍ TI POSTUPKU."})[rec.t];
     return {you:true, tag:"ROZHODUJEŠ TY", html:by+" ODHODIL "+rmT(k,22)+" A MŮŽEŠ SI HO VZÍT.<small>"+why+"</small>", recBtn:ri<0?"pass":String(ri)};
   }
   if(rm.phase==="discard"&&rm.turn===0){
     const h=rm.hands[0];
-    if(rmIsWin(h,nm)) return {you:true, tag:"VÝHRA", html:"MÁŠ SLOŽENO!<small>ŤUKNI NA ŽLUTÉ TLAČÍTKO MAHJONG DOLE.</small>"};
+    if(rmCanWin(0,null,true)) return {you:true, tag:"VÝHRA", html:"MÁŠ SLOŽENO!<small>ŤUKNI NA TLAČÍTKO MAHJONG.</small>"};
+    const short=rmIsWin(h,nm)?rmWinFan(0,null,true):-1;
     const key=h.slice().sort((a,b)=>a-b).join(",")+"|"+rm.wall.length;
     if(!rm.advC||rm.advC.key!==key) rm.advC={key,b:rmBestDiscard(0)};
     const b=rm.advC.b, idx=h.lastIndexOf(b.d);
@@ -3184,7 +3227,11 @@ function rmAdvice(){
     let line;
     if(b.s===0){ const w=rmWaits(h2,nm);
       line="PO ODHOZU ČEKÁŠ NA VÝHRU: "+w.map(x=>rmT(x,18)).join("")+" — STAČÍ JEDNA Z NICH."; }
-    else line="DO VÝHRY TI CHYBÍ "+(b.s+1)+" "+(b.s+1===1?"DLAŽDICE":b.s+1<5?"DLAŽDICE":"DLAŽDIC")+". SKLÁDEJ TROJICE A POSTUPKY.";
+    else line="DO VÝHRY TI CHYBÍ "+(b.s+1)+" "+(b.s+1<5?"DLAŽDICE":"DLAŽDIC")+".";
+    const c2=rmCnt(h2), plan=rmPlan(c2,rm.melds[0],0), pot=Math.floor(rmPot(c2,rm.melds[0],0));
+    if(plan.length) line+=" "+plan.join(" · ")+".";
+    if(rmMinFan>0) line+=" RUKA ZATÍM ZA ~"+pot+" "+(pot===1?"FAN":pot>1&&pot<5?"FANY":"FANŮ")+" (MINIMUM "+rmMinFan+").";
+    if(short>=0) line="MÁŠ SLOŽENO, ALE JEN ZA "+short+" "+(short===1?"FAN":short>1&&short<5?"FANY":"FANŮ")+" — MINIMUM JE "+rmMinFan+", TAKŽE TÍM VYHRÁT NEJDE. HRAJ DÁL. "+line;
     return {you:true, tag:"TVŮJ TAH", html:"ODHOĎ "+rmT(b.d,22)+" — ŤUKNI NA NI DVAKRÁT.<small>"+line+"</small>", recTile:idx};
   }
   if(rm.phase==="over") return {tag:"KONEC", html:"KOLO SKONČILO."};
@@ -3382,7 +3429,7 @@ function rmRender(){
       return '<button data-a="'+i+'" class="'+(o.t==="win"?"win":"")+rc+'">'+lab+'</button>'; }).join("")+
       '<button data-a="pass" class="pass'+(showAdv&&adv&&adv.recBtn==="pass"?" rec":"")+'">DÁL<small>NEBRAT</small></button>';
   } else if(rm.phase==="discard"&&rm.turn===0){
-    a=(rmIsWin(h,rm.melds[0].length)?'<button data-a="tsumo" class="win">MAHJONG</button>':"")+
+    a=(rmCanWin(0,null,true)?'<button data-a="tsumo" class="win">MAHJONG</button>':"")+
       "";
   }
   A.innerHTML=a;
@@ -3409,7 +3456,7 @@ function rmDrawFor(p,fromBack){
   if(p!==0) rmTimer=setTimeout(()=>rmBotTurn(p),650);
 }
 function rmBotTurn(p){
-  if(rmIsWin(rm.hands[p],rm.melds[p].length)){ rmEnd({p,self:true}); return; }
+  if(rmCanWin(p,null,true)){ rmEnd({p,self:true}); return; }
   rmDiscard(p,rmBotDiscard(p));
 }
 function rmDiscard(p,k){
@@ -3417,10 +3464,12 @@ function rmDiscard(p,k){
   rm.disc[p].push(k); rm.last={k,by:p}; rm.seen={k,by:p}; rm.drawn=-1; rmSel=-1; sPlace();
   rm.botClaims=[];
   for(let i=1;i<4;i++){ const q=(p+i)%4; if(!q) continue;
-    const cl=rmBotClaim(q,k,i===1); if(cl&&(rmHard||cl.t==="win")) rm.botClaims.push(Object.assign({q,dist:i},cl)); }
+    const cl=rmBotClaim(q,k,i===1);
+    const valH=k===31||k===32||k===33||k===RWK.V||k===RWK[rmWind(q)];
+    if(cl&&(rmHard||cl.t==="win"||(rmMinFan>0&&cl.t==="pung"&&valH))) rm.botClaims.push(Object.assign({q,dist:i},cl)); }
   if(p!==0){
     const nm=rm.melds[0].length, c=rmCnt(rm.hands[0]), o=[];
-    c[k]++; if(rmWinCnt(c,nm)) o.push({t:"win"}); c[k]--;
+    if(rmCanWin(0,k,false)) o.push({t:"win"});
     if(c[k]>=3) o.push({t:"kong"});
     if(c[k]>=2) o.push({t:"pung"});
     if((p+1)%4===0) rmChows(c,k).forEach(use=>o.push({t:"chow",use}));
@@ -3497,6 +3546,10 @@ const rmTradLbl=()=>{ $("rmTradS").textContent=rmTrad?"ČÍNSKÉ ZNAKY":"BETONOV
 rmTradLbl();
 const rmLayLbl=()=>{ document.querySelectorAll("#rmLaySeg button").forEach(b=>b.classList.toggle("on",b.dataset.lay===rmLay)); };
 rmLayLbl();
+const rmFanLbl=()=>{ document.querySelectorAll("#rmFanSeg button").forEach(b=>b.classList.toggle("on",+b.dataset.f===rmMinFan)); };
+rmFanLbl();
+document.querySelectorAll("#rmFanSeg button").forEach(b=>b.onclick=()=>{ rmMinFan=+b.dataset.f;
+  try{ localStorage.setItem("rmMinFan",String(rmMinFan)); }catch(e){} rmFanLbl(); if(rm){ rm.advC=null; rm.advK=null; } rmRender(); });
 document.querySelectorAll("#rmLaySeg button").forEach(b=>b.onclick=()=>{ rmLay=b.dataset.lay;
   try{ localStorage.setItem("rmLay",rmLay); }catch(e){} rmLayLbl(); rmRender(); });
 $("rmTop").addEventListener("click",e=>{ if(e.target.closest("[data-menu]")) openOv($("rmMenu")); else if(e.target.closest("[data-hint]")) rmHint(); });
@@ -3574,7 +3627,7 @@ document.addEventListener("visibilitychange",()=>{
   if(document.visibilityState==="visible"){ fitViewport(); keepAwake(); } else wakeLock=null; });
 document.addEventListener("pointerdown", keepAwake, {once:false});
 
-applyTheme(0);
+{ let ti=0; try{ ti=+(localStorage.getItem("betonTheme")||0); }catch(e){} applyTheme(THEMES[ti]?ti:0); }
 buildDeck(); measure(); buildBoard(); newGame(); updHUD();
 requestAnimationFrame(()=>{measure(); redraw(); lastCW=CW; layout(true);});
 setTimeout(()=>reflow(),400);
