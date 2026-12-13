@@ -476,26 +476,31 @@ body::before{
 #rmApp[data-lay=stul] .rmh s{text-decoration:none; margin-left:auto; font-size:10px; font-weight:900; color:var(--grey)}
 #rmApp[data-lay=stul] .rmml{margin:4px 0 0; flex-wrap:wrap; gap:3px}
 #rmApp[data-lay=stul] .rmd{min-height:0; margin-top:4px}
-#rmApp[data-lay=stul] .side .rmd{display:grid; grid-template-columns:repeat(3,22px); gap:2px}
+#rmApp[data-lay=stul] .side .rmd{display:grid; grid-template-columns:repeat(3,var(--t,22px)); gap:2px}
 #rmApp[data-lay=stul] .rmmid{display:flex; grid-area:mid}
+#rmApp[data-lay=stul] .rmmid, #rmApp[data-lay=stul] .rmmid.tight{overflow:hidden; flex-direction:column; gap:5px; padding:0 4px}
+#rmApp[data-lay=stul] .rmmid i{display:none}
+#rmApp[data-lay=stul] .rmmid b{font-size:9px; letter-spacing:.1em; line-height:1.2; white-space:nowrap}
 /* ---- mobil: KOMPAS ---- */
 #rmApp[data-lay=kompas] #rmTable{display:flex; flex-direction:column; gap:6px; padding:6px; overflow:hidden}
-.rmopp{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; flex:0 0 132px}
+.rmopp{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; flex:0 0 var(--oppH,132px)}
 .rmcard{border:3px solid var(--line); background:rgba(0,0,0,.35); padding:6px; overflow:hidden; display:flex; flex-direction:column; gap:4px; min-width:0}
 .rmcard.on{border-color:var(--acc)}
 .rmcard>b{font-size:10px; letter-spacing:.12em; white-space:nowrap}
 .rmcard>i{font-style:normal; font-size:8.5px; letter-spacing:.16em; color:var(--grey); white-space:nowrap}
 .rmcard .n{font-weight:900; font-size:20px; line-height:1} .rmcard .n small{font-size:8px; letter-spacing:.14em; color:var(--grey); margin-left:4px}
 .rmcard .ml{display:flex; gap:3px; flex-wrap:wrap; height:18px; overflow:hidden}
-.rmcard .ds{display:flex; gap:2px; margin-top:auto}
-#rmApp[data-lay=kompas] .rmmid{display:flex; flex:1; flex-direction:row; gap:16px}
+.rmcard .ds{display:flex; flex-wrap:wrap; gap:2px; margin-top:4px; align-content:flex-start}
+#rmApp[data-lay=kompas] .rmmid{display:flex; flex:1; flex-direction:row; gap:16px; min-height:0}
+#rmApp[data-lay=kompas] .rmmid .info{flex-direction:row; flex-wrap:wrap; align-items:center; gap:4px 12px; max-width:260px}
+#rmApp[data-lay=kompas] .rmmid .all{margin-top:0}
 .rmmid .info{display:flex; flex-direction:column; gap:6px}
 .rmmid .all{margin-top:8px; border:3px solid var(--bone); background:none; color:var(--bone); font:inherit; font-weight:900;
   font-size:9px; letter-spacing:.16em; padding:7px 9px; cursor:pointer}
-.rmme{flex:0 0 74px; border:3px solid var(--line); padding:6px; background:rgba(0,0,0,.35); overflow:hidden}
+.rmme{flex:0 0 var(--meH,74px); border:3px solid var(--line); padding:6px; background:rgba(0,0,0,.35); overflow:hidden}
 .rmme.on{border-color:var(--acc)}
 .rmme b{display:block; font-size:10px; letter-spacing:.14em; margin-bottom:5px}
-.rmme .ds{display:flex; gap:2px; overflow:hidden}
+.rmme .ds{display:flex; flex-wrap:wrap; gap:2px; overflow:hidden}
 /* ---- mobil: SEZNAM ---- */
 #rmApp[data-lay=seznam] #rmTable{display:grid; grid-template-rows:repeat(4,minmax(0,1fr)); overflow:hidden}
 #rmApp[data-lay=seznam] .rmp{overflow:hidden; min-height:0}
@@ -3278,29 +3283,46 @@ function rmRender(){
           :'<i>'+(rm.last?"PRÁVĚ ODHODIL ":"NAPOSLEDY ODHODIL ")+RNAME[rm.seen.by]+'</i>'+rmT(rm.seen.k,big,rm.last?" last":"")+'<b>'+RTN(rm.seen.k)+'</b>')
       :'<i>ZATÍM NIKDO NIC NEODHODIL</i>')+(row?'':'<i>VE ZDI ZBÝVÁ '+rm.wall.length+'</i>')+'</div>';
   let html="";
+  /* velikost odhozených dlaždic: co největší, aby se na stůl vešlo celé kolo (až 22 odhozů na hráče);
+     počítá se jen z rozměru stolu, takže se během hry nemění */
+  const TB=$("rmTable"), W0=TB.clientWidth||innerWidth, H0=TB.clientHeight||400, MAXD=22, th=t=>Math.round(t*1.34)+6;
+  const fit=f=>{ for(let t=46;t>=16;t--){ const r=f(t); if(r) return Object.assign({t},r); } return Object.assign({t:16},f(16,1)); };
+  TB.style.cssText="";
   if(L==="desk"||L==="seznam"){
-    const dz=L==="desk"?34:21, dr=L==="desk"?26:21;
+    let dz=34, dr=26;
+    if(L==="seznam"){ const z=fit((t,force)=>{ const n=Math.max(1,Math.floor((W0-18)/(t+2))), h=34+Math.ceil(MAXD/n)*th(t)+8;
+        return (force||4*h<=H0)?{}:null; }); dz=dr=z.t; }
     const blk=p=>'<div class="rmp p'+p+on(p)+'"><div class="rmh"><b>'+RNAME[p]+'</b><i>'+WN[rmWind(p)]+(p===rm.dealer?" · ROZDÁVÁ":"")+'</i>'+
         (p?'<span class="rmbk">'+"<i></i>".repeat(rm.hands[p].length)+'</span>':"")+'<span class="rmml">'+mld(p,20)+'</span></div>'+
         '<div class="rmd">'+dsc(p,L==="desk"&&(p===1||p===3)?dz:dr)+'</div></div>';
     html=blk(1)+blk(2)+blk(3)+blk(0)+(L==="desk"?midH(90):"");
   } else if(L==="stul"){
+    const MID=74;
+    const z=fit((t,force)=>{ const sideW=3*t+4+18, cW=W0-2*sideW-24, n=Math.max(1,Math.floor((cW-18)/(t+2))),
+        rowH=26+Math.ceil(MAXD/n)*th(t)+10, sideH=26+Math.ceil(MAXD/3)*th(t)+30;
+        return (force||(cW>=120&&2*rowH+MID+24<=H0&&sideH<=H0-12))?{sideW,rowH}:null; });
+    TB.style.cssText="grid-template-columns:"+z.sideW+"px minmax(0,1fr) "+z.sideW+"px;grid-template-rows:"+z.rowH+"px minmax("+MID+"px,1fr) "+z.rowH+"px;--t:"+z.t+"px";
     const blk=(p,side)=>'<div class="rmp p'+p+(side?" side":"")+on(p)+'"><div class="rmh"><b>'+(p?"AUT "+"·ABC"[p]:"TY")+'</b><i>'+rmWind(p)+'</i>'+
         (p?'<s>'+rm.hands[p].length+'</s>':"")+'</div>'+(rm.melds[p].length?'<div class="rmml">'+mld(p,13)+'</div>':"")+
-        '<div class="rmd">'+dsc(p,side?22:20)+'</div></div>';
+        '<div class="rmd">'+dsc(p,z.t)+'</div></div>';
     html=blk(1,1)+blk(2)+blk(3,1)+blk(0)+midH(58);
   } else {
+    const MID=84;
+    const z=fit((t,force)=>{ const cw=(W0-12-12)/3-18, n=Math.max(1,Math.floor((cw+2)/(t+2))), oppH=96+Math.ceil(MAXD/n)*th(t)+6,
+        mn=Math.max(1,Math.floor((W0-12-18+2)/(t+2))), meH=30+Math.ceil(MAXD/mn)*th(t)+6;
+        return (force||oppH+meH+MID+24<=H0)?{oppH,meH}:null; });
+    TB.style.cssText="--oppH:"+z.oppH+"px;--meH:"+z.meH+"px";
     const card=p=>'<div class="rmcard'+on(p)+'"><b>'+RNAME[p]+'</b><i>'+WN[rmWind(p)]+(p===rm.dealer?" · ROZDÁVÁ":"")+'</i>'+
-        '<div class="n">'+rm.hands[p].length+'<small>V RUCE</small></div><div class="ml">'+mld(p,12)+'</div><div class="ds">'+dsc(p,20,4)+'</div></div>';
+        '<div class="n">'+rm.hands[p].length+'<small>V RUCE</small></div><div class="ml">'+mld(p,12)+'</div><div class="ds">'+dsc(p,z.t)+'</div></div>';
     html='<div class="rmopp">'+card(3)+card(2)+card(1)+'</div>'+midH(74,1)+
-      '<div class="rmme'+on(0)+'"><b>TVOJE ODHOZENÉ'+(rm.melds[0].length?' · VYLOŽENO '+rm.melds[0].length:'')+'</b><div class="ds">'+dsc(0,20,16)+'</div></div>';
+      '<div class="rmme'+on(0)+'"><b>TVOJE ODHOZENÉ'+(rm.melds[0].length?' · VYLOŽENO '+rm.melds[0].length:'')+'</b><div class="ds">'+dsc(0,z.t)+'</div></div>';
   }
   $("rmTable").innerHTML=html;
   const mm=document.querySelector("#rmTable .rmmid");
   if(mm&&mm.offsetParent&&L!=="kompas"){ const t=mm.querySelector(".mt"), avail=mm.clientHeight-84;
-    mm.classList.toggle("tight",avail<70);
-    if(t){ const w=Math.max(24,Math.min(L==="stul"?66:90,Math.floor((mm.classList.contains("tight")?mm.clientHeight-14:avail)/1.34))); t.style.setProperty("--w",w+"px"); } }
-  if(mm&&L==="kompas"){ const t=mm.querySelector(".mt"); if(t) t.style.setProperty("--w",Math.max(30,Math.min(80,Math.floor((mm.clientHeight-20)/1.34)))+"px"); }
+    mm.classList.toggle("tight",L==="stul"||avail<70);
+    if(t){ const w=Math.max(24,Math.min(L==="stul"?46:90,Math.floor((L==="stul"?mm.clientHeight-30:mm.classList.contains("tight")?mm.clientHeight-14:avail)/1.34))); t.style.setProperty("--w",w+"px"); } }
+  if(mm&&L==="kompas"){ const t=mm.querySelector(".mt"); if(t) t.style.setProperty("--w",Math.max(30,Math.min(52,Math.floor((mm.clientHeight-16)/1.34)))+"px"); }
   const adv0=rmAdvice(), tip=$("rmTip"), dk=rmDecKey();
   const showAdv=rmAdv||(rm.hintKey&&rm.hintKey===dk);
   const hintOn=!rmAdv&&showAdv, used=!!rm.hintUsed&&!hintOn;
