@@ -432,7 +432,56 @@ body::before{
 #rmTop .c-ps b{font-size:20px}
 .rmp{border-bottom:3px solid var(--line); padding:6px 8px 7px; background:rgba(0,0,0,.28)}
 .rmp.on{background:var(--deep); box-shadow:inset 5px 0 0 var(--acc)}
+.rmmid{grid-area:mid; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+  border:3px dashed var(--line); min-height:0}
+.rmmid i{font-style:normal; font-size:10px; letter-spacing:.24em; color:var(--grey); text-align:center}
+.rmmid b{font-size:12px; letter-spacing:.18em; font-weight:900; text-align:center}
 .rmmid{display:none}
+#rmBar{grid-template-columns:repeat(6,1fr)}
+#rmBar button{min-width:0; padding-left:2px; padding-right:2px}
+#rmBar button.dim em{color:var(--line)}
+#rmBar button em{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#rmBar button.hint em{color:var(--acc)}
+#rmTip .tx small b{color:inherit}
+.rmal{border:3px solid var(--line); padding:8px; margin-bottom:-3px}
+.rmal h3{margin:0 0 6px; font-size:11px; letter-spacing:.16em}
+.rmal div{display:flex; flex-wrap:wrap; gap:3px}
+/* ---- mobil: MALÝ STŮL ---- */
+#rmApp[data-lay=stul] #rmTable{display:grid; grid-template-columns:84px minmax(0,1fr) 84px;
+  grid-template-rows:112px minmax(0,1fr) 112px; grid-template-areas:"c b a" "c mid a" "c y a"; gap:6px; padding:6px; overflow:hidden}
+#rmApp[data-lay=stul] .rmp{border:3px solid var(--line); padding:5px; overflow:hidden; min-height:0}
+#rmApp[data-lay=stul] .rmp.on{border-color:var(--acc); box-shadow:none}
+#rmApp[data-lay=stul] .p1{grid-area:a} #rmApp[data-lay=stul] .p2{grid-area:b}
+#rmApp[data-lay=stul] .p3{grid-area:c} #rmApp[data-lay=stul] .p0{grid-area:y}
+#rmApp[data-lay=stul] .rmh{min-height:16px; gap:6px; flex-wrap:nowrap}
+#rmApp[data-lay=stul] .rmh b{font-size:10px; letter-spacing:.12em}
+#rmApp[data-lay=stul] .rmh s{text-decoration:none; margin-left:auto; font-size:10px; font-weight:900; color:var(--grey)}
+#rmApp[data-lay=stul] .rmml{margin:4px 0 0; flex-wrap:wrap; gap:3px}
+#rmApp[data-lay=stul] .rmd{min-height:0; margin-top:4px}
+#rmApp[data-lay=stul] .side .rmd{display:grid; grid-template-columns:repeat(3,22px); gap:2px}
+#rmApp[data-lay=stul] .rmmid{display:flex; grid-area:mid}
+/* ---- mobil: KOMPAS ---- */
+#rmApp[data-lay=kompas] #rmTable{display:flex; flex-direction:column; gap:6px; padding:6px; overflow:hidden}
+.rmopp{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; flex:0 0 132px}
+.rmcard{border:3px solid var(--line); background:rgba(0,0,0,.35); padding:6px; overflow:hidden; display:flex; flex-direction:column; gap:4px; min-width:0}
+.rmcard.on{border-color:var(--acc)}
+.rmcard>b{font-size:10px; letter-spacing:.12em; white-space:nowrap}
+.rmcard>i{font-style:normal; font-size:8.5px; letter-spacing:.16em; color:var(--grey); white-space:nowrap}
+.rmcard .n{font-weight:900; font-size:20px; line-height:1} .rmcard .n small{font-size:8px; letter-spacing:.14em; color:var(--grey); margin-left:4px}
+.rmcard .ml{display:flex; gap:3px; flex-wrap:wrap; height:18px; overflow:hidden}
+.rmcard .ds{display:flex; gap:2px; margin-top:auto}
+#rmApp[data-lay=kompas] .rmmid{display:flex; flex:1; flex-direction:row; gap:16px}
+.rmmid .info{display:flex; flex-direction:column; gap:6px}
+.rmmid .all{margin-top:8px; border:3px solid var(--bone); background:none; color:var(--bone); font:inherit; font-weight:900;
+  font-size:9px; letter-spacing:.16em; padding:7px 9px; cursor:pointer}
+.rmme{flex:0 0 74px; border:3px solid var(--line); padding:6px; background:rgba(0,0,0,.35); overflow:hidden}
+.rmme.on{border-color:var(--acc)}
+.rmme b{display:block; font-size:10px; letter-spacing:.14em; margin-bottom:5px}
+.rmme .ds{display:flex; gap:2px; overflow:hidden}
+/* ---- mobil: SEZNAM ---- */
+#rmApp[data-lay=seznam] #rmTable{display:grid; grid-template-rows:repeat(4,minmax(0,1fr)); overflow:hidden}
+#rmApp[data-lay=seznam] .rmp{overflow:hidden; min-height:0}
+#rmApp[data-lay=seznam] .rmd{min-height:0}
 .rmh{display:flex; align-items:center; gap:8px; min-height:30px; flex-wrap:nowrap}
 .rmh b{font-size:11px; font-weight:900; letter-spacing:.12em}
 .rmh>i{font-style:normal; font-size:8.5px; letter-spacing:.18em; color:var(--grey); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; flex-shrink:1}
@@ -491,7 +540,6 @@ body::before{
 .rmacts button.win{background:var(--acc); color:var(--black)}
 .rmacts .st{flex:1; display:flex; align-items:center; justify-content:center; padding:0 8px;
   font-size:9.5px; letter-spacing:.2em; color:var(--grey); text-align:center}
-#rmBar{grid-template-columns:repeat(5,1fr)}
 #reHand{display:flex; flex-wrap:wrap; gap:8px; border:3px solid var(--bone); padding:10px; margin-bottom:-3px}
 /* ---- mahjong ---- */
 #mStage{flex:1; overflow:auto; overscroll-behavior:contain; padding:12px 0 6px}
@@ -568,18 +616,14 @@ body::before{
   #rmApp #rmTop .c-met{flex:0 0 140px; padding:8px 14px}
   #rmStage{grid-area:stage}
   #rmTable{display:grid; grid-template-columns:minmax(220px,1fr) minmax(0,1.5fr) minmax(220px,1fr);
-    grid-template-rows:auto minmax(0,1fr) auto; grid-template-areas:"c b a" "c mid a" "c y a";
+    grid-template-rows:128px minmax(0,1fr) 128px; grid-template-areas:"c b a" "c mid a" "c y a";
     gap:10px; padding:10px; overflow:hidden}
   #rmTable .rmp{border:3px solid var(--line); min-height:0; overflow:hidden}
   #rmTable .rmp.on{border-color:var(--acc); box-shadow:none}
   #rmTable .p1{grid-area:a} #rmTable .p2{grid-area:b} #rmTable .p3{grid-area:c} #rmTable .p0{grid-area:y}
   #rmTable .p1 .rmh, #rmTable .p3 .rmh{flex-wrap:wrap}
   #rmTable .p1 .rmml, #rmTable .p3 .rmml{flex-wrap:wrap; margin-left:0; width:100%}
-  #rmTable .rmd{min-height:62px}
-  .rmmid{grid-area:mid; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
-    border:3px dashed var(--line); min-height:0}
-  .rmmid i{font-style:normal; font-size:10px; letter-spacing:.24em; color:var(--grey); text-align:center}
-  .rmmid b{font-size:12px; letter-spacing:.18em; font-weight:900; text-align:center}
+  #rmTable .rmd{min-height:0}
   #rmTip{justify-content:center}
   #rmTip .tx{flex:0 1 760px}
   #rmLeg{margin-top:8px}
@@ -716,7 +760,8 @@ body::before{
   </div>
   <nav class="bar" id="rmBar">
     <button id="rmAdvB">RÁDCE<em id="rmAdvS">ZAP</em></button>
-    <button id="rmRulesB">JAK HRÁT</button>
+    <button id="rmHintB">NÁPOVĚDA<em id="rmHintS">1× ZA KOLO</em></button>
+    <button id="rmRulesB">JAK HRÁT<em>A VZHLED</em></button>
     <button id="rmLvlB">AUTOMATY<em id="rmLvlS">LEHCÍ</em></button>
     <button id="rmNewB">NOVÁ</button>
     <button id="rmBackB">HRY</button>
@@ -856,14 +901,21 @@ body::before{
   <button class="opt" data-close><span class="tx">ZAVŘÍT</span></button>
 </div></div>
 
+<div class="overlay" id="rmAllOv"><div class="in">
+  <h2>ODHOZENÉ</h2><div class="sub">VŠECHNY DLAŽDICE, KTERÉ UŽ HRÁČI ODHODILI</div>
+  <div id="rmAllL"></div>
+  <div class="spacer"></div>
+  <button class="opt" data-close><span class="code">OK</span><span class="tx">ZPĚT KE HŘE</span></button>
+</div></div>
 <div class="overlay" id="rmRules"><div class="in">
   <h2>O ČEM TO JE</h2><div class="sub">MAHJONG U STOLU — ZA MINUTU</div>
   <div class="opt" style="cursor:default"><span class="code">1</span><span class="tx">JE TO JAKO ŽOLÍKY<small>MÁŠ V RUCE 13 DLAŽDIC. NA TAHU JEDNU LÍZNEŠ A JEDNU ODHODÍŠ. SKLÁDÁŠ Z NICH SKUPINKY. KDO PRVNÍ SLOŽÍ CELOU RUKU, VYHRÁL KOLO.</small></span></div>
   <div class="opt" style="cursor:default"><span class="code">2</span><span class="tx">CO SKLÁDÁŠ<small>CELÁ RUKA = 4 SKUPINKY + 1 PÁR (DVĚ STEJNÉ). SKUPINKA JE BUĎ TROJICE STEJNÝCH (TŘIKRÁT 7 BAMBUSŮ), NEBO POSTUPKA TŘÍ ČÍSEL Z JEDNÉ BARVY (3-4-5 KRUHŮ). VĚTRY A DRACI TVOŘÍ JEN TROJICE.</small></span></div>
   <div class="opt" style="cursor:default"><span class="code">3</span><span class="tx">CO JE NA DLAŽDICÍCH<small>TŘI BARVY ČÍSEL 1–9: KRUHY (KOLEČKA), BAMBUSY (TYČKY, JEDNIČKA JE PTÁK) A ZNAKY (ČÍNSKÉ ČÍSLO NAD ČERVENÝM 萬). ČÍSLO JE I MALÉ V ROHU. VĚTRY: 東 VÝCHOD, 南 JIH, 西 ZÁPAD, 北 SEVER. DRACI: 中 ČERVENÝ, 發 ZELENÝ, PRÁZDNÝ RÁMEČEK BÍLÝ.</small></span></div>
+  <button class="opt" id="rmLayB"><span class="code">RO</span><span class="tx">ROZLOŽENÍ NA MOBILU: <span id="rmLayS"></span><small>MALÝ STŮL · KOMPAS · SEZNAM — KAŽDÉ ŤUKNUTÍ PŘEPNE NA DALŠÍ. NA POČÍTAČI JE VŽDY STŮL.</small></span></button>
   <button class="opt" id="rmTradB"><span class="code">ZN</span><span class="tx">VZHLED DLAŽDIC: <span id="rmTradS"></span><small>PŘEPNE MEZI ČÍNSKÝMI ZNAKY A JEDNODUCHÝMI BETONOVÝMI ZNAČKAMI</small></span></button>
   <div class="opt" style="cursor:default"><span class="code">4</span><span class="tx">BRANÍ CIZÍ DLAŽDICE<small>KDYŽ NĚKDO ODHODÍ DLAŽDICI, KTERÁ TI DOPLNÍ SKUPINKU, MŮŽEŠ SI JI VZÍT: PUNG = TROJICE, KONG = ČTVEŘICE, CHOW = POSTUPKA (JEN OD HRÁČE PŘED TEBOU). TA SKUPINKA PAK LEŽÍ VYLOŽENÁ A UŽ SE NEMĚNÍ. KDYŽ NECHCEŠ, DÁŠ DÁL.</small></span></div>
-  <div class="opt" style="cursor:default"><span class="code">5</span><span class="tx">RÁDCE<small>ŽLUTÝ PRUH NAD RUKOU TI VŽDY ŘEKNE, CO SE DĚJE A CO UDĚLAT. DOPORUČENÁ DLAŽDICE MÁ RÁMEČEK, DOPORUČENÉ TLAČÍTKO PODTRŽENÍ. VYPNEŠ HO TLAČÍTKEM RÁDCE.</small></span></div>
+  <div class="opt" style="cursor:default"><span class="code">5</span><span class="tx">RÁDCE A NÁPOVĚDA<small>ZAPNUTÝ RÁDCE TI V PRUHU NAD RUKOU RADÍ KAŽDÝ TAH: DOPORUČENÁ DLAŽDICE MÁ RÁMEČEK, DOPORUČENÉ TLAČÍTKO JE ZVÝRAZNĚNÉ. KDYŽ HO VYPNEŠ, MÁŠ JEDNU NÁPOVĚDU ZA KOLO — TLAČÍTKO NÁPOVĚDA TI PORADÍ JEN S JEDNÍM TAHEM.</small></span></div>
   <div class="opt" style="cursor:default"><span class="code">6</span><span class="tx">BODY<small>ZÁKLAD 10 BODŮ, KAŽDÝ BONUS ZDVOJNÁSOBUJE: LÍZNUTÁ VÝHERNÍ DLAŽDICE, NIC NEVYLOŽENO, TROJICE DRAKŮ, SVŮJ VÍTR, VŠECHNO V JEDNÉ BARVĚ A DALŠÍ.</small></span></div>
   <div class="spacer"></div>
   <button class="opt" data-close><span class="code">OK</span><span class="tx">JDEME HRÁT</span></button>
@@ -3185,34 +3237,74 @@ function rmT(k,w,cls,attr){
   const K=MKINDS[k];
   return '<span class="mt'+(cls||"")+'"'+(attr||"")+' style="--w:'+w+'px;color:var(--f'+K.c+')">'+rmFace(K,w)+'</span>';
 }
+let rmLay="stul";
+try{ rmLay=localStorage.getItem("rmLay")||"stul"; }catch(e){}
+const RM_LAYS={stul:"MALÝ STŮL",kompas:"KOMPAS",seznam:"SEZNAM"};
+function rmDecKey(){ return rm.phase+"|"+rm.turn+"|"+rm.wall.length+"|"+(rm.last?rm.last.by+":"+rm.last.k:"")+"|"+rm.hands[0].length+"|"+rm.melds[0].length; }
 function rmRender(){
   if(!rm) return;
   const live=rm.phase!=="over";
   const act = rm.phase==="claim" ? 0 : rm.turn;
   $("rmTop").innerHTML=[0,1,2,3].map(p=>'<div class="cell c-ps'+(live&&act===p?" on":"")+'"><i>'+RSHORT[p]+' · '+rmWind(p)+
     '</i><b>'+rmScores[p]+'</b></div>').join("")+'<div class="cell c-met"><i>ZEĎ</i><b>'+rm.wall.length+'</b></div>';
-  const wide=innerWidth>=860, dz=wide?34:24, dl=wide?46:36;
-  const blk=p=>'<div class="rmp p'+p+(live&&rm.turn===p?" on":"")+'"><div class="rmh"><b>'+RNAME[p]+'</b><i>'+
-      ({V:"VÝCHOD",J:"JIH",Z:"ZÁPAD",S:"SEVER"})[rmWind(p)]+(p===rm.dealer?" · ROZDÁVÁ":"")+'</i>'+
-      (p?'<span class="rmbk">'+"<i></i>".repeat(rm.hands[p].length)+'</span>':"")+
-      '<span class="rmml">'+rm.melds[p].map(m=>'<span class="rmm">'+m.tiles.map(k=>rmT(k,20)).join("")+'</span>').join("")+'</span></div>'+
-    '<div class="rmd">'+rm.disc[p].map((k,i)=>{const L=rm.last&&rm.last.by===p&&i===rm.disc[p].length-1; return rmT(k,L?dl:dz,L?" last":"");}).join("")+'</div></div>';
-  const mid='<div class="rmmid">'+(rm.seen?'<i>'+(rm.last?"PRÁVĚ ODHODIL ":"NAPOSLEDY ODHODIL ")+RNAME[rm.seen.by]+'</i>'+rmT(rm.seen.k,90,rm.last?" last":"")+'<b>'+RTN(rm.seen.k)+'</b>':'<i>ZATÍM NIKDO NIC NEODHODIL</i>')+
-    '<i>VE ZDI ZBÝVÁ '+rm.wall.length+'</i></div>';
-  $("rmTable").innerHTML=blk(1)+blk(2)+blk(3)+blk(0)+mid;
+  const L=innerWidth>=860?"desk":rmLay; $("rmApp").dataset.lay=L;
+  const WN={V:"VÝCHOD",J:"JIH",Z:"ZÁPAD",S:"SEVER"};
+  const isLast=(p,i)=>rm.last&&rm.last.by===p&&i===rm.disc[p].length-1;
+  const dsc=(p,sz,n)=>{ const d=rm.disc[p], st=n?Math.max(0,d.length-n):0;
+    return d.slice(st).map((k,i)=>rmT(k,sz,isLast(p,i+st)?" last":"")).join(""); };
+  const mld=(p,sz)=>rm.melds[p].map(m=>'<span class="rmm">'+m.tiles.map(k=>rmT(k,sz)).join("")+'</span>').join("");
+  const on=p=>live&&rm.turn===p?" on":"";
+  const midH=(big,row)=>'<div class="rmmid">'+(rm.seen?
+      (row?rmT(rm.seen.k,big,rm.last?" last":"")+'<div class="info"><i>'+(rm.last?"PRÁVĚ ODHODIL":"NAPOSLEDY ODHODIL")+'</i><b>'+RNAME[rm.seen.by]+'</b><b style="color:var(--acc)">'+RTN(rm.seen.k)+'</b><button class="all" data-all>VŠECHNY ODHOZENÉ ▸</button></div>'
+          :'<i>'+(rm.last?"PRÁVĚ ODHODIL ":"NAPOSLEDY ODHODIL ")+RNAME[rm.seen.by]+'</i>'+rmT(rm.seen.k,big,rm.last?" last":"")+'<b>'+RTN(rm.seen.k)+'</b>')
+      :'<i>ZATÍM NIKDO NIC NEODHODIL</i>')+(row?'':'<i>VE ZDI ZBÝVÁ '+rm.wall.length+'</i>')+'</div>';
+  let html="";
+  if(L==="desk"||L==="seznam"){
+    const dz=L==="desk"?34:21, dr=L==="desk"?26:21;
+    const blk=p=>'<div class="rmp p'+p+on(p)+'"><div class="rmh"><b>'+RNAME[p]+'</b><i>'+WN[rmWind(p)]+(p===rm.dealer?" · ROZDÁVÁ":"")+'</i>'+
+        (p?'<span class="rmbk">'+"<i></i>".repeat(rm.hands[p].length)+'</span>':"")+'<span class="rmml">'+mld(p,20)+'</span></div>'+
+        '<div class="rmd">'+dsc(p,L==="desk"&&(p===1||p===3)?dz:dr)+'</div></div>';
+    html=blk(1)+blk(2)+blk(3)+blk(0)+(L==="desk"?midH(90):"");
+  } else if(L==="stul"){
+    const blk=(p,side)=>'<div class="rmp p'+p+(side?" side":"")+on(p)+'"><div class="rmh"><b>'+(p?"AUT "+"·ABC"[p]:"TY")+'</b><i>'+rmWind(p)+'</i>'+
+        (p?'<s>'+rm.hands[p].length+'</s>':"")+'</div>'+(rm.melds[p].length?'<div class="rmml">'+mld(p,13)+'</div>':"")+
+        '<div class="rmd">'+dsc(p,side?22:20)+'</div></div>';
+    html=blk(1,1)+blk(2)+blk(3,1)+blk(0)+midH(58);
+  } else {
+    const card=p=>'<div class="rmcard'+on(p)+'"><b>'+RNAME[p]+'</b><i>'+WN[rmWind(p)]+(p===rm.dealer?" · ROZDÁVÁ":"")+'</i>'+
+        '<div class="n">'+rm.hands[p].length+'<small>V RUCE</small></div><div class="ml">'+mld(p,12)+'</div><div class="ds">'+dsc(p,20,4)+'</div></div>';
+    html='<div class="rmopp">'+card(3)+card(2)+card(1)+'</div>'+midH(74,1)+
+      '<div class="rmme'+on(0)+'"><b>TVOJE ODHOZENÉ'+(rm.melds[0].length?' · VYLOŽENO '+rm.melds[0].length:'')+'</b><div class="ds">'+dsc(0,20,16)+'</div></div>';
+  }
+  $("rmTable").innerHTML=html;
   const mm=document.querySelector("#rmTable .rmmid");
-  if(mm&&mm.offsetParent){ const t=mm.querySelector(".mt"), avail=mm.clientHeight-84;
+  if(mm&&mm.offsetParent&&L!=="kompas"){ const t=mm.querySelector(".mt"), avail=mm.clientHeight-84;
     mm.classList.toggle("tight",avail<70);
-    if(t){ const w=Math.max(24,Math.min(90,Math.floor((mm.classList.contains("tight")?mm.clientHeight-14:avail)/1.34))); t.style.setProperty("--w",w+"px"); } }
-  const adv=rmAdvice(), tip=$("rmTip");
-  tip.classList.toggle("off",!rmAdv); tip.classList.toggle("you",!!(adv&&adv.you));
-  tip.innerHTML=adv?'<span class="tk">'+adv.tag+'</span><span class="tx">'+adv.html+'</span>':"";
+    if(t){ const w=Math.max(24,Math.min(L==="stul"?66:90,Math.floor((mm.classList.contains("tight")?mm.clientHeight-14:avail)/1.34))); t.style.setProperty("--w",w+"px"); } }
+  if(mm&&L==="kompas"){ const t=mm.querySelector(".mt"); if(t) t.style.setProperty("--w",Math.max(30,Math.min(80,Math.floor((mm.clientHeight-20)/1.34)))+"px"); }
+  const adv0=rmAdvice(), tip=$("rmTip"), dk=rmDecKey();
+  const showAdv=rmAdv||(rm.hintKey&&rm.hintKey===dk);
+  let adv=adv0;
+  if(adv0&&!showAdv){                       /* rádce vypnutý: jen co se děje, bez rady */
+    const hl=rm.hintNote===dk?"NÁPOVĚDA FUNGUJE, AŽ BUDEŠ NA TAHU.":rm.hintUsed?"NÁPOVĚDU V TOMHLE KOLE UŽ JSI POUŽIL.":"POTŘEBUJEŠ RADU? ŤUKNI NA NÁPOVĚDA — MÁŠ JEDNU ZA KOLO.";
+    let h0;
+    if(rm.phase==="claim") h0=RNAME[rm.last.by]+" ODHODIL "+rmT(rm.last.k,22)+" — MŮŽEŠ SI HO VZÍT, NEBO DÁT DÁL.";
+    else if(adv0.tag==="VÝHRA") h0="MÁŠ SLOŽENO!";
+    else if(adv0.tag==="TVŮJ TAH") h0="ODHOĎ JEDNU DLAŽDICI — DVAKRÁT NA NI ŤUKNI.";
+    else if(adv0.tag==="KONEC") h0="KOLO SKONČILO.";
+    else h0=rm.turn===0?"ODHODIL JSI — AUTOMATY SE ROZHODUJÍ.":"HRAJE "+RNAME[rm.turn]+".";
+    adv={you:adv0.you, tag:adv0.tag, html:h0+"<small>"+hl+"</small>"};
+  }
+  tip.classList.remove("off"); tip.classList.toggle("you",!!(adv&&adv.you)); tip.classList.toggle("hint",!rmAdv&&!!showAdv);
+  tip.innerHTML=adv?'<span class="tk">'+(!rmAdv&&showAdv?"NÁPOVĚDA":adv.tag)+'</span><span class="tx">'+adv.html+'</span>':"";
+  const HB=$("rmHintB"); HB.classList.toggle("dim",rmAdv||!!rm.hintUsed); HB.classList.toggle("hint",!rmAdv&&!rm.hintUsed);
+  $("rmHintS").textContent=rmAdv?"—":rm.hintUsed?"POUŽITA":"1× ZA KOLO";
   /* ruka: seřazená, právě líznutá dlaždice stojí zvlášť vpravo */
   const h=rm.hands[0], idx=h.map((_,i)=>i);
   let hold=-1; if(rm.drawn>=0) hold=h.lastIndexOf(rm.drawn);
   const rest=idx.filter(i=>i!==hold).sort((a,b)=>h[a]-h[b]||a-b);
   const W=$("rmStage").clientWidth-10;
-  const cls=i=>(rmSel===i?" sel":"")+(rmAdv&&adv&&adv.recTile===i?" adv":"");
+  const cls=i=>(rmSel===i?" sel":"")+(showAdv&&adv&&adv.recTile===i?" adv":"");
   /* skupinky (hotové / rozdělané / samotné), líznutá dlaždice jako poslední samostatná */
   const G=rmGroups(rest.map(i=>h[i])).map(g=>({t:g.t,ix:g.p.map(n=>rest[n])}));
   if(hold>=0) G.push({t:"new",ix:[hold]});
@@ -3238,9 +3330,9 @@ function rmRender(){
     a=rm.opts.map((o,i)=>{
       const lab=o.t==="win"?"MAHJONG<small>VÝHRA</small>":o.t==="kong"?"KONG<small>ČTVEŘICE</small>":o.t==="pung"?"PUNG<small>TROJICE</small>":
         "CHOW "+[rm.last.k,...o.use].sort((x,y)=>x-y).map(k=>MKINDS[k].t).join("")+"<small>POSTUPKA</small>";
-      const rc=rmAdv&&adv&&adv.recBtn===String(i)?" rec":"";
+      const rc=showAdv&&adv&&adv.recBtn===String(i)?" rec":"";
       return '<button data-a="'+i+'" class="'+(o.t==="win"?"win":"")+rc+'">'+lab+'</button>'; }).join("")+
-      '<button data-a="pass" class="pass'+(rmAdv&&adv&&adv.recBtn==="pass"?" rec":"")+'">DÁL<small>NEBRAT</small></button>';
+      '<button data-a="pass" class="pass'+(showAdv&&adv&&adv.recBtn==="pass"?" rec":"")+'">DÁL<small>NEBRAT</small></button>';
   } else if(rm.phase==="discard"&&rm.turn===0){
     a=(rmIsWin(h,rm.melds[0].length)?'<button data-a="tsumo" class="win">MAHJONG</button>':"")+
       '<span class="st">'+(rmSel<0?"ŤUKNI NA DLAŽDICI, KTEROU CHCEŠ ODHODIT":"ŤUKNI NA NI ZNOVU = ODHODIT")+'</span>';
@@ -3352,6 +3444,19 @@ $("rmActs").addEventListener("click",e=>{
 $("rmRulesB").onclick=()=>openOv($("rmRules"));
 const rmTradLbl=()=>{ $("rmTradS").textContent=rmTrad?"ČÍNSKÉ ZNAKY":"BETONOVÉ ZNAČKY"; };
 rmTradLbl();
+const rmLayLbl=()=>{ $("rmLayS").textContent=RM_LAYS[rmLay]; };
+rmLayLbl();
+$("rmLayB").onclick=()=>{ const o=Object.keys(RM_LAYS); rmLay=o[(o.indexOf(rmLay)+1)%o.length];
+  try{ localStorage.setItem("rmLay",rmLay); }catch(e){} rmLayLbl(); rmRender(); };
+$("rmHintB").onclick=()=>{ if(!rm||rmAdv||rm.hintUsed||rm.phase==="over") return;
+  const a=rmAdvice(); if(!a||!a.you){ rm.hintNote=rmDecKey(); rmRender(); return; }
+  rm.hintUsed=true; rm.hintKey=rmDecKey(); rmRender(); };
+$("rmTable").addEventListener("click",e=>{ if(e.target.closest("[data-all]")) rmShowAll(); });
+function rmShowAll(){
+  $("rmAllL").innerHTML=[1,2,3,0].map(p=>'<div class="rmal"><h3>'+RNAME[p]+' · '+rm.disc[p].length+'</h3><div>'+
+    (rm.disc[p].map(k=>rmT(k,30)).join("")||'<i style="font-style:normal;color:var(--grey);font-size:10px;letter-spacing:.14em">NIC</i>')+'</div></div>').join("");
+  openOv($("rmAllOv"));
+}
 $("rmTradB").onclick=()=>{ rmTrad=!rmTrad; try{ localStorage.setItem("rmTrad",rmTrad?"1":"0"); }catch(e){} rmTradLbl(); rmRender(); };
 $("rmAdvS").textContent=rmAdv?"ZAP":"VYP";
 $("rmAdvB").onclick=()=>{ rmAdv=!rmAdv; try{localStorage.setItem("rmAdv",rmAdv?"1":"0");}catch(e){}
