@@ -431,14 +431,15 @@ body::before{
 #rmTop .c-ps b{font-size:20px}
 .rmp{border-bottom:3px solid var(--line); padding:6px 8px 7px; background:rgba(0,0,0,.28)}
 .rmp.on{background:var(--deep); box-shadow:inset 5px 0 0 var(--acc)}
-.rmh{display:flex; align-items:center; gap:8px; min-height:24px; flex-wrap:wrap}
+.rmh{display:flex; align-items:center; gap:8px; min-height:30px; flex-wrap:nowrap}
 .rmh b{font-size:11px; font-weight:900; letter-spacing:.12em}
-.rmh>i{font-style:normal; font-size:8.5px; letter-spacing:.18em; color:var(--grey)}
-.rmbk{display:flex; gap:2px}
+.rmh>i{font-style:normal; font-size:8.5px; letter-spacing:.18em; color:var(--grey); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; flex-shrink:1}
+.rmh b{white-space:nowrap; flex-shrink:0}
+.rmbk{display:flex; gap:2px; min-width:0; overflow:hidden; flex-shrink:1}
 .rmbk i{display:block; width:7px; height:13px; background:var(--slot)}
-.rmml{display:flex; gap:6px; margin-left:auto; flex-wrap:wrap}
+.rmml{display:flex; gap:4px; margin-left:auto; flex-wrap:nowrap; flex-shrink:0}
 .rmm{display:inline-flex; gap:1px}
-.rmd{display:flex; flex-wrap:wrap; align-items:flex-end; gap:2px; margin-top:5px; min-height:33px}
+.rmd{display:flex; flex-wrap:wrap; align-items:flex-end; gap:2px; margin-top:5px; min-height:52px}
 .mt{display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
   flex:0 0 auto; width:var(--w); height:calc(var(--w)*1.34); background:var(--card);
   border:2px solid var(--cardink); border-bottom-width:4px; border-bottom-color:var(--line);
@@ -452,11 +453,11 @@ body::before{
 .mt.last{border-color:var(--acc); border-bottom-color:var(--acc); background:var(--bone)}
 #rmMine{border-top:3px solid var(--bone); background:var(--black); padding:14px 4px 8px}
 #rmTip{border-top:3px solid var(--bone); background:var(--bone); color:var(--black);
-  padding:8px 10px; display:flex; align-items:center; gap:10px; min-height:52px}
+  padding:6px 10px; display:flex; align-items:center; gap:10px; height:84px; flex:0 0 84px; overflow:hidden}
 #rmTip.off{display:none}
 #rmTip .tk{flex:0 0 auto; font-size:9px; font-weight:900; letter-spacing:.2em;
   background:var(--black); color:var(--bone); padding:4px 6px}
-#rmTip .tx{flex:1; min-width:0; font-size:12px; font-weight:900; letter-spacing:.04em; line-height:1.3}
+#rmTip .tx{flex:1; min-width:0; font-size:11.5px; font-weight:900; letter-spacing:.03em; line-height:1.28; max-height:72px; overflow:hidden}
 #rmTip .tx small{display:block; font-size:9.5px; font-weight:700; letter-spacing:.12em; color:#555; margin-top:2px}
 #rmTip .mt{vertical-align:middle; margin:0 1px}
 #rmTip.you{background:var(--acc)}
@@ -465,22 +466,24 @@ body::before{
 .rmacts button.rec{box-shadow:inset 0 -6px 0 var(--acc)}
 .rmacts button small{display:block; font-size:8px; letter-spacing:.14em; margin-top:3px; opacity:.75}
 .rmsuit{flex:0 0 5px}
-.rmg{display:flex; gap:1px; padding-bottom:3px; border-bottom:3px solid transparent; margin:0 4px}
+.rmg{display:flex; gap:1px; padding-bottom:3px; border-bottom:3px solid transparent; margin:0 2px; align-self:flex-end}
 .rmg.set{border-bottom-color:var(--acc)}
 .rmg.part{border-bottom:3px dashed var(--grey)}
+.rmg.pair{border-bottom:3px solid var(--bone)}
 #rmLeg{display:flex; justify-content:center; gap:14px; font:700 9px/1 Archivo,sans-serif; letter-spacing:.08em; color:var(--grey); margin-top:5px}
 #rmLeg i{display:inline-block; width:18px; height:0; border-bottom:3px solid var(--acc); vertical-align:middle; margin-right:5px}
 #rmLeg i.d{border-bottom:3px dashed var(--grey)}
-#rmHand{display:flex; flex-direction:column; align-items:center; gap:12px; min-height:40px}
+#rmLeg i.p{border-bottom:3px solid var(--bone)}
+#rmHand{display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:12px; min-height:40px}
 .rmrow{display:flex; justify-content:center; align-items:flex-end}
-.rmg.new{margin-left:10px}
+.rmg.new{margin-left:8px}
 #rmHand .mt{cursor:pointer; transition:transform 120ms var(--heavy)}
 #rmHand .mt.sel{transform:translateY(-9px); border-color:var(--acc); border-bottom-color:var(--acc)}
 .rmgap{flex:0 0 7px}
-.rmacts{display:flex; min-height:46px; border-top:3px solid var(--bone); background:var(--black)}
+.rmacts{display:flex; height:54px; flex:0 0 54px; border-top:3px solid var(--bone); background:var(--black)}
 .rmacts button{flex:1; font:inherit; font-weight:900; font-size:11.5px; letter-spacing:.1em;
   color:var(--black); background:var(--bone); border:0; border-left:3px solid var(--black);
-  padding:12px 4px; cursor:pointer}
+  padding:0 4px; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center}
 .rmacts button:first-child{border-left:0}
 .rmacts button.pass{background:var(--black); color:var(--bone); border-left:3px solid var(--bone)}
 .rmacts button.win{background:var(--acc); color:var(--black)}
@@ -680,7 +683,7 @@ body::before{
   <div id="rmStage">
     <div id="rmTable"></div>
     <div id="rmTip"></div>
-    <div id="rmMine"><div id="rmHand"></div><div id="rmLeg"><span><i></i>HOTOVÁ SADA</span><span><i class="d"></i>ROZDĚLANÁ</span></div></div>
+    <div id="rmMine"><div id="rmHand"></div><div id="rmLeg"><span><i></i>HOTOVÁ SADA</span><span><i class="p"></i>PÁR</span><span><i class="d"></i>ROZDĚLANÁ</span></div></div>
     <div class="rmacts" id="rmActs"></div>
   </div>
   <nav class="bar" id="rmBar">
@@ -2941,7 +2944,7 @@ function rmGroups(ks){
     tryG([f],"one",0);
     memo.set(key,best); return best;
   };
-  const g=go(ks.map(()=>0)).g.map(x=>({t:x.t==="pair"?"part":x.t,p:x.p.sort((m,n)=>m-n)}));
+  const g=go(ks.map(()=>0)).g.map(x=>({t:x.t,p:x.p.sort((m,n)=>m-n)}));
   return g.sort((x,y)=>x.p[0]-y.p[0]);
 }
 function rmShanten(c,nm){
@@ -3178,18 +3181,21 @@ function rmRender(){
   /* skupinky (hotové / rozdělané / samotné), líznutá dlaždice jako poslední samostatná */
   const G=rmGroups(rest.map(i=>h[i])).map(g=>({t:g.t,ix:g.p.map(n=>rest[n])}));
   if(hold>=0) G.push({t:"new",ix:[hold]});
-  /* šířka řady v počtech dlaždic + pevné mezery (okraje skupin 8px, mezery 1px) */
-  const rowW=(gs,w)=>gs.reduce((a,g)=>a+g.ix.length*w+(g.ix.length-1)+8,0);
-  const fit=gs=>Math.floor((W-gs.reduce((a,g)=>a+(g.ix.length-1)+8,0))/Math.max(1,gs.reduce((a,g)=>a+g.ix.length,0)));
-  let rows=[G], hw=fit(G);
-  if(hw<40 && G.length>1){                 /* úzký displej: dvě vyrovnané řady velkých dlaždic */
+  /* PEVNÁ velikost dlaždic podle šířky displeje (počítá s nejhorším případem 14 dlaždic),
+     aby se nic neposouvalo, když se ruka mění */
+  const hw1=Math.floor((W-14*4-6)/14.2);
+  const two=hw1<40, hw=two?Math.min(56,Math.floor((W-46)/8)):Math.min(58,hw1);
+  const tiles=gs=>gs.reduce((a,g)=>a+g.ix.length,0);
+  let rows=[G];
+  if(two&&G.length>1){                      /* dvě řady: rozdělení s nejmenší delší řadou */
     let best=null;
-    for(let c=1;c<G.length;c++){ const r=[G.slice(0,c),G.slice(c)], w=Math.min(fit(r[0]),fit(r[1]));
-      if(!best||w>best.w) best={w,r}; }
-    rows=best.r; hw=best.w;
+    for(let c=1;c<G.length;c++){ const r=[G.slice(0,c),G.slice(c)], m=Math.max(tiles(r[0]),tiles(r[1]))*100+Math.abs(tiles(r[0])-tiles(r[1]));
+      if(!best||m<best.m) best={m,r}; }
+    rows=best.r;
   }
-  hw=Math.max(18,Math.min(58,hw));
-  $("rmHand").innerHTML=rows.map(r=>'<div class="rmrow">'+r.map(g=>'<span class="rmg '+g.t+'">'+
+  const rowH=Math.round(hw*1.34)+6, nR=two?2:1;
+  const HE=$("rmHand"); HE.style.height=(nR*rowH+(nR-1)*12)+"px";
+  HE.innerHTML=rows.map(r=>'<div class="rmrow" style="height:'+rowH+'px">'+r.map(g=>'<span class="rmg '+g.t+'">'+
       g.ix.map(i=>rmT(h[i],hw,cls(i),' data-h="'+i+'"')).join("")+'</span>').join("")+'</div>').join("");
   /* nabídka tahů */
   const A=$("rmActs"); let a="";
