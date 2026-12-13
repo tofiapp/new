@@ -478,6 +478,8 @@ body::before{
   background:var(--black); color:var(--bone); border:3px solid var(--bone); margin-left:-3px}
 .rmseg button:first-child{margin-left:0}
 .rmseg button.on{background:var(--bone); color:var(--black)}
+.rmacts button.picked{box-shadow:inset 0 0 0 4px var(--bone)}
+.rmacts button.picked::before{content:"TVOJE VOLBA"; display:block; font-size:8px; letter-spacing:.16em; opacity:.8; margin-bottom:2px}
 .rmmid.tight{flex-direction:row; gap:14px} .rmmid.tight i:last-child{display:none}
 .rmal{border:3px solid var(--line); padding:8px; margin-bottom:-3px}
 .rmal h3{margin:0 0 6px; font-size:11px; letter-spacing:.16em}
@@ -689,9 +691,10 @@ body::before{
   #rmTW{display:contents}
   #rmStage>#rmTW>#rmTable, #rmTable{order:1}
   #rmMine{order:2}
-  #rmCtl, #rmCtl.show, #rmCtl.flow{order:3; position:static; display:flex; flex:0 0 clamp(104px,12vh,150px); height:clamp(104px,12vh,150px);
+  #rmCtl, #rmCtl.show, #rmCtl.flow{order:3; position:static; display:flex; flex:0 0 clamp(150px,18vh,210px); height:clamp(150px,18vh,210px);
     border:0; border-top:3px solid var(--bone); box-shadow:none; margin:0}
-  #rmCtl #rmTip{min-height:0}
+  #rmCtl #rmTip{min-height:0; overflow-y:auto}
+  #rmCtl #rmTip .tx{max-height:none}
   #rmMine{border-top:3px solid var(--bone)}
   #rmTable .rmh b{font-size:clamp(11px,.85vw,17px)} #rmTable .rmh>i{font-size:clamp(8.5px,.62vw,12px)}
   .rmmid i{font-size:clamp(10px,.7vw,14px)} .rmmid b{font-size:clamp(12px,.95vw,20px)}
@@ -972,7 +975,8 @@ body::before{
   <div class="opt" style="cursor:default"><span class="code">TV</span><span class="tx">PŘENOS (UČENÍ)<small>JAKO V PŘENOSECH POKERU: ODKRYTÉ RUCE SOUPEŘŮ, KOLIK KOMU CHYBÍ, ŠANCE NA VÝHRU A NAD TVÝMI DLAŽDICEMI, CO UDĚLÁ KTERÝ ODHOZ.</small>
     <span class="rmseg" id="rmCastSeg"><button data-c="0">VYP</button><button data-c="1">ZAP</button></span></span></div>
   <button class="opt" id="rmTradB"><span class="code">ZN</span><span class="tx">DLAŽDICE: <span id="rmTradS"></span><small>ČÍNSKÉ ZNAKY, NEBO JEDNODUCHÉ BETONOVÉ ZNAČKY</small></span></button>
-  <button class="opt" id="rmAdvB"><span class="code">RA</span><span class="tx">RÁDCE: <span id="rmAdvS"></span><small>ZAPNUTÝ RADÍ KAŽDÝ TAH. VYPNUTÝ: NAHOŘE MÁŠ TLAČÍTKO ? S JEDNOU NÁPOVĚDOU ZA KOLO A PRUH S RADOU SE UKÁŽE, JEN KDYŽ HO CHCEŠ.</small></span></button>
+  <div class="opt" style="cursor:default"><span class="code">RA</span><span class="tx">RÁDCE<small>VYP: NAHOŘE MÁŠ ? S JEDNOU NÁPOVĚDOU ZA KOLO. CVIČENÍ: NEJDŘÍV SE ROZHODNEŠ SÁM, PAK SE ODKRYJE RADA A POČÍTÁ SE SHODA. ZAP: RADÍ KAŽDÝ TAH HNED.</small>
+    <span class="rmseg" id="rmAdvSeg"><button data-m="0">VYP</button><button data-m="q">CVIČENÍ</button><button data-m="1">ZAP</button></span></span></div>
   <button class="opt" id="rmLvlB"><span class="code">AU</span><span class="tx">AUTOMATY: <span id="rmLvlS"></span><small>LEHČÍ NEBEROU ODHOZY, TĚŽŠÍ HRAJÍ NA VÝHRU</small></span></button>
   <button class="opt" id="rmNewB"><span class="code">NO</span><span class="tx">NOVÁ HRA<small>SKÓRE OD NULY</small></span></button>
   <button class="opt" id="rmBackB"><span class="code">◀</span><span class="tx">ZPĚT NA VÝBĚR HER</span></button>
@@ -3291,7 +3295,16 @@ function rmBotDiscard(p){
     if(sc>best+1){ best=sc; opts=[d]; } else if(Math.abs(sc-best)<=1) opts.push(d); }
   return opts[Math.floor(Math.random()*opts.length)];
 }
-try{ rmAdv = localStorage.getItem("rmAdv")!=="0"; }catch(e){}
+var rmQuiz=false, rmQ={n:0,ok:0};
+try{ const v=localStorage.getItem("rmAdv"); rmQuiz=v==="q"; rmAdv=v!=="0"&&v!=="q"; }catch(e){}
+/* CVIČENÍ: shoduje se tvůj odhoz s rádcem? (stejná dlaždice, nebo stejně rychlá) */
+function rmQuizOk(i){
+  const a=rmAdvice(); if(!a||a.recTile===undefined) return {ok:true};
+  const h=rm.hands[0], nm=rm.melds[0].length, seen=rmSeen(0), U=136-seen.reduce((x,y)=>x+y,0);
+  const st=ix=>{ const c=rmCnt(h); c[h[ix]]--; const u=rmUk(c,nm,seen); return {d:h[ix],s:u.s,live:u.live,p:u.live/Math.max(1,U)}; };
+  const me=st(i), r=st(a.recTile);
+  return {ok:me.d===r.d||(me.s===r.s&&me.live>=r.live*.9), same:me.d===r.d, me, r, a};
+}
 const RTN=k=>{ const K=MKINDS[k]; if(!rmTrad) return K.g[0]==="s"?K.t+["■","▲","◆"][K.f]:K.g[0]==="w"?K.t:["DRAK ▢","DRAK △","DRAK ◇"][k-31];
   return K.g[0]==="s"?K.t+" "+["KRUHŮ","ZNAKŮ","BAMBUSŮ"][K.f]:K.g[0]==="w"?({V:"VÝCHOD",J:"JIH",Z:"ZÁPAD",S:"SEVER"})[K.t]:["ČERVENÝ DRAK","ZELENÝ DRAK","BÍLÝ DRAK"][k-31]; };
 function rmWaits(hand,nm){
@@ -3511,13 +3524,15 @@ function rmRender(){
     if(t){ const w=Math.max(24,Math.min(L==="stul"?46:L==="desk"?160:90,Math.floor((L==="stul"?mm.clientHeight-30:mm.classList.contains("tight")?mm.clientHeight-14:avail)/1.34))); t.style.setProperty("--w",w+"px"); } }
   if(mm&&L==="kompas"){ const t=mm.querySelector(".mt"); if(t) t.style.setProperty("--w",Math.max(30,Math.min(52,Math.floor((mm.clientHeight-16)/1.34)))+"px"); }
   const adv0=rmAdvice(), tip=$("rmTip"), dk=rmDecKey();
-  const showAdv=rmAdv||(rm.hintKey&&rm.hintKey===dk);
-  const hintOn=!rmAdv&&showAdv, used=!!rm.hintUsed&&!hintOn;
-  $("rmTop").insertAdjacentHTML("beforeend",(rmAdv?"":'<button class="c-hint'+(hintOn?" on":used?" dim":"")+'" data-hint><b>'+(used?"–":"?")+'</b><i>'+(hintOn?"RADA":used?"POUŽITO":"RADA 1×")+'</i></button>')+
+  const quizRev=rmQuiz&&((rm.phase==="discard"&&rm.turn===0&&rmSel>=0&&adv0&&adv0.recTile!==undefined)||(rm.phase==="claim"&&rm.quizPickKey===dk));
+  const showAdv=rmAdv||quizRev||(!rmQuiz&&rm.hintKey&&rm.hintKey===dk);
+  const hintOn=!rmAdv&&!rmQuiz&&showAdv, used=!!rm.hintUsed&&!hintOn;
+  $("rmTop").insertAdjacentHTML("beforeend",(rmAdv||rmQuiz?"":'<button class="c-hint'+(hintOn?" on":used?" dim":"")+'" data-hint><b>'+(used?"–":"?")+'</b><i>'+(hintOn?"RADA":used?"POUŽITO":"RADA 1×")+'</i></button>')+
     '<button class="c-menu" data-menu><b>≡</b><i>MENU</i></button>');
   let adv=adv0;
   if(adv0&&!showAdv){                       /* rádce vypnutý: jen co se děje, bez rady */
-    const hl=rm.hintNote===dk?"NÁPOVĚDA FUNGUJE, AŽ BUDEŠ NA TAHU.":(adv0.tag==="TVŮJ TAH"&&rmSel>=0)?"ŤUKNI NA NI ZNOVU = ODHODIT.":"";
+    const hl=rmQuiz?(rm.phase==="claim"?"CVIČENÍ: CO UDĚLÁŠ? ŤUKNI NA SVOU VOLBU — PAK ODKRYJU, CO BY UDĚLAL RÁDCE.":adv0.tag==="TVŮJ TAH"?"CVIČENÍ: NEJDŘÍV SE ROZHODNI SÁM — ŤUKNI NA DLAŽDICI. PAK ODKRYJU RADU.":"")
+      :rm.hintNote===dk?"NÁPOVĚDA FUNGUJE, AŽ BUDEŠ NA TAHU.":(adv0.tag==="TVŮJ TAH"&&rmSel>=0)?"ŤUKNI NA NI ZNOVU = ODHODIT.":"";
     let h0;
     if(rm.phase==="claim") h0=RNAME[rm.last.by]+" ODHODIL "+rmT(rm.last.k,22)+" — MŮŽEŠ SI HO VZÍT, NEBO DÁT DÁL.";
     else if(adv0.tag==="VÝHRA") h0="MÁŠ SLOŽENO!";
@@ -3526,8 +3541,22 @@ function rmRender(){
     else h0=rm.turn===0?"ODHODIL JSI — AUTOMATY SE ROZHODUJÍ.":"HRAJE "+RNAME[rm.turn]+".";
     adv={you:adv0.you, tag:adv0.tag, html:h0+(hl?"<small>"+hl+"</small>":"")};
   }
+  if(quizRev&&adv0){                         /* CVIČENÍ: odkrytí rady a srovnání s tvou volbou */
+    const why=(adv0.html.split("<small>")[1]||"").replace("</small>","");
+    const sc="SHODA "+rmQ.ok+"/"+rmQ.n;
+    if(rm.phase==="claim"){
+      const nm2=x=>x==="pass"?"DÁL":({win:"MAHJONG",pung:"PUNG",kong:"KONG",chow:"CHOW"})[rm.opts[+x].t];
+      const ok=adv0.recBtn===rm.quizPick;
+      adv={you:true, tag:sc, html:(ok?"✓ SHODA — RÁDCE BY TAKY ZVOLIL "+nm2(rm.quizPick)+".":"TY: "+nm2(rm.quizPick)+" · RÁDCE: "+nm2(adv0.recBtn)+".")+
+        "<small>"+why+"<br>ŤUKNI ZNOVU NA TLAČÍTKO = POTVRDIT (MŮŽEŠ ZVOLIT I JINÉ).</small>", recBtn:adv0.recBtn};
+    } else {
+      const q=rmQuizOk(rmSel), f=x=>"CHYBÍ "+(x.s+1)+", POSUNE "+x.live+" ("+rmPct(x.p)+" %)";
+      adv={you:true, tag:sc, recTile:adv0.recTile, html:(q.same?"✓ SHODA — "+rmT(q.me.d,22)+" JE DOBRÁ VOLBA.":q.ok?"✓ SKORO STEJNĚ DOBRÉ JAKO RADA "+rmT(q.r.d,22)+".":"RÁDCE BY ODHODIL "+rmT(q.r.d,22)+", NE "+rmT(q.me.d,22)+".")+
+        "<small>TVOJE VOLBA: "+f(q.me)+(q.same?"":" · RADA: "+f(q.r))+".<br>"+why+"<br>ŤUKNI ZNOVU NA SVOU DLAŽDICI = ODHODIT, NEBO VYBER JINOU.</small>"};
+    }
+  }
   tip.classList.remove("off"); tip.classList.toggle("you",!!(adv&&adv.you)); tip.classList.toggle("hint",!rmAdv&&!!showAdv);
-  tip.innerHTML=adv?'<span class="tk">'+(!rmAdv&&showAdv?"NÁPOVĚDA":adv.tag)+'</span><span class="tx">'+adv.html+'</span>':"";
+  tip.innerHTML=adv?'<span class="tk">'+(hintOn?"NÁPOVĚDA":adv.tag)+'</span><span class="tx">'+adv.html+'</span>':"";
   /* ruka: seřazená, právě líznutá dlaždice stojí zvlášť vpravo */
   const h=rm.hands[0], idx=h.map((_,i)=>i);
   let hold=-1; if(rm.drawn>=0) hold=h.lastIndexOf(rm.drawn);
@@ -3569,8 +3598,9 @@ function rmRender(){
       const lab=o.t==="win"?"MAHJONG<small>VÝHRA</small>":o.t==="kong"?"KONG<small>ČTVEŘICE</small>":o.t==="pung"?"PUNG<small>TROJICE</small>":
         "CHOW "+[rm.last.k,...o.use].sort((x,y)=>x-y).map(k=>MKINDS[k].t).join("")+"<small>POSTUPKA</small>";
       const rc=showAdv&&adv&&adv.recBtn===String(i)?" rec":"";
-      return '<button data-a="'+i+'" class="'+(o.t==="win"?"win":"")+rc+'">'+lab+'</button>'; }).join("")+
-      '<button data-a="pass" class="pass'+(showAdv&&adv&&adv.recBtn==="pass"?" rec":"")+'">DÁL<small>NEBRAT</small></button>';
+      const pk=quizRev&&rm.quizPick===String(i)?" picked":"";
+      return '<button data-a="'+i+'" class="'+(o.t==="win"?"win":"")+rc+pk+'">'+lab+'</button>'; }).join("")+
+      '<button data-a="pass" class="pass'+(showAdv&&adv&&adv.recBtn==="pass"?" rec":"")+(quizRev&&rm.quizPick==="pass"?" picked":"")+'">DÁL<small>NEBRAT</small></button>';
   } else if(rm.phase==="discard"&&rm.turn===0){
     a=(rmCanWin(0,null,true)?'<button data-a="tsumo" class="win">MAHJONG</button>':"")+
       "";
@@ -3578,7 +3608,7 @@ function rmRender(){
   A.innerHTML=a;
   const hasB=a.indexOf("<button")>=0, C=$("rmCtl");
   C.classList.toggle("act",hasB); C.classList.toggle("flow",rmAdv);
-  C.classList.toggle("show",!rmAdv&&(hasB||hintOn||rm.hintNote===dk));
+  C.classList.toggle("show",!rmAdv&&(hasB||hintOn||quizRev||rm.hintNote===dk));
 }
 function rmNew(reset){
   clearTimeout(rmTimer);
@@ -3674,13 +3704,17 @@ $("rmHand").addEventListener("click",e=>{
   const el=e.target.closest(".mt"); if(!el||!rm||rm.turn!==0||rm.phase!=="discard") return;
   const i=+el.dataset.h;
   if(rmSel===i){ rmDiscard(0,rm.hands[0][i]); }
-  else { rmSel=i; sDraw(); rmRender(); }
+  else { rmSel=i; sDraw();
+    if(rmQuiz){ const dk=rmDecKey(); if(rm.quizSelKey!==dk){ rm.quizSelKey=dk; rmQ.n++; if(rmQuizOk(i).ok) rmQ.ok++; } }
+    rmRender(); }
 });
 $("rmActs").addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b||!rm) return;
   const a=b.dataset.a;
   if(a==="tsumo"){ if(rm.turn===0&&rm.phase==="discard") rmEnd({p:0,self:true}); return; }
   if(rm.phase!=="claim") return;
+  if(rmQuiz){ const dk=rmDecKey(); if(rm.quizPickKey!==dk){ rm.quizPick=a; rm.quizPickKey=dk; rmQ.n++;
+    const ad=rmAdvice(); if(ad&&ad.recBtn===a) rmQ.ok++; rmRender(); return; } }
   rm.phase="wait";
   rmResolve(a==="pass"?null:rm.opts[+a]);
 });
@@ -3710,9 +3744,10 @@ function rmShowAll(){
   openOv($("rmAllOv"));
 }
 $("rmTradB").onclick=()=>{ rmTrad=!rmTrad; try{ localStorage.setItem("rmTrad",rmTrad?"1":"0"); }catch(e){} rmTradLbl(); rmRender(); };
-$("rmAdvS").textContent=rmAdv?"ZAP":"VYP";
-$("rmAdvB").onclick=()=>{ rmAdv=!rmAdv; try{localStorage.setItem("rmAdv",rmAdv?"1":"0");}catch(e){}
-  $("rmAdvS").textContent=rmAdv?"ZAP":"VYP"; rmRender(); };
+const rmAdvLbl=()=>{ const m=rmQuiz?"q":rmAdv?"1":"0"; document.querySelectorAll("#rmAdvSeg button").forEach(b=>b.classList.toggle("on",b.dataset.m===m)); };
+rmAdvLbl();
+document.querySelectorAll("#rmAdvSeg button").forEach(b=>b.onclick=()=>{ const m=b.dataset.m; rmAdv=m==="1"; rmQuiz=m==="q"; rmQ={n:0,ok:0};
+  try{ localStorage.setItem("rmAdv",m); }catch(e){} rmAdvLbl(); rmRender(); });
 $("rmLvlS").textContent=rmHard?"TĚŽCÍ":"LEHCÍ";
 $("rmLvlB").onclick=()=>{ rmHard=!rmHard; try{localStorage.setItem("rmHard",rmHard?"1":"0");}catch(e){}
   $("rmLvlS").textContent=rmHard?"TĚŽCÍ":"LEHCÍ";
