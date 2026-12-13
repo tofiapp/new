@@ -1,0 +1,3307 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Beton">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADiklEQVR4Xu3dQW4TQRRFUYKYeROICXP2vwbmTBA7gUEkKyI07u+uqn7fPmdMbJS6et1JHOflcrl8gH/56NPCFnEgDuosB5aDOsuB5aDOcmA5qLMcWA7qLAeWgzrLgeWgznJgOaizHFgO6iwHloO6T/UP+dvPnz+OPwjDffny9eBjuqzgskKd5cByUGc52DTgq5X3jt8nUzXja0bLgXsO6iwHloM6y4HloM5yYDmosxxYDuosB5aDOsuB5aDOcmA5qJvyYp87zHityh7zXpf0/fPLt1+/9/wfYrmsTPT988vER59PHFN0z+KVOOZqXYk4xmsdxFvimK5vK+IYrG8K74ljhabFiGOkphFsEcciHbsRxzAdj///xLFOu3rEMUa7g99DHEv1akgcA/Q68v3EsVqjksRxVKPDrhLHCbr0JI5DuhzzfcRxjhZVieN+LQ74CHGcJr8tcdwp/2iPE8eZwgsTxz3CD3UUcZwsuTNxlCUf51jiOF9sbeKoiT3IGcQRIbM5cRRkHuE84kgRWJ449go8vNnEESStP3HsknZsa4gjS1SF4rgt6sBWEkecnBbFcUPOUa0njkQhRaa8D+m89wM9qPt7iR5hOdgkDsRBneXAclBnObAc1FkOLAd1loNNKd8+r9r66cPw73Y/3t8X269ZHDd/InX9B8MreUI94rjZxHsqOa7BPccdZbx18MOfWXocQ452yIM8odzLytgTfX00NyIloXGMLeNqyB8CnvG6pLO+Jvq/9MsKJ0qMY9JsvJr64A8mLo4Fh7fgKR5DVhzLjm3ZE7WWFQdRxMGmoDgWT/3ip+soKA7SiIP4y8opI3/KkzZiOYhfDgJZDiwHdZYDy0Gd5SB+OU55Ad8pT9qI5SB+OQgUtByLR37x03UUFAdpxEGTe45lU7/siVqLW44Fx7bgKR5DXByzf2lRGfslxkGI0N+V/fbr94yXaQ2Zjczfa50hNI7rxWVUIkOyeDbpl5UhhzrkQZ5QehzH70+Vcbfcy8pb1wPef5XRxHE94ri6WYkmBmoWx/tKZpvxPj5dNLjn4CziYJM4EAd1lgPLQZ3lwHJQZzmwHNRZDiwHdZYDy0Gd5WDTlNdzPM/rsx+b5cA9B3WWA8tBneVg08vlcvHp4Z8sB+45qLMcWA7qLAeWgzrLgeWgznJgOaizHFgO6iwHloM6y4HloM5yYDmosxxYDuosB5v+AH/9k1KK7zk+AAAAAElFTkSuQmCC">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADiklEQVR4Xu3dQW4TQRRFUYKYeROICXP2vwbmTBA7gUEkKyI07u+uqn7fPmdMbJS6et1JHOflcrl8gH/56NPCFnEgDuosB5aDOsuB5aDOcmA5qLMcWA7qLAeWgzrLgeWgznJgOaizHFgO6iwHloO6T/UP+dvPnz+OPwjDffny9eBjuqzgskKd5cByUGc52DTgq5X3jt8nUzXja0bLgXsO6iwHloM6y4HloM5yYDmosxxYDuosB5aDOsuB5aDOcmA5qJvyYp87zHityh7zXpf0/fPLt1+/9/wfYrmsTPT988vER59PHFN0z+KVOOZqXYk4xmsdxFvimK5vK+IYrG8K74ljhabFiGOkphFsEcciHbsRxzAdj///xLFOu3rEMUa7g99DHEv1akgcA/Q68v3EsVqjksRxVKPDrhLHCbr0JI5DuhzzfcRxjhZVieN+LQ74CHGcJr8tcdwp/2iPE8eZwgsTxz3CD3UUcZwsuTNxlCUf51jiOF9sbeKoiT3IGcQRIbM5cRRkHuE84kgRWJ449go8vNnEESStP3HsknZsa4gjS1SF4rgt6sBWEkecnBbFcUPOUa0njkQhRaa8D+m89wM9qPt7iR5hOdgkDsRBneXAclBnObAc1FkOLAd1loNNKd8+r9r66cPw73Y/3t8X269ZHDd/InX9B8MreUI94rjZxHsqOa7BPccdZbx18MOfWXocQ452yIM8odzLytgTfX00NyIloXGMLeNqyB8CnvG6pLO+Jvq/9MsKJ0qMY9JsvJr64A8mLo4Fh7fgKR5DVhzLjm3ZE7WWFQdRxMGmoDgWT/3ip+soKA7SiIP4y8opI3/KkzZiOYhfDgJZDiwHdZYDy0Gd5SB+OU55Ad8pT9qI5SB+OQgUtByLR37x03UUFAdpxEGTe45lU7/siVqLW44Fx7bgKR5DXByzf2lRGfslxkGI0N+V/fbr94yXaQ2Zjczfa50hNI7rxWVUIkOyeDbpl5UhhzrkQZ5QehzH70+Vcbfcy8pb1wPef5XRxHE94ri6WYkmBmoWx/tKZpvxPj5dNLjn4CziYJM4EAd1lgPLQZ3lwHJQZzmwHNRZDiwHdZYDy0Gd5WDTlNdzPM/rsx+b5cA9B3WWA8tBneVg08vlcvHp4Z8sB+45qLMcWA7qLAeWgzrLgeWgznJgOaizHFgO6iwHloM6y4HloM5yYDmosxxYDuosB5v+AH/9k1KK7zk+AAAAAElFTkSuQmCC">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#0B0B0B">
+<title>Beton hry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0B0B0B;
+  --concrete:#1A1A19;
+  --deep:#0E0E0D;
+  --line:#3A3A37;
+  --slot:#77776E;
+  --grey:#8C8C86;
+  --bone:#E9E9E4;
+  --card:#E9E9E4;
+  --mark:#C6C6C0;
+  --red:#D92B0C;
+  --acc:#D92B0C;
+  --cardink:#0B0B0B;
+  --slotbg:rgba(0,0,0,.55);
+  --markred:#E2A091;
+  --slow:420ms;
+  --heavy:cubic-bezier(.85,0,.15,1);
+  --cw:88px; --ch:123px;
+  --appH:100%;
+  --sat:env(safe-area-inset-top,0px);
+  --sab:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-reduced-motion: reduce){ :root{ --slow:1ms } }
+*{box-sizing:border-box; border-radius:0 !important; -webkit-tap-highlight-color:transparent;
+  -webkit-touch-callout:none}
+html,body{height:var(--appH,100%); background:var(--black)}
+html,body{position:fixed; top:0; left:0; right:0; bottom:0; width:100%;
+  overflow:hidden; overscroll-behavior:none; -webkit-text-size-adjust:100%}
+html{color-scheme:dark}
+body{
+  margin:0; color:var(--bone); overflow:hidden; overscroll-behavior:none;
+  font-family:"Archivo",Helvetica,Arial,sans-serif; font-weight:700; font-size:14px; letter-spacing:-.01em;
+  touch-action:manipulation; user-select:none; -webkit-user-select:none;
+  background-color:var(--concrete);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.030) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, transparent 0 63px, rgba(0,0,0,.55) 63px 66px),
+    repeating-linear-gradient(0deg, transparent 0 158px, rgba(0,0,0,.5) 158px 161px),
+    radial-gradient(circle at 32px 40px, rgba(0,0,0,.6) 0 2.5px, transparent 3px);
+  background-size:auto,auto,auto,66px 161px;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.55; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='c'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4'/><feColorMatrix type='saturate' values='0'/></filter><rect width='260' height='260' filter='url(%23c)' opacity='.6'/></svg>");
+}
+
+.app.seat1 .side{order:3; transform:rotate(180deg)}
+.app.seat1 .bar{order:-1; transform:rotate(180deg)}
+/* hráči po stranách: celá aplikace se otočí na šířku, lišty jdou k jejich bokům */
+.app.rot{position:fixed; top:0; left:0; width:var(--appH,100%); height:100vw;
+  flex-direction:row; transform-origin:0 0; padding-top:0; padding-left:var(--sat)}
+.app.rot2{transform:rotate(90deg) translateY(-100vw)}
+.app.rot3{transform:rotate(-90deg) translateX(calc(-1 * var(--appH,100%)))}
+.app.rot .side{flex:0 0 66px; border-right:3px solid var(--bone); border-bottom:0; overflow:hidden}
+.app.rot .slabs{display:flex; flex-direction:column; border-bottom:0}
+.app.rot .slab{flex-direction:column; border-bottom:0}
+.app.rot .s-a{display:none}
+.app.rot .cell{border-left:0; border-top:3px solid var(--bone); padding:6px 8px}
+.app.rot .cell:first-child{border-top:0}
+.app.rot .cell b{font-size:19px !important}
+.app.rot .bar{flex:0 0 46px; display:block; order:0; transform:none;
+  border-top:0; border-left:3px solid var(--bone)}
+.app.rot #carBar{height:100%; width:46px; border:0; margin:0}
+.app.rot #carBar .tg{width:46px; height:100%; writing-mode:vertical-rl;
+  text-orientation:mixed; letter-spacing:.3em; font-size:11px}
+.app.rot .barmenu{left:auto; right:100%; bottom:auto; top:0; width:220px;
+  grid-template-columns:repeat(2,1fr); border:3px solid var(--bone)}
+.app{position:relative; z-index:2; height:var(--appH,100%); padding-top:var(--sat); display:flex; flex-direction:column}
+
+/* ---- konzolové desky ---- */
+.slabs{background:var(--black); border-bottom:3px solid var(--bone)}
+.slab{display:flex; align-items:stretch; border-bottom:3px solid var(--bone); background:var(--black)}
+.slab:last-child{border-bottom:0}
+.s-a{width:100%}
+.s-b{width:100%}
+.s-c{width:78%; margin-left:auto; border-left:3px solid var(--bone)}
+.cell{padding:5px 11px; border-left:3px solid var(--bone); min-width:0}
+.cell:first-child{border-left:0}
+.cell i{display:block; font-style:normal; font-size:9px; font-weight:700; letter-spacing:.26em; color:var(--grey)}
+.cell b{display:block; font-weight:900; line-height:1; font-variant-numeric:tabular-nums; letter-spacing:-.04em}
+.c-score{flex:1 1 58%; padding:6px 12px 7px}
+.c-score b{font-size:clamp(34px,11.5vw,58px)}
+.c-met{flex:1 1 21%}
+.c-ps{flex:1 1 auto; min-width:0}
+.c-ps b{font-size:26px; margin-top:2px}
+.c-ps.on{background:var(--bone); color:var(--black)}
+.c-ps.on i{color:var(--black)} .c-ps.on b{color:var(--black)}
+.c-met b{font-size:20px; margin-top:3px}
+.c-cr{flex:1 1 40%}
+.c-cr b{font-size:20px; margin-top:3px; color:var(--bone)}
+.c-lv{flex:1 1 60%}
+.c-lv b{font-size:20px; margin-top:3px}
+.segs{display:flex; gap:3px; margin-top:5px}
+.segs span{flex:1; height:7px; background:var(--line)}
+.segs span.on{background:var(--bone)}
+.segs.red span.on{background:var(--acc)}
+.c-combo{flex:1; display:flex; align-items:center; gap:9px}
+.c-combo b{font-size:17px}
+.c-combo .segs{flex:1; margin-top:0}
+
+.turns{display:flex; background:var(--black); border-bottom:3px solid var(--bone)}
+.turns:empty{display:none}
+.turns{cursor:pointer}
+.slabs.hid{display:none}
+.tn{flex:1; padding:7px 10px; border-left:3px solid var(--bone); min-width:0;
+  font-size:9px; letter-spacing:.2em; color:var(--grey)}
+.tn:first-child{border-left:0}
+.tn b{display:block; font-size:24px; font-weight:900; letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums; color:var(--bone); margin-top:2px}
+.tn.on{background:var(--bone); color:var(--black)}
+.tn.on b{color:var(--black)}
+.quests{display:flex; overflow-x:auto; background:var(--black);
+  border-bottom:3px solid var(--bone); scrollbar-width:none}
+.quests::-webkit-scrollbar{display:none}
+.q{flex:0 0 auto; padding:6px 11px; border-left:3px solid var(--bone);
+  font-size:9.5px; letter-spacing:.16em; color:var(--grey); white-space:nowrap}
+.q:first-child{border-left:0}
+.q b{color:var(--bone); font-weight:900; font-variant-numeric:tabular-nums}
+.q.ok{color:var(--acc)} .q.ok b{color:var(--acc)}
+
+/* ---- deska ---- */
+#stage{flex:1; overflow:auto; overscroll-behavior:contain; padding:12px 0 4px}
+#board{position:relative; margin:0 auto; touch-action:none}
+.beam{position:absolute; background:var(--line); pointer-events:none}
+.beam.h{left:0; right:0; height:3px}
+.beam.v{width:3px; top:0}
+.tie{position:absolute; width:5px; height:5px; background:var(--deep); pointer-events:none}
+
+.slot{position:absolute; width:var(--cw); height:var(--ch);
+  border:3px solid var(--slot); background:var(--slotbg);
+  transition:background var(--slow) var(--heavy), border-color var(--slow) var(--heavy)}
+.slot::before{content:""; position:absolute; left:-3px; top:-3px; right:-3px; bottom:-3px;
+  border:3px solid transparent; pointer-events:none;
+  background:
+    linear-gradient(var(--bone),var(--bone)) left top/26% 3px no-repeat,
+    linear-gradient(var(--bone),var(--bone)) left top/3px 26% no-repeat,
+    linear-gradient(var(--bone),var(--bone)) right bottom/26% 3px no-repeat,
+    linear-gradient(var(--bone),var(--bone)) right bottom/3px 26% no-repeat}
+.slot.hot{border-color:var(--bone); background:var(--bone)}
+.slot.hot::before{opacity:0}
+.slot.hint{border-color:var(--acc); border-width:6px}
+.slot.from{border-color:var(--acc)}
+.slot .sm{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); opacity:.85}
+.slot .kk{font-weight:900; font-size:calc(var(--cw)*.4); color:var(--slot); line-height:1; letter-spacing:-.08em}
+.slot.lock{border-style:dashed}
+.slot .lk{position:absolute; left:0; right:0; bottom:6%; text-align:center;
+  font-size:calc(var(--cw)*.13); letter-spacing:.1em; color:var(--slot)}
+.slot.recycle::after{content:""; position:absolute; left:50%; top:50%; width:36%; height:36%;
+  transform:translate(-50%,-50%); border:3px solid var(--slot)}
+.count{position:absolute; z-index:400; pointer-events:none; background:var(--bone); color:var(--black);
+  font-weight:900; font-size:12px; padding:2px 6px; font-variant-numeric:tabular-nums;
+  transition:transform var(--slow) var(--heavy)}
+
+.card{position:absolute; width:var(--cw); height:var(--ch); left:0; top:0;
+  transition:transform var(--slow) var(--heavy); will-change:transform; user-select:none}
+.card.grab{cursor:grab}
+.card.dragging{transition:none; cursor:grabbing}
+.face{position:absolute; inset:0; border:3px solid var(--cardink); transition:opacity 140ms linear}
+.front{background:var(--card)}
+.card .front{opacity:1} .card .back{opacity:0}
+.card.down .front{opacity:0} .card.down .back{opacity:1}
+.card.dragging .front{border-width:6px}
+.card.press .front{background:var(--mark)}
+.card.press .wm .sh{background:var(--card)}
+.card.press .wm .sh.hollow{background:transparent; border-color:var(--card)}
+.card.press .wm .sh.tri.hollow{background:var(--card); border:0}
+.card.hl .front{background:var(--cardink)}
+.card.hl .rk{color:var(--bone)}
+.card.hl .front.r .rk{color:var(--red)}
+
+/* rub — čtyři betonové vzory */
+.back{background:var(--deep); border-color:var(--bone); overflow:hidden}
+.back::after{content:""; position:absolute; inset:0}
+.back.k0::after{background:repeating-linear-gradient(90deg, var(--bone) 0 3px, transparent 3px 11px); opacity:.5}
+.back.k1::after{background:radial-gradient(circle at 7px 8px, var(--bone) 0 2px, transparent 2.5px);
+  background-size:15px 17px; opacity:.55}
+.back.k2::after{background:
+  linear-gradient(var(--bone),var(--bone)) center 16%/70% 4px no-repeat,
+  linear-gradient(var(--bone),var(--bone)) center 38%/50% 4px no-repeat,
+  linear-gradient(var(--bone),var(--bone)) center 60%/30% 4px no-repeat,
+  linear-gradient(var(--bone),var(--bone)) center 82%/14% 4px no-repeat}
+.back.k3::after{background:linear-gradient(var(--bone),var(--bone)) center/100% 26% no-repeat; opacity:.9}
+.back.k4::after{background:repeating-linear-gradient(90deg,var(--bone) 0 2px,transparent 2px 7px); opacity:.45}
+.back.k5::after{background:
+  linear-gradient(var(--bone),var(--bone)) center/6px 74% no-repeat,
+  linear-gradient(var(--bone),var(--bone)) center/74% 6px no-repeat; opacity:.85}
+.back.k6::after{opacity:.45; background-size:18px 18px; background-position:0 0,9px 9px;
+  background-image:
+   linear-gradient(45deg,var(--bone) 25%,transparent 25% 75%,var(--bone) 75%),
+   linear-gradient(45deg,var(--bone) 25%,transparent 25% 75%,var(--bone) 75%)}
+.back.k7::after{background:repeating-radial-gradient(circle at 50% 50%,var(--bone) 0 2px,transparent 2px 10px); opacity:.5}
+.back.k8::after{background:repeating-linear-gradient(45deg,var(--bone) 0 3px,transparent 3px 12px); opacity:.4}
+.back.k9::after{background:
+  linear-gradient(var(--bone),var(--bone)) center/4px 100% no-repeat,
+  linear-gradient(var(--bone),var(--bone)) center 30%/100% 4px no-repeat,
+  linear-gradient(var(--bone),var(--bone)) center 70%/100% 4px no-repeat; opacity:.8}
+
+.rk{position:absolute; top:1%; left:7%; font-weight:900; color:var(--cardink);
+  font-size:calc(var(--cw)*.44); line-height:1; letter-spacing:-.1em}
+.mk{position:absolute; top:8%; right:7%}
+.wm{position:absolute; right:5%; bottom:4%}
+.sh{display:block; background:var(--cardink)}
+.sh.tri{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.sh.hollow{background:transparent; border:3px solid var(--cardink)}
+.sh.tri.hollow{background:var(--cardink); border:0; position:relative}
+.sh.tri.hollow::after{content:""; position:absolute; left:24%; top:34%; width:52%; height:58%;
+  background:var(--card); clip-path:polygon(50% 0,100% 100%,0 100%)}
+.sh.dia{transform:rotate(45deg)}
+.sh.bar{}
+.tile .sh{background:currentColor}
+.tile .sh.hollow{background:transparent; border-color:currentColor}
+.tile .sh.tri.hollow{background:currentColor; border:0}
+.tile .sh.tri.hollow::after{background:var(--card)}
+.tile .tnum{color:currentColor}
+.sh.r{background:var(--red)}
+.sh.r.hollow{background:transparent; border-color:var(--red)}
+.sh.tri.r.hollow{background:var(--red); border:0}
+.front.r .rk{color:var(--red)}
+.gl.r{color:var(--red)}
+.wm .sh{background:var(--mark)}
+.wm .sh.hollow{background:transparent; border-color:var(--mark)}
+.wm .sh.tri.hollow{background:var(--mark); border:0}
+.wm .sh.r{background:var(--markred)}
+.wm .sh.r.hollow{background:transparent; border-color:var(--markred)}
+.wm .sh.tri.r.hollow{background:var(--markred); border:0}
+.lg .sh.dia{transform:rotate(45deg)}
+.sh.bar{}
+.tile .sh{background:currentColor}
+.tile .sh.hollow{background:transparent; border-color:currentColor}
+.tile .sh.tri.hollow{background:currentColor; border:0}
+.tile .sh.tri.hollow::after{background:var(--card)}
+.tile .tnum{color:currentColor}
+.sh.r{background:var(--red)} .lg .sh.r.hollow{background:transparent; border-color:var(--red)}
+.card.hl .front .sh{background:var(--card)}
+.card.hl .front .sh.hollow{background:transparent; border-color:var(--card)}
+.card.hl .front .sh.tri.hollow{background:var(--card); border:0}
+.card.hl .front .sh.dia{transform:rotate(45deg)}
+.sh.bar{}
+.tile .sh{background:currentColor}
+.tile .sh.hollow{background:transparent; border-color:currentColor}
+.tile .sh.tri.hollow{background:currentColor; border:0}
+.tile .sh.tri.hollow::after{background:var(--card)}
+.tile .tnum{color:currentColor}
+.sh.r{background:var(--red)}
+.card.hl .front .sh.r.hollow{background:transparent; border-color:var(--red)}
+.card.hl .front .sh.tri.r.hollow{background:var(--red); border:0}
+
+/* figury a esa — dvojitý rámeček v barvě karty */
+.card.hon .front{border-width:6px}
+.card.hon .front::after{content:""; position:absolute; inset:3px;
+  border:2px solid var(--cardink); pointer-events:none}
+.card.hon .front.r::after{border-color:var(--red)}
+.card.hon .front.r{border-color:var(--red)}
+.card.hon .rk{top:2%; left:9%}
+.card.hon .mk{top:9%; right:9%}
+
+/* ražená karta — červený blok v rohu */
+.card.stamp .front::before{content:""; position:absolute; right:0; top:0;
+  width:34%; height:14%; background:var(--acc); z-index:2}
+.card.stamp:not(.hon) .front{border-color:var(--acc)}
+.card.stamp.hon .front::after{border-style:dashed}
+
+.gain{position:absolute; z-index:600; pointer-events:none; background:var(--bone); color:var(--black);
+  font-weight:900; font-size:12px; padding:2px 6px; letter-spacing:.04em;
+  animation:rise 900ms var(--heavy) forwards}
+.gain.big{background:var(--acc); color:var(--black)}
+@keyframes rise{to{transform:translateY(-34px); opacity:0}}
+
+/* ---- spodní lišta ---- */
+#carBar{display:block; position:relative; width:100%;
+  border-top:3px solid var(--bone); background:var(--black)}
+#carBar .tg{display:block; width:100%; height:34px; padding:0; border:0;
+  font-size:10px; font-weight:900; letter-spacing:.2em;
+  background:var(--bone); color:var(--black); cursor:pointer}
+#carBar .tg:active{background:var(--black); color:var(--bone)}
+.barmenu{position:absolute; left:0; right:0; bottom:100%; display:none;
+  grid-template-columns:repeat(2,1fr); background:var(--black);
+  border-top:3px solid var(--bone); border-bottom:3px solid var(--bone)}
+#carBar.open .barmenu{display:grid}
+.barmenu button{border-top:3px solid var(--bone)}
+.barmenu button:nth-child(-n+2){border-top:0}
+.barmenu button{border-left:3px solid var(--bone)}
+.barmenu button:nth-child(odd){border-left:0}
+.bar{display:grid; grid-template-columns:repeat(7,1fr); border-top:3px solid var(--bone); background:var(--black)}
+.bar button{font:inherit; font-weight:900; font-size:9.5px; letter-spacing:.06em; color:var(--bone);
+  background:var(--black); border:0; border-left:3px solid var(--bone);
+  padding:13px 2px calc(13px + env(safe-area-inset-bottom)); cursor:pointer;
+  transition:background 120ms linear, color 120ms linear}
+.bar button:first-child{border-left:0}
+.bar button:active{background:var(--bone); color:var(--black)}
+.bar button[disabled]{color:var(--line)}
+.bar button em{display:block; font-style:normal; font-size:8.5px; color:var(--grey); margin-top:3px; letter-spacing:.14em}
+.bar button:active em{color:var(--black)}
+
+/* ---- obrazovky ---- */
+.overlay{position:fixed; inset:0; z-index:900; overscroll-behavior:contain; background:var(--black); display:none;
+  flex-direction:column; padding:calc(20px + var(--sat)) 16px calc(20px + var(--sab)); overflow:auto}
+.overlay.on{display:flex}
+.overlay h2{margin:0 0 4px; font-weight:900; font-size:34px; letter-spacing:-.045em; line-height:.88}
+.overlay .sub{font-size:10px; letter-spacing:.28em; color:var(--grey); margin-bottom:18px}
+.tabs{display:flex; flex-wrap:wrap; margin-bottom:18px; border:3px solid var(--bone)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 33%; padding:10px 2px; font:inherit; font-weight:900; font-size:11px; letter-spacing:.12em;
+  color:var(--bone); background:var(--black); border:0; border-left:3px solid var(--bone); padding:11px 2px; cursor:pointer}
+.tabs button:first-child{border-left:0}
+.tabs button[aria-pressed="true"]{background:var(--bone); color:var(--black)}
+.opt{display:flex; align-items:center; gap:14px; width:100%; text-align:left; font:inherit;
+  font-weight:900; font-size:15px; color:var(--bone); background:var(--black);
+  border:3px solid var(--bone); padding:14px; margin-bottom:-3px; cursor:pointer;
+  transition:background 120ms linear, color 120ms linear}
+.opt:active,.opt[aria-pressed="true"]{background:var(--bone); color:var(--black)}
+.opt .code{flex:0 0 auto; font-size:13px; letter-spacing:.06em; border:3px solid currentColor; padding:6px 7px; min-width:52px; text-align:center}
+.opt .tx{flex:1; min-width:0}
+.opt .thumb{flex:0 0 64px; display:block}
+.opt small{display:block; font-size:10.5px; font-weight:500; letter-spacing:.07em; color:var(--grey); margin-top:5px}
+.opt[aria-pressed="true"] small{color:var(--black)}
+.opt .cost{flex:0 0 auto; font-size:13px; letter-spacing:.04em; color:var(--acc)}
+.opt:active .cost{color:var(--black)}
+.opt.off{color:var(--line); border-color:var(--line)}
+.opt.off small,.opt.off .cost{color:var(--line)}
+.spacer{height:20px}
+.res{display:grid; grid-template-columns:1fr 1fr; border:3px solid var(--bone); margin-bottom:20px}
+.res div{padding:13px; border-left:3px solid var(--bone); border-top:3px solid var(--bone)}
+.res div:nth-child(-n+2){border-top:0}
+.res div:nth-child(odd){border-left:0}
+.res i{display:block; font-style:normal; font-size:9.5px; letter-spacing:.22em; color:var(--grey)}
+.res b{display:block; font-weight:900; font-size:28px; line-height:1.15; font-variant-numeric:tabular-nums}
+.bdg{display:grid; grid-template-columns:repeat(2,1fr); border:3px solid var(--bone); margin-bottom:20px}
+.bdg div{padding:12px; border-left:3px solid var(--bone); border-top:3px solid var(--bone); color:var(--line)}
+.bdg div:nth-child(-n+2){border-top:0}
+.bdg div:nth-child(odd){border-left:0}
+.bdg div.on{color:var(--bone); background:var(--deep)}
+.bdg b{display:block; font-size:19px; font-weight:900}
+.bdg i{display:block; font-style:normal; font-size:9.5px; letter-spacing:.16em; margin-top:4px}
+.legend{display:flex; border:3px solid var(--bone); margin-bottom:20px}
+.lg{flex:1; display:flex; align-items:center; justify-content:center; gap:7px; padding:11px 2px;
+  border-left:3px solid var(--bone); font-size:9.5px; letter-spacing:.14em; color:var(--grey)}
+.lg:first-child{border-left:0}
+#winp .in{max-width:none; width:100%}
+.wgrid{display:grid; grid-template-columns:1fr; gap:0}
+.radio{border:3px solid var(--bone); background:var(--deep); padding:16px 10px 0; margin-bottom:-3px}
+.radio .rw{display:flex; gap:2px; justify-content:center; margin-bottom:2px}
+.radio .rw i{display:block; flex:0 0 auto; width:var(--rb,12px); height:var(--rb,12px); background:var(--line);
+  transform:scaleY(.14); transform-origin:bottom;
+  transition:transform 300ms var(--heavy), background 300ms linear}
+.radio .rw i.on{transform:scaleY(1); background:var(--bone)}
+.radio .rw i.on.r{background:var(--red)}
+.radio .stem{width:16%; height:30px; margin:0 auto; border:3px solid var(--bone);
+  border-top:0; background:var(--deep)}
+.radio .base{width:94%; height:5px; margin:2px auto 0; background:var(--bone)}
+.radio .cap{padding:9px 2px 12px; text-align:center; font-size:9.5px; letter-spacing:.24em; color:var(--grey)}
+@media (min-width:860px){ .wgrid{grid-template-columns:1fr 1fr; gap:24px}
+  .wgrid>div{min-width:0} .radio{margin-bottom:0} }
+.wtop{display:flex; align-items:stretch; border:3px solid var(--bone); margin-bottom:-3px}
+.wtop .big{flex:1; padding:12px 14px 14px}
+.wtop .big i{display:block; font-style:normal; font-size:10px; letter-spacing:.26em; color:var(--grey)}
+.wtop .big b{display:block; font-weight:900; font-size:clamp(46px,17vw,88px); line-height:.85;
+  letter-spacing:-.05em; font-variant-numeric:tabular-nums}
+.wtop .side2{flex:0 0 32%; border-left:3px solid var(--bone); display:flex; flex-direction:column}
+.wtop .side2 span{flex:1; display:flex; align-items:center; justify-content:center;
+  border-top:3px solid var(--bone); font-size:11px; letter-spacing:.16em; text-align:center; padding:6px 4px}
+.wtop .side2 span:first-child{border-top:0; background:var(--bone); color:var(--black); font-weight:900}
+.elev{display:grid; grid-template-columns:repeat(13,1fr); gap:2px; padding:7px;
+  border:3px solid var(--bone); margin-bottom:-3px; background:var(--deep)}
+.elev i{display:block; height:11px; background:var(--line); transform:scaleY(.16);
+  transform-origin:bottom; transition:transform 320ms var(--heavy), background 320ms linear}
+.elev i.on{transform:scaleY(1); background:var(--bone)}
+.elev i.on.r{background:var(--red)}
+.wnote{border:3px solid var(--bone); padding:11px 13px; margin-bottom:-3px;
+  font-size:11px; letter-spacing:.14em; color:var(--grey)}
+.wnote b{color:var(--acc); font-weight:900}
+/* ---- launcher ---- */
+.launch .pick{display:flex; align-items:stretch; width:100%; text-align:left; font:inherit;
+  color:var(--bone); background:var(--black); border:3px solid var(--bone); margin-bottom:-3px;
+  cursor:pointer; transition:background 130ms linear, color 130ms linear}
+.launch .pick:active{background:var(--bone); color:var(--black)}
+.launch .pick .glyph{flex:0 0 78px; border-right:3px solid var(--bone); display:flex;
+  align-items:center; justify-content:center; padding:14px 8px}
+.launch .pick .txt{flex:1; padding:16px 14px; min-width:0}
+.launch .pick .txt b{display:block; font-weight:900; font-size:26px; letter-spacing:-.04em; line-height:.95}
+.launch .pick .txt small{display:block; font-size:10.5px; font-weight:500; letter-spacing:.14em;
+  color:var(--grey); margin-top:8px; line-height:1.5}
+.launch .pick:active .txt small{color:var(--black)}
+.gsym{display:grid; gap:2px}
+.gsym span{display:block; background:currentColor}
+.gsym.a{grid-template-columns:repeat(3,10px)}
+.gsym.a span{height:16px}
+.gsym.a span:nth-child(2){height:22px}
+.gsym.b{grid-template-columns:repeat(3,10px)}
+.gsym.b span{height:10px}
+.gsym.c{grid-template-columns:repeat(2,14px)}
+.gsym.c span{height:14px; border-radius:50% !important}
+
+/* ---- carrom ---- */
+#cStage{position:relative; flex:1; display:flex; align-items:center; justify-content:center; touch-action:none;
+  overflow:auto; overscroll-behavior:contain; padding:10px 0 6px}
+#cOver{position:fixed; left:0; top:0; pointer-events:none; z-index:700; display:none}
+#cOver.on{display:block}
+#cWrap{position:relative; display:flex; flex-direction:column; min-width:0; max-width:100%}
+
+
+#cCanvas{display:block; border:3px solid var(--bone); touch-action:none}
+.chip{position:relative; margin-top:-3px; background:var(--bone); color:var(--black);
+  font-size:9.5px; font-weight:900; letter-spacing:.12em; text-align:center;
+  height:30px; display:flex; align-items:center; justify-content:center; padding:0 8px;
+  border:3px solid var(--bone); border-top:0;
+  white-space:nowrap; overflow:hidden; min-width:0; width:100%}
+.chip.empty{background:var(--black)}
+/* ---- mahjong u stolu ---- */
+#rmStage{flex:1; min-height:0; display:flex; flex-direction:column; overflow:hidden}
+#rmTable{flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain}
+#rmTop .c-ps i{letter-spacing:.1em; white-space:nowrap}
+#rmTop .c-ps{padding:5px 7px}
+#rmTop .c-ps b{font-size:20px}
+.rmp{border-bottom:3px solid var(--line); padding:6px 8px 7px; background:rgba(0,0,0,.28)}
+.rmp.on{background:var(--deep); box-shadow:inset 5px 0 0 var(--acc)}
+.rmh{display:flex; align-items:center; gap:8px; min-height:24px; flex-wrap:wrap}
+.rmh b{font-size:11px; font-weight:900; letter-spacing:.12em}
+.rmh>i{font-style:normal; font-size:8.5px; letter-spacing:.18em; color:var(--grey)}
+.rmbk{display:flex; gap:2px}
+.rmbk i{display:block; width:7px; height:13px; background:var(--slot)}
+.rmml{display:flex; gap:6px; margin-left:auto; flex-wrap:wrap}
+.rmm{display:inline-flex; gap:1px}
+.rmd{display:flex; flex-wrap:wrap; gap:2px; margin-top:5px; min-height:33px}
+.mt{display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  flex:0 0 auto; width:var(--w); height:calc(var(--w)*1.34); background:var(--card);
+  border:2px solid var(--cardink); border-bottom-width:4px; border-bottom-color:var(--line);
+  user-select:none; overflow:hidden}
+.mt .tnum{font-weight:900; line-height:1; letter-spacing:-.07em; color:currentColor}
+.mt .sh{background:currentColor}
+.mt .sh.hollow{background:transparent; border:2px solid currentColor}
+.mt .sh.tri.hollow{background:currentColor; border:0}
+.mt .sh.tri.hollow::after{background:var(--card)}
+.mt.last{border-color:var(--acc); border-bottom-color:var(--acc); background:var(--bone)}
+#rmMine{border-top:3px solid var(--bone); background:var(--black); padding:9px 5px 7px}
+#rmTip{border-top:3px solid var(--bone); background:var(--bone); color:var(--black);
+  padding:8px 10px; display:flex; align-items:center; gap:10px; min-height:52px}
+#rmTip.off{display:none}
+#rmTip .tk{flex:0 0 auto; font-size:9px; font-weight:900; letter-spacing:.2em;
+  background:var(--black); color:var(--bone); padding:4px 6px}
+#rmTip .tx{flex:1; min-width:0; font-size:12px; font-weight:900; letter-spacing:.04em; line-height:1.3}
+#rmTip .tx small{display:block; font-size:9.5px; font-weight:700; letter-spacing:.12em; color:#555; margin-top:2px}
+#rmTip .mt{vertical-align:middle; margin:0 1px}
+#rmTip.you{background:var(--acc)}
+#rmTip.you .tx, #rmTip.you .tx small{color:#000}
+#rmHand .mt.adv{outline:3px solid var(--acc); outline-offset:1px}
+.rmacts button.rec{box-shadow:inset 0 -6px 0 var(--acc)}
+.rmacts button small{display:block; font-size:8px; letter-spacing:.14em; margin-top:3px; opacity:.75}
+.rmsuit{flex:0 0 5px}
+.rmg{display:flex; gap:1px; padding-bottom:3px; border-bottom:3px solid transparent; margin:0 2px}
+.rmg.set{border-bottom-color:var(--acc)}
+.rmg.part{border-bottom:3px dashed var(--grey)}
+#rmLeg{display:flex; justify-content:center; gap:14px; font:700 9px/1 Archivo,sans-serif; letter-spacing:.08em; color:var(--grey); margin-top:5px}
+#rmLeg i{display:inline-block; width:18px; height:0; border-bottom:3px solid var(--acc); vertical-align:middle; margin-right:5px}
+#rmLeg i.d{border-bottom:3px dashed var(--grey)}
+#rmHand{display:flex; justify-content:center; align-items:flex-end; gap:0; min-height:40px}
+#rmHand .mt{cursor:pointer; transition:transform 120ms var(--heavy)}
+#rmHand .mt.sel{transform:translateY(-9px); border-color:var(--acc); border-bottom-color:var(--acc)}
+.rmgap{flex:0 0 7px}
+.rmacts{display:flex; min-height:46px; border-top:3px solid var(--bone); background:var(--black)}
+.rmacts button{flex:1; font:inherit; font-weight:900; font-size:11.5px; letter-spacing:.1em;
+  color:var(--black); background:var(--bone); border:0; border-left:3px solid var(--black);
+  padding:12px 4px; cursor:pointer}
+.rmacts button:first-child{border-left:0}
+.rmacts button.pass{background:var(--black); color:var(--bone); border-left:3px solid var(--bone)}
+.rmacts button.win{background:var(--acc); color:var(--black)}
+.rmacts .st{flex:1; display:flex; align-items:center; justify-content:center; padding:0 8px;
+  font-size:9.5px; letter-spacing:.2em; color:var(--grey); text-align:center}
+#rmBar{grid-template-columns:repeat(5,1fr)}
+#reHand{display:flex; flex-wrap:wrap; gap:8px; border:3px solid var(--bone); padding:10px; margin-bottom:-3px}
+/* ---- mahjong ---- */
+#mStage{flex:1; overflow:auto; overscroll-behavior:contain; padding:12px 0 6px}
+#mBoard{position:relative; margin:0 auto}
+.tile{position:absolute; touch-action:manipulation; background:var(--card);
+  border:var(--tb,3px) solid var(--cardink); border-right-width:var(--ts,7px); border-bottom-width:var(--ts,7px);
+  border-right-color:var(--line); border-bottom-color:var(--line);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  cursor:pointer; user-select:none;
+  transition:transform 220ms var(--heavy), opacity 220ms linear, background 130ms linear}
+.tile .tnum{font-weight:900; line-height:1; letter-spacing:-.07em; color:currentColor}
+.tile .ts{margin-top:4px}
+.tile.dead{cursor:default; background:var(--mark);
+  border-color:var(--slot); border-right-color:var(--deep); border-bottom-color:var(--deep)}
+.tile.dead .tnum{color:var(--slot)}
+.tile.dead .sh{background:var(--slot)}
+.tile.dead .sh.hollow{background:transparent; border-color:var(--slot)}
+.tile.dead .sh.tri.hollow{background:var(--slot); border:0}
+.tile.dead .sh.tri.hollow::after{background:var(--mark)}
+.tile.sel{background:var(--cardink); border-right-color:var(--cardink); border-bottom-color:var(--cardink)}
+.tile.sel .tnum{color:var(--card)}
+.tile.sel .sh{background:var(--card)}
+.tile.sel .sh.hollow{background:transparent; border-color:var(--card)}
+.tile.sel .sh.tri.hollow{background:var(--card); border:0}
+.tile.tip{background:var(--acc)}
+.tile.tip .tnum{color:var(--black)}
+.tile>span{position:relative; z-index:1}
+#mBoard.tk1 .tile::before{content:""; position:absolute; inset:3px; border:2px solid currentColor; opacity:.4}
+#mBoard.tk2 .tile::before{content:""; position:absolute; left:0; right:0; top:0; height:16%; background:currentColor}
+#mBoard.tk3 .tile::before{content:""; position:absolute; right:0; top:0; width:36%; height:14%; background:currentColor}
+#mBoard.tk4 .tile::before{content:""; position:absolute; inset:0; background:currentColor; opacity:.15}
+#mBoard.tk5 .tile::before{content:""; position:absolute; left:0; right:0; bottom:0; height:26%; background:currentColor; opacity:.9}
+#mBoard.tk6 .tile::before{content:""; position:absolute; inset:0; background:currentColor}
+#mBoard.tk6 .tile .tnum{color:var(--card)}
+#mBoard.tk6 .tile .sh{background:var(--card)}
+#mBoard.tk6 .tile .sh.hollow{background:transparent; border-color:var(--card)}
+#mBoard.tk6 .tile .sh.tri.hollow{background:var(--card)}
+#mBoard.tk6 .tile .sh.tri.hollow::after{background:currentColor}
+.tile.dead{color:var(--slot) !important}
+.tile.gone{opacity:0; transform:scale(.72); pointer-events:none}
+#tflash{position:fixed; inset:0; z-index:880; display:none; place-items:center;
+  background:var(--bone); pointer-events:none}
+#tflash.on{display:grid}
+#tflash span{font-weight:900; font-size:clamp(30px,11vw,64px); letter-spacing:-.05em;
+  color:var(--black); text-align:center; line-height:.95}
+#tflash span small{display:block; font-size:.28em; letter-spacing:.3em; margin-top:14px; font-weight:700}
+.toast{position:fixed; left:0; right:0; bottom:0; padding-bottom:calc(13px + var(--sab)); z-index:950; background:var(--bone); color:var(--black);
+  font-weight:900; font-size:11.5px; letter-spacing:.14em; padding:13px 14px; text-align:center;
+  transform:translateY(101%); transition:transform var(--slow) var(--heavy)}
+.toast.on{transform:translateY(0)}
+.toast.alert{background:var(--acc); color:var(--black)}
+
+@media (min-width:860px){
+  .app{display:grid; grid-template-columns:300px 1fr; grid-template-rows:1fr auto;
+       grid-template-areas:"side stage" "side bar"}
+  .side{grid-area:side; border-right:3px solid var(--bone); display:flex; flex-direction:column; overflow:auto}
+  .slab{flex-wrap:wrap}
+  .s-c{width:100%; margin-left:0; border-left:0}
+  .c-score{flex:1 1 100%}
+  .c-score b{font-size:74px}
+  .quests{flex-direction:column; overflow:visible}
+  .q{border-left:0; border-top:3px solid var(--bone)}
+  .q:first-child{border-top:0}
+  #stage{grid-area:stage}
+  .bar{grid-area:bar} .bar button{font-size:11px; letter-spacing:.1em}
+  .overlay{padding:calc(34px + var(--sat)) 34px 34px}
+  .overlay .in{max-width:640px}
+}
+</style>
+</head>
+<body>
+<div class="app" id="solApp" style="display:none">
+  <div class="side">
+    <div class="slabs">
+      <div class="slab s-a">
+        <div class="cell c-cr" id="hCrCell"><i>KREDIT</i><b id="hCr">0</b></div>
+        <div class="cell c-lv" id="hLvCell"><i>STUPEŇ <span id="hLvN">1</span></i>
+          <div class="segs" id="hXp"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+      </div>
+      <div class="slab s-b">
+        <div class="cell c-score"><i>SKÓRE</i><b id="hScore">0</b></div>
+        <div class="cell c-met"><i>TAHY</i><b id="hMoves">0</b></div>
+        <div class="cell c-met"><i>ČAS</i><b id="hTime">0:00</b></div>
+      </div>
+      <div class="slab s-c">
+        <div class="cell c-combo"><i style="margin-right:8px">KOMBO</i><b id="hCombo">×1</b>
+          <div class="segs red" id="hComboSeg"><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="turns" id="turnsSol"></div>
+    <div class="quests" id="hQuests"></div>
+  </div>
+  <div id="stage"><div id="board"></div></div>
+  <nav class="bar">
+    <button id="bUndo">ZPĚT</button>
+    <button id="bHint">NÁPOVĚDA<em>10</em></button>
+    <button id="bAuto">DOHRÁT</button>
+    <button id="bShop">CASH OR CARD</button>
+    <button id="bMenu">MENU</button>
+    <button id="bGames">HRY</button>
+  </nav>
+</div>
+
+<div class="overlay" id="shop"><div class="in">
+  <h2>CASH OR CARD</h2>
+  <div class="sub">KREDIT <span id="shCr">0</span></div>
+  <div id="shopList"></div>
+  <div class="spacer"></div>
+  <button class="opt" id="shHow"><span class="code">?</span><span class="tx">CO TO VŠECHNO DĚLÁ<small>OTEVŘE NÁVOD</small></span></button>
+  <div class="spacer"></div>
+  <button class="opt" data-close><span class="tx">ZAVŘÍT</span></button>
+</div></div>
+
+<div class="overlay" id="menu"><div class="in">
+  <h2>MENU</h2>
+  <div class="sub">STAVBA / PROVOZ</div>
+  <div class="tabs" id="tabs">
+    <button data-tab="mode" aria-pressed="true">REŽIM</button>
+    <button data-tab="bdg" aria-pressed="false">ODZNAKY</button>
+    <button data-tab="how" aria-pressed="false">NÁVOD</button>
+  </div>
+  <div id="menuBody"></div>
+  <div class="spacer"></div>
+  <button class="opt" data-close><span class="tx">ZAVŘÍT</span></button>
+</div></div>
+
+<div class="overlay" id="winp"><div class="in">
+  <h2>DOKONČENO</h2>
+  <div class="sub">VŠECH 52 KARET ULOŽENO</div>
+  <div class="wgrid">
+    <div>
+      <div class="wtop">
+        <div class="big"><i>SKÓRE</i><b id="wScore">0</b></div>
+        <div class="side2"><span id="wMode">KLASIKA</span><span id="wTime">0:00</span><span id="wMoves">0 TAHŮ</span></div>
+      </div>
+      <div class="res">
+        <div><i>KREDIT</i><b id="wCr">0</b></div>
+        <div><i>NEJVYŠŠÍ KOMBO</i><b id="wCmb">×1</b></div>
+        <div><i>ÚKOLY</i><b id="wQ">0/3</b></div>
+        <div><i>STUPEŇ</i><b id="wLv">1</b></div>
+      </div>
+      <div class="wnote" id="wNote"></div>
+    </div>
+    <div>
+      <div class="radio" id="wRadio"></div>
+      <div class="wnote">STAVBA DOKONČENA</div>
+    </div>
+  </div>
+  <div class="spacer"></div>
+  <button class="opt" id="wNew"><span class="code">NOV</span><span class="tx">NOVÁ HRA</span></button>
+  <button class="opt" id="wSame"><span class="code">OPK</span><span class="tx">STEJNÉ ROZDÁNÍ ZNOVU</span></button>
+</div></div>
+
+<div class="app" id="mahApp" style="display:none">
+  <div class="side">
+    <div class="slabs">
+      <div class="slab s-a">
+        <div class="cell c-cr" id="mCrCell"><i>KREDIT</i><b id="mCr">0</b></div>
+        <div class="cell c-lv"><i>ZBÝVÁ DLAŽDIC</i><b id="mLeft">84</b></div>
+      </div>
+      <div class="slab s-b">
+        <div class="cell c-score"><i>SKÓRE</i><b id="mScore">0</b></div>
+        <div class="cell c-met"><i>PÁRY</i><b id="mPairs">0</b></div>
+        <div class="cell c-met"><i>ČAS</i><b id="mTime">0:00</b></div>
+      </div>
+      <div class="slab s-c">
+        <div class="cell c-combo"><i style="margin-right:8px">KOMBO</i><b id="mCombo">×1</b>
+          <div class="segs red" id="mSeg"><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="turns" id="turnsMah"></div>
+    <div class="quests" id="mInfo"></div>
+  </div>
+  <div id="mStage"><div id="mBoard"></div></div>
+  <nav class="bar">
+    <button id="mUndo">ZPĚT</button>
+    <button id="mTip">NÁPOVĚDA<em>10</em></button>
+    <button id="mMix">ZAMÍCHAT<em>40</em></button>
+    <button id="mShape">TVAR</button>
+    <button id="mLook">VZHLED</button>
+    <button id="mNew">NOVÁ</button>
+    <button id="mBack">HRY</button>
+  </nav>
+</div>
+
+<div class="app" id="rmApp" style="display:none">
+  <div class="side"><div class="slabs"><div class="slab s-b" id="rmTop"></div></div></div>
+  <div id="rmStage">
+    <div id="rmTable"></div>
+    <div id="rmTip"></div>
+    <div id="rmMine"><div id="rmHand"></div><div id="rmLeg"><span><i></i>HOTOVÁ SADA</span><span><i class="d"></i>ROZDĚLANÁ</span></div></div>
+  </div>
+  <div class="rmacts" id="rmActs"></div>
+  <nav class="bar" id="rmBar">
+    <button id="rmAdvB">RÁDCE<em id="rmAdvS">ZAP</em></button>
+    <button id="rmRulesB">JAK HRÁT</button>
+    <button id="rmLvlB">AUTOMATY<em id="rmLvlS">LEHCÍ</em></button>
+    <button id="rmNewB">NOVÁ</button>
+    <button id="rmBackB">HRY</button>
+  </nav>
+</div>
+
+<div class="app" id="carApp" style="display:none">
+  <div class="side">
+    <div class="slabs">
+      <div class="slab s-a">
+        <div class="cell c-cr" id="kCrCell"><i>KREDIT</i><b id="kCr">0</b></div>
+        <div class="cell c-combo"><b id="kCombo">×1</b>
+          <div class="segs red" id="kSeg"><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+      </div>
+      <div class="slab s-b" id="kSlabB"></div>
+    </div>
+    <div class="turns" id="turnsCar"></div>
+    <span id="kShots" hidden></span>
+  </div>
+  <div id="cStage"><div id="cWrap"><canvas id="cCanvas"></canvas></div></div>
+  <nav class="bar" id="carBar">
+    <div class="barmenu" id="carMenu">
+      <button id="kAgain">ZNOVU</button>
+      <button id="kAim">MÍŘENÍ<em id="kAimC">10</em></button>
+      <button id="kForm">ROZLOŽENÍ</button>
+      <button id="kLook">VZHLED</button>
+      <button id="kRules">PRAVIDLA</button>
+      <button id="kNew">NOVÁ</button>
+      <button id="kBack">HRY</button>
+      <button id="kClose">ZAVŘÍT</button>
+    </div>
+    <button id="kToggle" class="tg">NABÍDKA</button>
+  </nav>
+</div>
+
+<div class="overlay launch on" id="launch"><div class="in">
+  <h2>DVĚ STAVBY</h2>
+  <div class="sub">VYBER, CO BUDEŠ HRÁT</div>
+  <div class="slab s-a" style="border:3px solid var(--bone); margin-bottom:20px">
+    <div class="cell c-cr"><i>KREDIT</i><b id="lCr">0</b></div>
+    <div class="cell c-lv"><i>STUPEŇ <span id="lLv">1</span></i>
+      <div class="segs" id="lXp"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+  </div>
+  <button class="pick" data-game="sol">
+    <span class="glyph"><span class="gsym a"><span></span><span></span><span></span></span></span>
+    <span class="txt"><b>SOLITAIRE</b><small>KLASICKÝ KLONDIKE. KREDIT, KOMBO, SÁZKY, RAŽENÉ KARTY, ÚKOLY A ODZNAKY.</small></span>
+  </button>
+  <button class="pick" data-game="mah">
+    <span class="glyph"><span class="gsym b"><span></span><span></span><span></span><span></span><span></span><span></span></span></span>
+    <span class="txt"><b>MAHJONG</b><small>ODKRÝVEJ SHODNÉ DVOJICE ZE STOHU. VOLNÁ JE DLAŽDICE, KTERÁ NEMÁ NIC NAD SEBOU A MÁ VOLNÝ BOK.</small></span>
+  </button>
+  <button class="pick" data-game="rm">
+    <span class="glyph"><span class="gsym b"><span></span><span></span><span></span><span></span><span></span><span></span></span></span>
+    <span class="txt"><b>MAHJONG U STOLU</b><small>SKUTEČNÝ MAHJONG PROTI TŘEM AUTOMATŮM. LÍZEJ, ODHAZUJ, BER CHOW, PUNG A KONG, SLOŽ ČTYŘI SADY A PÁR.</small></span>
+  </button>
+  <button class="pick" data-game="car">
+    <span class="glyph"><span class="gsym c"><span></span><span></span><span></span><span></span></span></span>
+    <span class="txt"><b>CARROM</b><small>ODPÁLENÍM TERČE POSÍLEJ KAMENY DO ROHOVÝCH KAPES. FYZIKA, SÉRIE A DÁMA ZA PADESÁT.</small></span>
+  </button>
+  <button class="pick" data-look="1">
+    <span class="glyph"><span class="gsym a"><span></span><span></span><span></span></span></span>
+    <span class="txt"><b>VZHLED</b><small>BAREVNÉ KOMBINACE, RUB KARET, KOSTIČKY A KAMENY. PLATÍ PRO VŠECHNY HRY.</small></span>
+  </button>
+  <div class="spacer"></div>
+  <div class="wnote">KREDIT, VZHLED I STUPEŇ JSOU SPOLEČNÉ PRO OBĚ HRY</div>
+</div></div>
+
+<div class="overlay" id="pSel"><div class="in">
+  <h2 id="psTitle">HRA</h2>
+  <div class="sub">POČET HRÁČŮ</div>
+  <div id="psList"></div>
+  <div class="spacer"></div>
+  <button class="opt" data-close><span class="tx">ZPĚT</span></button>
+</div></div>
+
+<div class="overlay" id="cSide"><div class="in">
+  <h2>TVÉ KAMENY</h2>
+  <div class="sub">CO BUDEŠ SBÍRAT</div>
+  <div id="sideList"></div>
+  <div class="spacer"></div>
+  <button class="opt" data-close><span class="tx">ZPĚT</span></button>
+</div></div>
+
+<div class="overlay" id="cForms"><div class="in">
+  <h2>ROZLOŽENÍ</h2><div class="sub">ZÁKLADNÍ POSTAVENÍ KAMENŮ</div>
+  <div id="formList"></div>
+  <div class="spacer"></div>
+  <button class="opt" data-close><span class="tx">ZAVŘÍT</span></button>
+</div></div>
+
+<div class="overlay" id="cRules"><div class="in">
+  <h2>CARROM</h2><div class="sub">PRAVIDLA</div>
+  <div class="opt" style="cursor:default"><span class="code">CÍL</span><span class="tx">DOSTAT VŠECHNY KAMENY DO KAPES<small>OSMNÁCT KAMENŮ A DÁMA. V ROZÍCH JSOU ČTYŘI KAPSY.</small></span></div>
+  <div class="opt" style="cursor:default"><span class="code">ÚDER</span><span class="tx">POSUŇ A TÁHNI<small>CHYŤ TERČ A POSUŇ HO PO SVÉ ZÁKLADNĚ. PAK TÁHNI JINDE PO DESCE OPAČNÝM SMĚREM, NEŽ CHCEŠ STŘÍLET — ČÍM DÁL, TÍM VĚTŠÍ SÍLA. ČÁRA UKAZUJE DRÁHU I ODRAZY A OBTÁHNE KÁMEN, DO KTERÉHO TREFÍŠ.</small></span></div>
+  <div class="opt" style="cursor:default"><span class="code">BAR</span><span class="tx">TVÁ BARVA<small>PŘI JEDNOM HRÁČI SI VYBÍRÁŠ, JESTLI SBÍRÁŠ BÍLÉ, ČERNÉ NEBO VŠECHNY. VE DVOU MÁ HRÁČ A BÍLÉ A HRÁČ B ČERNÉ. CIZÍ KÁMEN V KAPSE JE MÍNUS 5, VE DVOU DÁ BODY SOUPEŘI.</small></span></div>
+  <div class="opt" style="cursor:default"><span class="code">DÁMA</span><span class="tx">ČERVENÁ MUSÍ BÝT KRYTÁ<small>ZA DÁMU JE 50 BODŮ, ALE HNED PO NÍ MUSÍŠ DOSTAT DO KAPSY DALŠÍ KÁMEN. JINAK SE DÁMA VRACÍ DOPROSTŘED.</small></span></div>
+  <div class="opt" style="cursor:default"><span class="code">FAUL</span><span class="tx">TERČ DO KAPSY<small>MÍNUS 20 BODŮ A JEDEN KÁMEN SE VRACÍ NA DESKU.</small></span></div>
+  <div class="opt" style="cursor:default"><span class="code">SÉR</span><span class="tx">SÉRIE NÁSOBÍ KREDIT<small>KAŽDÝ ÚDER, KTERÝM NĚCO DOSTANEŠ DO KAPSY, ZVEDÁ NÁSOBIČ AŽ NA PĚTINÁSOBEK. PRÁZDNÝ ÚDER HO SHODÍ.</small></span></div>
+  <div class="spacer"></div>
+  <button class="opt" data-close><span class="tx">ZAVŘÍT</span></button>
+</div></div>
+
+<div class="overlay" id="cWin"><div class="in">
+  <h2>DESKA VYKLIZENA</h2><div class="sub">VŠECHNY KAMENY V KAPSÁCH</div>
+  <div class="wgrid">
+    <div>
+      <div class="wtop">
+        <div class="big"><i>SKÓRE</i><b id="kwScore">0</b></div>
+        <div class="side2"><span>CARROM</span><span id="kwTime">0:00</span><span id="kwShots">0 ÚDERŮ</span></div>
+      </div>
+      <div class="res">
+        <div><i>KREDIT</i><b id="kwCr">0</b></div>
+        <div><i>NEJDELŠÍ SÉRIE</i><b id="kwCmb">×1</b></div>
+      </div>
+    </div>
+    <div><div class="radio" id="kwRadio"></div></div>
+  </div>
+  <div class="spacer"></div>
+  <button class="opt" id="kwNew"><span class="code">NOV</span><span class="tx">NOVÁ HRA</span></button>
+  <button class="opt" id="kwBack"><span class="code">HRY</span><span class="tx">ZPĚT NA VÝBĚR HER</span></button>
+</div></div>
+
+<div class="overlay" id="looks"><div class="in">
+  <h2>VZHLED</h2>
+  <div class="sub">SPOLEČNÉ PRO SOLITAIRE I MAHJONG</div>
+  <div class="tabs" id="ltabs">
+    <button data-lt="colors" aria-pressed="true">BARVY</button>
+    <button data-lt="decks" aria-pressed="false">RUB KARET</button>
+    <button data-lt="tiles" aria-pressed="false">KOSTIČKY</button>
+    <button data-lt="strikers" aria-pressed="false">TERČ</button>
+    <button data-lt="pieces" aria-pressed="false">KAMENY</button>
+  </div>
+  <div id="lookBody"></div>
+  <div class="spacer"></div>
+  <button class="opt" data-close><span class="tx">ZAVŘÍT</span></button>
+</div></div>
+
+<div class="overlay" id="rmRules"><div class="in">
+  <h2>O ČEM TO JE</h2><div class="sub">MAHJONG U STOLU — ZA MINUTU</div>
+  <div class="opt" style="cursor:default"><span class="code">1</span><span class="tx">JE TO JAKO ŽOLÍKY<small>MÁŠ V RUCE 13 DLAŽDIC. NA TAHU JEDNU LÍZNEŠ A JEDNU ODHODÍŠ. SKLÁDÁŠ Z NICH SKUPINKY. KDO PRVNÍ SLOŽÍ CELOU RUKU, VYHRÁL KOLO.</small></span></div>
+  <div class="opt" style="cursor:default"><span class="code">2</span><span class="tx">CO SKLÁDÁŠ<small>CELÁ RUKA = 4 SKUPINKY + 1 PÁR (DVĚ STEJNÉ). SKUPINKA JE BUĎ TROJICE STEJNÝCH (7▲ 7▲ 7▲), NEBO POSTUPKA TŘÍ ČÍSEL STEJNÉHO TVARU (3■ 4■ 5■). PÍSMENA A VELKÉ DUTÉ TVARY TVOŘÍ JEN TROJICE.</small></span></div>
+  <div class="opt" style="cursor:default"><span class="code">3</span><span class="tx">CO ZNAMENAJÍ ZNAKY<small>ČÍSLO + MALÝ TVAR = BARVA. TŘI BARVY: ■ ČTVERCE, ▲ TROJÚHELNÍKY, ◆ KOSOČTVERCE. POSTUPKA MUSÍ BÝT V JEDNÉ BARVĚ. S, J, V, Z JSOU VĚTRY, VELKÉ DUTÉ TVARY JSOU DRACI.</small></span></div>
+  <div class="opt" style="cursor:default"><span class="code">4</span><span class="tx">BRANÍ CIZÍ DLAŽDICE<small>KDYŽ NĚKDO ODHODÍ DLAŽDICI, KTERÁ TI DOPLNÍ SKUPINKU, MŮŽEŠ SI JI VZÍT: PUNG = TROJICE, KONG = ČTVEŘICE, CHOW = POSTUPKA (JEN OD HRÁČE PŘED TEBOU). TA SKUPINKA PAK LEŽÍ VYLOŽENÁ A UŽ SE NEMĚNÍ. KDYŽ NECHCEŠ, DÁŠ DÁL.</small></span></div>
+  <div class="opt" style="cursor:default"><span class="code">5</span><span class="tx">RÁDCE<small>ŽLUTÝ PRUH NAD RUKOU TI VŽDY ŘEKNE, CO SE DĚJE A CO UDĚLAT. DOPORUČENÁ DLAŽDICE MÁ RÁMEČEK, DOPORUČENÉ TLAČÍTKO PODTRŽENÍ. VYPNEŠ HO TLAČÍTKEM RÁDCE.</small></span></div>
+  <div class="opt" style="cursor:default"><span class="code">6</span><span class="tx">BODY<small>ZÁKLAD 10 BODŮ, KAŽDÝ BONUS ZDVOJNÁSOBUJE: LÍZNUTÁ VÝHERNÍ DLAŽDICE, NIC NEVYLOŽENO, TROJICE DRAKŮ, SVŮJ VÍTR, VŠECHNO V JEDNÉ BARVĚ A DALŠÍ.</small></span></div>
+  <div class="spacer"></div>
+  <button class="opt" data-close><span class="code">OK</span><span class="tx">JDEME HRÁT</span></button>
+</div></div>
+
+<div class="overlay" id="rmEnd"><div class="in">
+  <h2 id="reTitle">MAHJONG</h2><div class="sub" id="reSub"></div>
+  <div id="reHand"></div>
+  <div id="reList"></div>
+  <div class="radio" id="reRadio" style="margin-top:20px"></div>
+  <div class="spacer"></div>
+  <div class="res" id="reScores"></div>
+  <button class="opt" id="reNext"><span class="code">DAL</span><span class="tx">DALŠÍ ROZDÁNÍ</span></button>
+  <button class="opt" id="reBack"><span class="code">HRY</span><span class="tx">ZPĚT NA VÝBĚR HER</span></button>
+</div></div>
+
+<div class="overlay" id="mShapes"><div class="in">
+  <h2>TVAR STAVBY</h2>
+  <div class="sub">ROZLOŽENÍ DLAŽDIC</div>
+  <div class="wnote" style="margin-bottom:14px; line-height:1.6">VOLNÁ JE DLAŽDICE, NA KTERÉ NIC NELEŽÍ A MÁ VOLNÝ LEVÝ NEBO PRAVÝ BOK. OD KAŽDÉ JSOU ČTYŘI KUSY. KVĚTY (+) SE PÁRUJÍ S JAKÝMKOLI KVĚTEM, OBDOBÍ (=) S JAKÝMKOLI OBDOBÍM.</div>
+  <div id="shapeList"></div>
+  <div class="spacer"></div>
+  <button class="opt" data-close><span class="tx">ZAVŘÍT</span></button>
+</div></div>
+
+<div class="overlay" id="mWin"><div class="in">
+  <h2>SLOŽENO</h2>
+  <div class="sub">VŠECHNY DLAŽDICE ODEBRÁNY</div>
+  <div class="wgrid">
+    <div>
+      <div class="wtop">
+        <div class="big"><i>SKÓRE</i><b id="mwScore">0</b></div>
+        <div class="side2"><span>MAHJONG</span><span id="mwTime">0:00</span><span id="mwPairs">0 PÁRŮ</span></div>
+      </div>
+      <div class="res">
+        <div><i>KREDIT</i><b id="mwCr">0</b></div>
+        <div><i>NEJVYŠŠÍ KOMBO</i><b id="mwCmb">×1</b></div>
+      </div>
+    </div>
+    <div><div class="radio" id="mwRadio"></div></div>
+  </div>
+  <div class="spacer"></div>
+  <button class="opt" id="mwNew"><span class="code">NOV</span><span class="tx">NOVÁ HRA</span></button>
+  <button class="opt" id="mwBack"><span class="code">HRY</span><span class="tx">ZPĚT NA VÝBĚR HER</span></button>
+</div></div>
+
+<canvas id="cOver"></canvas>
+<div id="tflash"><span id="tflashT"></span></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+"use strict";
+const SUITS=[{sh:"",nm:"PIKY",gl:"\u2660"},{sh:"hollow",nm:"SRDCE",gl:"\u2665"},
+             {sh:"tri hollow",nm:"KÁRY",gl:"\u2666"},{sh:"tri",nm:"KŘÍŽE",gl:"\u2663"}];
+const RANKS=["","A","2","3","4","5","6","7","8","9","10","J","D","K"];
+const TAB=["t0","t1","t2","t3","t4","t5","t6"], FND=["f0","f1","f2","f3"];
+const $=id=>document.getElementById(id);
+const grab=(el,e)=>{ try{ el.setPointerCapture && el.setPointerCapture(e.pointerId); }catch(_){} };
+const board=$("board"), stage=$("stage"), toastEl=$("toast");
+
+const meta={theme:0, striker:0, piece:0, tiles:{0:true}, tile:0, cr:0, xp:0, lv:1, bdg:{}, decks:{0:true}, deck:0, wins:0};
+const PT={
+ form:"repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,transparent 0 63px,rgba(0,0,0,.5) 63px 66px),repeating-linear-gradient(0deg,transparent 0 158px,rgba(0,0,0,.45) 158px 161px)",
+ step:"repeating-linear-gradient(0deg,transparent 0 46px,rgba(0,0,0,.38) 46px 50px),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 5px)",
+ block:"repeating-linear-gradient(0deg,transparent 0 84px,rgba(0,0,0,.45) 84px 88px),repeating-linear-gradient(90deg,transparent 0 118px,rgba(0,0,0,.45) 118px 122px)",
+ rib:"repeating-linear-gradient(90deg,rgba(0,0,0,.45) 0 3px,transparent 3px 14px),repeating-linear-gradient(0deg,transparent 0 74px,rgba(0,0,0,.4) 74px 77px)",
+ band:"repeating-linear-gradient(0deg,transparent 0 28px,rgba(255,255,255,.05) 28px 32px),repeating-linear-gradient(90deg,transparent 0 150px,rgba(255,255,255,.06) 150px 153px)",
+ panel:"repeating-linear-gradient(0deg,transparent 0 96px,rgba(0,0,0,.2) 96px 101px),repeating-linear-gradient(90deg,transparent 0 128px,rgba(0,0,0,.2) 128px 133px)",
+ grid:"repeating-linear-gradient(0deg,transparent 0 40px,rgba(0,0,0,.08) 40px 41px),repeating-linear-gradient(90deg,transparent 0 40px,rgba(0,0,0,.08) 40px 41px)",
+ dot:"repeating-linear-gradient(0deg,transparent 0 120px,rgba(0,0,0,.14) 120px 122px),radial-gradient(circle at 18px 22px,rgba(0,0,0,.16) 0 2px,transparent 2.5px)"};
+const THEMES=[
+ {n:"BEDNĚNÍ",d:"SUROVÝ OTISK PRKEN, SIGNÁLNÍ ČERVENÁ",
+  v:{black:"#0B0B0B",concrete:"#1A1A19",deep:"#0E0E0D",line:"#3A3A37",slot:"#77776E",grey:"#8C8C86",
+     bone:"#E9E9E4",card:"#E9E9E4",cardink:"#0B0B0B",mark:"#C6C6C0",red:"#D92B0C",markred:"#E2A091",
+     acc:"#D92B0C",slotbg:"rgba(0,0,0,.55)"},
+  p:"repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,transparent 0 63px,rgba(0,0,0,.55) 63px 66px),repeating-linear-gradient(0deg,transparent 0 158px,rgba(0,0,0,.5) 158px 161px),radial-gradient(circle at 32px 40px,rgba(0,0,0,.6) 0 2.5px,transparent 3px)",
+  z:"auto,auto,auto,66px 161px"},
+ {n:"GEISEL",d:"TEPLÝ TRAVERTIN, USTUPUJÍCÍ PATRA",
+  v:{black:"#141210",concrete:"#221E19",deep:"#17140F",line:"#463F35",slot:"#8A7F6C",grey:"#9A8E7C",
+     bone:"#F0E7D6",card:"#F3ECDD",cardink:"#141210",mark:"#CDC2AC",red:"#C4451F",markred:"#DDA184",
+     acc:"#E08B2C",slotbg:"rgba(0,0,0,.45)"},
+  p:"repeating-linear-gradient(0deg,transparent 0 46px,rgba(0,0,0,.42) 46px 50px),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 5px),repeating-linear-gradient(0deg,transparent 0 196px,rgba(255,255,255,.05) 196px 200px)",
+  z:"auto"},
+ {n:"MINISTERSTVO",d:"BETON PROROSTLÝ MECHEM, KONZOLY",
+  v:{black:"#10140F",concrete:"#1C221A",deep:"#121710",line:"#3A452F",slot:"#75845F",grey:"#8A9678",
+     bone:"#E4EADD",card:"#E9EDE2",cardink:"#10140F",mark:"#C2CBB6",red:"#C8351A",markred:"#DE9E8C",
+     acc:"#7FA83C",slotbg:"rgba(0,0,0,.5)"},
+  p:"repeating-linear-gradient(0deg,transparent 0 84px,rgba(0,0,0,.5) 84px 88px),repeating-linear-gradient(90deg,transparent 0 118px,rgba(0,0,0,.5) 118px 122px),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,transparent 2px 9px)",
+  z:"auto"},
+ {n:"ANGELINI",l:1,d:"SVĚTLÝ MONOLIT, HLADKÉ STĚNY",
+  v:{black:"#DAD8D1",concrete:"#C8C6BE",deep:"#B7B5AD",line:"#8E8C84",slot:"#5E5C55",grey:"#5A5952",
+     bone:"#15171A",card:"#FFFFFF",cardink:"#15171A",mark:"#B3B1A9",red:"#C82B12",markred:"#DE9C8A",
+     acc:"#C82B12",slotbg:"rgba(0,0,0,.10)"},
+  p:"repeating-linear-gradient(0deg,transparent 0 132px,rgba(0,0,0,.16) 132px 134px),repeating-linear-gradient(90deg,transparent 0 132px,rgba(0,0,0,.16) 132px 134px),radial-gradient(circle at 30px 34px,rgba(0,0,0,.18) 0 2px,transparent 2.5px)",
+  z:"auto,auto,134px 134px"},
+ {n:"GENEX",d:"STUDENÁ ZIMA, SVISLÁ ŽEBRA",
+  v:{black:"#0C0E10",concrete:"#181C20",deep:"#101317",line:"#333A41",slot:"#6F7A84",grey:"#828C95",
+     bone:"#DCE3E8",card:"#E4EAEE",cardink:"#0C0E10",mark:"#BAC3CA",red:"#CF2B1C",markred:"#DD9A90",
+     acc:"#CF2B1C",slotbg:"rgba(0,0,0,.5)"},
+  p:"repeating-linear-gradient(90deg,rgba(0,0,0,.5) 0 3px,transparent 3px 14px),repeating-linear-gradient(0deg,transparent 0 74px,rgba(0,0,0,.45) 74px 77px)",
+  z:"auto"},
+ {n:"TORRES",d:"ČISTÝ ČERNOBÍLÝ KONTRAST",
+  v:{black:"#000000",concrete:"#0A0A0A",deep:"#000000",line:"#4A4A4A",slot:"#9A9A9A",grey:"#9A9A9A",
+     bone:"#FFFFFF",card:"#FFFFFF",cardink:"#000000",mark:"#B4B4B4",red:"#E8300C",markred:"#E8A08C",
+     acc:"#E8300C",slotbg:"rgba(0,0,0,.6)"},
+  p:"repeating-linear-gradient(0deg,transparent 0 28px,rgba(255,255,255,.05) 28px 32px),repeating-linear-gradient(90deg,transparent 0 150px,rgba(255,255,255,.07) 150px 153px)",
+  z:"auto"},
+ {n:"BOSTON",l:1,d:"TEPLÝ PÍSKOVÝ BETON, TĚŽKÉ ŘÍMSY",
+  v:{black:"#E0D9CB",concrete:"#CFC7B6",deep:"#BEB6A4",line:"#8E8677",slot:"#5E5749",grey:"#5C5648",
+     bone:"#1A1712",card:"#FFFDF6",cardink:"#1A1712",mark:"#B8B0A0",red:"#B8351A",markred:"#D9977F",
+     acc:"#B8351A",slotbg:"rgba(0,0,0,.12)"},
+  p:"repeating-linear-gradient(0deg,transparent 0 52px,rgba(0,0,0,.20) 52px 58px),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 6px)",
+  z:"auto"},
+ {n:"BARBICAN",l:1,d:"OTLUČENÝ POVRCH, MODRÝ SIGNÁL",
+  v:{black:"#DDDCD6",concrete:"#C6C6C0",deep:"#B4B4AE",line:"#87877F",slot:"#575751",grey:"#57574F",
+     bone:"#17181A",card:"#FFFFFF",cardink:"#17181A",mark:"#B0B0AA",red:"#C0301A",markred:"#DB9683",
+     acc:"#3C6E8F",slotbg:"rgba(0,0,0,.12)"},
+  p:"repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 2px,transparent 2px 5px),repeating-linear-gradient(0deg,transparent 0 88px,rgba(0,0,0,.16) 88px 92px)",
+  z:"auto"},
+ {n:"MODEL",l:1,d:"BÍLÝ ARCHITEKTONICKÝ MODEL",
+  v:{black:"#F2F1EC",concrete:"#E7E6E0",deep:"#D8D7D1",line:"#A9A8A2",slot:"#6A6963",grey:"#6A6963",
+     bone:"#101112",card:"#FFFFFF",cardink:"#101112",mark:"#C3C2BC",red:"#D42A10",markred:"#E5A08D",
+     acc:"#D42A10",slotbg:"rgba(0,0,0,.07)"},
+  p:"repeating-linear-gradient(0deg,transparent 0 40px,rgba(0,0,0,.07) 40px 41px),repeating-linear-gradient(90deg,transparent 0 40px,rgba(0,0,0,.07) 40px 41px)",
+  z:"auto"},
+ {n:"PANELÁK",l:1,d:"SPÁRY MEZI PANELY, ŠEDÁ NA ŠEDÉ",
+  v:{black:"#D6D8D3",concrete:"#C2C5BF",deep:"#B0B3AD",line:"#83867F",slot:"#54574F",grey:"#54574F",
+     bone:"#161815",card:"#FAFAF6",cardink:"#161815",mark:"#ADB0A8",red:"#C4321B",markred:"#DC9A87",
+     acc:"#C4321B",slotbg:"rgba(0,0,0,.12)"},
+  p:"repeating-linear-gradient(0deg,transparent 0 96px,rgba(0,0,0,.24) 96px 101px),repeating-linear-gradient(90deg,transparent 0 128px,rgba(0,0,0,.24) 128px 133px),radial-gradient(circle at 26px 30px,rgba(0,0,0,.10) 0 2px,transparent 2.5px)",
+  z:"auto,auto,133px 101px"},
+ {n:"KOTELNA",d:"REZ A OKUJE, ORANŽOVÝ SIGNÁL",p:PT.rib,z:"auto",
+  v:{black:"#12100E",concrete:"#1F1B17",deep:"#151210",line:"#443A31",slot:"#847460",grey:"#93826C",
+     bone:"#EFE4D6",card:"#F2E9DC",cardink:"#12100E",mark:"#C9BCA9",red:"#C9421C",markred:"#DFA189",
+     acc:"#E2701A",slotbg:"rgba(0,0,0,.5)"}},
+ {n:"BUNKR",d:"OLIVOVÝ BETON, VOJENSKÁ ZELENÁ",p:PT.block,z:"auto",
+  v:{black:"#0F1210",concrete:"#191E19",deep:"#111511",line:"#39412F",slot:"#77835F",grey:"#8A9472",
+     bone:"#E3E7D8",card:"#E8ECDF",cardink:"#0F1210",mark:"#C0C7B1",red:"#C33A1C",markred:"#DC9B85",
+     acc:"#A8B23A",slotbg:"rgba(0,0,0,.5)"}},
+ {n:"MOLO",d:"PŘÍSTAVNÍ ŠEDÁ, MODRÝ SIGNÁL",p:PT.rib,z:"auto",
+  v:{black:"#0A0E14",concrete:"#141A22",deep:"#0E1319",line:"#2E3A48",slot:"#657686",grey:"#7A8998",
+     bone:"#DCE5EE",card:"#E3EAF1",cardink:"#0A0E14",mark:"#B7C2CD",red:"#CC3324",markred:"#DB9A8F",
+     acc:"#2E86C8",slotbg:"rgba(0,0,0,.5)"}},
+ {n:"SÍDLIŠTĚ",d:"HNĚDOŠEDÉ PANELY",p:PT.panel,z:"auto",
+  v:{black:"#131110",concrete:"#201D1B",deep:"#161413",line:"#403A36",slot:"#7E736B",grey:"#8C817A",
+     bone:"#E7E1DA",card:"#EDE7E0",cardink:"#131110",mark:"#C4BCB4",red:"#C23A20",markred:"#DB9C89",
+     acc:"#B07A3C",slotbg:"rgba(0,0,0,.5)"}},
+ {n:"ELEKTRÁRNA",d:"VÝSTRAŽNÁ ŽLUTÁ NA BETONU",p:PT.form,z:"auto",
+  v:{black:"#0D0D0B",concrete:"#1B1B17",deep:"#111110",line:"#3D3D33",slot:"#7E7E68",grey:"#8E8E78",
+     bone:"#ECECE0",card:"#F1F1E6",cardink:"#0D0D0B",mark:"#C7C7B8",red:"#CE3418",markred:"#DE9C88",
+     acc:"#E8C21A",slotbg:"rgba(0,0,0,.5)"}},
+ {n:"NOC",d:"ČERNÁ S TYRKYSOVÝM SIGNÁLEM",p:PT.band,z:"auto",
+  v:{black:"#000000",concrete:"#08090A",deep:"#000000",line:"#333B3E",slot:"#7C8A8E",grey:"#8A989C",
+     bone:"#EAF2F4",card:"#F2F8F9",cardink:"#000000",mark:"#B9C6C9",red:"#E23A20",markred:"#E5A08F",
+     acc:"#19C2C9",slotbg:"rgba(0,0,0,.6)"}},
+ {n:"KARBON",d:"GRAFIT S PURPUROVÝM SIGNÁLEM",p:PT.rib,z:"auto",
+  v:{black:"#0A0A0C",concrete:"#151519",deep:"#0D0D10",line:"#33333C",slot:"#71717E",grey:"#83838F",
+     bone:"#E6E6EC",card:"#ECECF2",cardink:"#0A0A0C",mark:"#BEBEC8",red:"#D6293F",markred:"#E09AA4",
+     acc:"#C231A0",slotbg:"rgba(0,0,0,.55)"}},
+ {n:"CHLADÍCÍ VĚŽ",l:1,d:"STUDENÁ SVĚTLÁ ŠEDÁ",p:PT.grid,z:"auto",
+  v:{black:"#DCDFE1",concrete:"#C6CACD",deep:"#B4B9BC",line:"#868C90",slot:"#565C60",grey:"#565C60",
+     bone:"#14181B",card:"#FFFFFF",cardink:"#14181B",mark:"#AFB4B8",red:"#C22E18",markred:"#DC9987",
+     acc:"#2F7FA8",slotbg:"rgba(0,0,0,.12)"}},
+ {n:"VÁPNO",l:1,d:"VÁPENNÝ NÁTĚR, TEPLÁ BÍLÁ",p:PT.grid,z:"auto",
+  v:{black:"#F0EDE4",concrete:"#E4E0D5",deep:"#D4D0C4",line:"#A6A296",slot:"#67635A",grey:"#67635A",
+     bone:"#141310",card:"#FFFFFF",cardink:"#141310",mark:"#C2BEB2",red:"#C6320F",markred:"#E0A08C",
+     acc:"#C6320F",slotbg:"rgba(0,0,0,.08)"}},
+ {n:"TERAZZO",l:1,d:"DRŤ V CEMENTU, ZELENÝ SIGNÁL",p:PT.dot,z:"auto,120px 120px",
+  v:{black:"#E8E6E0",concrete:"#D9D6CF",deep:"#C8C5BE",line:"#9A968F",slot:"#5E5B55",grey:"#5E5B55",
+     bone:"#131414",card:"#FFFFFF",cardink:"#131414",mark:"#B9B6AF",red:"#C42D2D",markred:"#DE9797",
+     acc:"#1F7A5A",slotbg:"rgba(0,0,0,.1)"}},
+ {n:"ARCHIV",l:1,d:"MODROŠEDÝ PAPÍR A LINKY",p:PT.grid,z:"auto",
+  v:{black:"#DDE2E6",concrete:"#C9D0D6",deep:"#B7BFC6",line:"#88929A",slot:"#565F67",grey:"#565F67",
+     bone:"#111619",card:"#FFFFFF",cardink:"#111619",mark:"#B0B9C0",red:"#BE2F1C",markred:"#DA9788",
+     acc:"#3A6EA5",slotbg:"rgba(0,0,0,.11)"}},
+ {n:"ŠALOVÁNÍ",l:1,d:"OTISK DŘEVĚNÝCH PRKEN",p:PT.step,z:"auto",
+  v:{black:"#E5DDCE",concrete:"#D6CCBA",deep:"#C5BBA8",line:"#9B9077",slot:"#5F5748",grey:"#5F5748",
+     bone:"#171410",card:"#FFFBF2",cardink:"#171410",mark:"#BDB4A1",red:"#B93A17",markred:"#D9A187",
+     acc:"#8A6A2F",slotbg:"rgba(0,0,0,.12)"}}];
+const famOf=t=>t.fam||[t.v.cardink,t.v.red,t.v.acc,"#1F7A3E","#6B3FA0","#B5651D"];
+function applyTheme(i){
+  meta.theme=i; const t=THEMES[i], R=document.documentElement;
+  Object.keys(t.v).forEach(k=>R.style.setProperty("--"+k, t.v[k]));
+  famOf(t).forEach((c,k)=>R.style.setProperty("--f"+k, c));
+  CC=null;
+  R.style.backgroundColor=t.v.black;
+  const b=document.body;
+  b.style.backgroundColor=t.v.concrete;
+  b.style.backgroundImage=t.p;
+  b.style.backgroundSize=t.z;
+  b.style.color=t.v.bone;
+  const m=document.querySelector('meta[name=theme-color]');
+  if(m) m.setAttribute("content", t.v.concrete);
+}
+const TILEK=[{n:"HLADKÁ",c:0},{n:"RÁM",c:150},{n:"PRUH",c:300},{n:"ROH",c:450},
+ {n:"PODKLAD",c:650},{n:"PATKA",c:850},{n:"PLNÁ BARVA",c:1200}];
+const DECKS=[{n:"BEDNĚNÍ",c:0},{n:"RASTR",c:250},{n:"ZIKKURAT",c:500},{n:"MONOLIT",c:900},
+ {n:"ŽEBRA",c:1400},{n:"KŘÍŽ",c:2000},{n:"ŠACHOVNICE",c:2800},{n:"KRUŽNICE",c:3600},
+ {n:"DIAGONÁLA",c:4500},{n:"OKNO",c:6000}];
+const BADGES=[{id:"w1",c:"01",n:"PRVNÍ DOKONČENÍ"},{id:"fast",c:"02",n:"POD ČTYŘI MINUTY"},
+  {id:"cmb",c:"03",n:"KOMBO ×5"},{id:"bet",c:"04",n:"SÁZKA DOKONČENA"},
+  {id:"day",c:"05",n:"DENNÍ ROZDÁNÍ"},{id:"rich",c:"06",n:"1500 KREDITU"},
+  {id:"lv5",c:"07",n:"STUPEŇ 5"},{id:"pure",c:"08",n:"BEZ STROJŮ"}];
+const SHOP=[
+  {id:"xray",c:"RTG",n:"PROSVĚCENÍ",d:"NA TŘI VTEŘINY ODHALÍ VŠECHNY ZAKRYTÉ KARTY",cost:40},
+  {id:"mag", c:"MAG",n:"JEŘÁB",     d:"VYZVEDNE VŠECHNY MOŽNÉ KARTY NA ESO-HROMÁDKY",cost:60},
+  {id:"mix", c:"MIX",n:"MÍCHAČKA",  d:"PROMÍCHÁ ZBYTEK BALÍČKU",cost:50},
+  {id:"kps", c:"KPS",n:"KAPSA",     d:"ODKLADIŠTĚ NA JEDNU KARTU. ODLOŽ SI TAM KARTU, KTERÁ PŘEKÁŽÍ, A VRAŤ SE PRO NI, AŽ SE BUDE HODIT. PLATÍ NA CELOU HRU.",cost:1111},
+  {id:"eso", c:"ESO",n:"SONDA",     d:"NAJDE V BALÍČKU ESO A ULOŽÍ HO",cost:120}];
+const STAKES=[100,250,500,1000,2500,5000,"ALL"];
+const QUESTS=[{t:"found",g:16,x:"ULOŽENO",r:60},{t:"found",g:28,x:"ULOŽENO",r:110},
+  {t:"combo",g:3,x:"KOMBO",r:80},{t:"combo",g:4,x:"KOMBO",r:140},
+  {t:"flips",g:10,x:"ODKRYTO",r:70},{t:"stamp",g:2,x:"RAŽENÝCH",r:90},{t:"moves",g:60,x:"TAHŮ",r:50}];
+
+let players=1, curP=0, pScore=[0,0,0,0];
+let cards=[],piles={},els=[],slots={},undoStack=[];
+let moves=0,score=0,startedAt=0,timerId=null,drawCount=1,mode="classic",dealOrder=null;
+let stake=100, betOpen=false;
+let finished=false,autoRunning=false,kapsa=false,countEl=null,useShapes=true,sound=false,actx=null;
+let stamp=new Set(), combo=0, comboUntil=0, comboRaf=null, comboSeen=false;
+let newBdg=[];
+let quests=[], gs={found:0,flips:0,stamp:0,maxc:0,help:0}, earned=0;
+
+/* ---------- zvuk ---------- */
+function ctx(){ if(!actx){const A=window.AudioContext||window.webkitAudioContext; if(A) actx=new A();} return actx; }
+function tone(f,d,t,v){ if(!sound) return; const c=ctx(); if(!c) return;
+  const o=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();
+  o.type=t||"sine"; o.frequency.value=f; lp.type="lowpass"; lp.frequency.value=f*4;
+  g.gain.setValueAtTime(v||.3,c.currentTime); g.gain.exponentialRampToValueAtTime(.0008,c.currentTime+d);
+  o.connect(lp); lp.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+d+.02); }
+function noise(d,v){ if(!sound) return; const c=ctx(); if(!c) return;
+  const n=c.sampleRate*d,b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);
+  for(let i=0;i<n;i++) a[i]=(Math.random()*2-1)*(1-i/n);
+  const s=c.createBufferSource(); s.buffer=b;
+  const f=c.createBiquadFilter(); f.type="lowpass"; f.frequency.value=420;
+  const g=c.createGain(); g.gain.value=v||.25; s.connect(f); f.connect(g); g.connect(c.destination); s.start(); }
+function buzz(ms){ if(navigator.vibrate) try{navigator.vibrate(ms);}catch(e){} }
+const sPlace=()=>{tone(84,.22,"sine",.34); noise(.09,.16); buzz(12);};
+const sHome =()=>{tone(58,.34,"sine",.4); noise(.12,.2); buzz(22);};
+const sDraw =()=>{noise(.07,.18); tone(120,.09,"square",.06); buzz(8);};
+const sNo   =()=>{tone(44,.18,"square",.16); buzz(30);};
+const sCoin =()=>{tone(150,.1,"square",.08); buzz(6);};
+const sWin  =()=>{[58,49,41,33].forEach((f,i)=>setTimeout(()=>tone(f,.7,"sine",.4),i*260));};
+
+/* ---------- geometrie ---------- */
+let CW=88,CH=123,GAP=8,FAN_UP=30,FAN_DOWN=16,ROW2=0,W3=26;
+function measure(){
+  const vw=Math.max(220,stage.clientWidth||0), vh=Math.max(260,stage.clientHeight||0);
+  const avail=Math.min(vw-12,880);
+  GAP=Math.max(4,Math.round(avail*.011));
+  CW=Math.max(34,Math.min(Math.floor((avail-6*GAP)/7),106));
+  CH=Math.round(CW*1.4);
+  const topH=CH+Math.round(GAP*2.6);
+  FAN_UP=Math.max(Math.round(CH*.22),Math.min(Math.round(CH*.32),Math.floor((vh-topH-CH-16)/12)));
+  FAN_DOWN=Math.max(7,Math.round(CH*.135));
+  ROW2=topH; W3=Math.round(CW*.3);
+  board.style.width=(7*CW+6*GAP)+"px";
+  board.style.height=(ROW2+CH+12*FAN_UP+12)+"px";
+  document.documentElement.style.setProperty("--cw",CW+"px");
+  document.documentElement.style.setProperty("--ch",CH+"px");
+  structure();
+}
+const colX=i=>i*(CW+GAP);
+function structure(){
+  const w=7*CW+6*GAP;
+  const beam=$("beamH"); if(beam){ beam.style.top=(ROW2-Math.round(GAP*1.3))+"px"; }
+  const v1=$("beamV1"); if(v1){ v1.style.left=(colX(3)-Math.round(GAP/2)-1)+"px"; v1.style.height=(CH+Math.round(GAP*1.3))+"px"; }
+  const v2=$("beamV2"); if(v2){ v2.style.left=(colX(2)-Math.round(GAP/2)-1)+"px"; v2.style.height=(CH+Math.round(GAP*1.3))+"px"; }
+  const tw=$("ties");
+  if(tw){ tw.innerHTML=""; const step=Math.max(34,Math.round(w/14));
+    for(let x=step/2;x<w;x+=step){ const t=document.createElement("i");
+      t.className="tie"; t.style.left=Math.round(x)+"px"; t.style.top=(ROW2-Math.round(GAP*1.3)-1)+"px";
+      tw.appendChild(t); } }
+}
+function basePos(k){
+  if(k==="stock") return {x:colX(0),y:0};
+  if(k==="waste") return {x:colX(1),y:0};
+  if(k==="free")  return {x:colX(2),y:0};
+  if(k[0]==="f")  return {x:colX(3+(+k[1])),y:0};
+  return {x:colX(+k[1]),y:ROW2};
+}
+function cardPos(k,n){
+  const b=basePos(k);
+  if(k[0]==="t"){ let y=b.y; const ids=piles[k];
+    for(let i=0;i<n;i++) y+=cards[ids[i]].up?FAN_UP:FAN_DOWN; return {x:b.x,y}; }
+  if(k==="waste"){ const f=Math.max(0,piles.waste.length-Math.min(drawCount,3));
+    return {x:b.x+Math.max(0,n-f)*W3,y:b.y}; }
+  return b;
+}
+
+/* ---------- karty ---------- */
+function shapeHTML(s,px){
+  const r=(s===1||s===2)?" r":"";
+  if(!useShapes) return '<span class="gl'+r+'" style="font-size:'+px+'px;line-height:1">'+SUITS[s].gl+'</span>';
+  return '<span class="sh '+SUITS[s].sh+r+'" style="width:'+px+'px;height:'+px+'px"></span>';
+}
+function buildDeck(){ cards=[]; for(let s=0;s<4;s++) for(let r=1;r<=13;r++) cards.push({id:cards.length,r,s,up:false}); }
+function frontHTML(c){
+  return '<span class="rk">'+RANKS[c.r]+'</span>'+
+    '<span class="mk">'+shapeHTML(c.s,Math.round(CW*.2))+'</span>'+
+    '<span class="wm">'+shapeHTML(c.s,Math.round(CW*.36))+'</span>';
+}
+function makeCardEl(c){
+  const el=document.createElement("div"); el.dataset.id=c.id;
+  el.className="card down"+((c.r===1||c.r>10)?" hon":"");
+  el.innerHTML='<div class="face front'+((c.s===1||c.s===2)?" r":"")+'">'+frontHTML(c)+
+    '</div><div class="face back k'+meta.deck+'"></div>';
+  return el;
+}
+function redraw(){
+  cards.forEach(c=>{
+    const f=els[c.id].querySelector(".front");
+    f.classList.toggle("r",c.s===1||c.s===2);
+    f.innerHTML=frontHTML(c);
+    els[c.id].classList.toggle("hon", c.r===1||c.r>10);
+    els[c.id].querySelector(".back").className="face back k"+meta.deck;
+  });
+  slotMarks();
+}
+function slotMarks(){
+  FND.forEach((k,i)=>slots[k].innerHTML='<span class="sm">'+shapeHTML(i,Math.round(CW*.34))+'</span>');
+  TAB.forEach(k=>slots[k].innerHTML='<span class="sm kk">K</span>');
+  slots.free.innerHTML = kapsa
+    ? '<span class="sm kk" style="font-size:calc(var(--cw)*.3)">1</span><span class="lk">ODKLADIŠTĚ</span>'
+    : '<span class="sm kk" style="font-size:calc(var(--cw)*.19)">'+SHOP.find(x=>x.id==="kps").cost+
+      '</span><span class="lk">KAPSA / ZAMČENO</span>';
+  slots.free.classList.toggle("lock",!kapsa);
+}
+function buildBoard(){
+  board.innerHTML="";
+  ["beamH","beamV1","beamV2"].forEach((id,i)=>{
+    const b=document.createElement("div"); b.className="beam "+(i?"v":"h"); b.id=id; board.appendChild(b); });
+  const tw=document.createElement("div"); tw.id="ties"; board.appendChild(tw);
+  slots={};
+  ["stock","waste","free",...FND,...TAB].forEach(k=>{
+    const s=document.createElement("div"); s.className="slot"; s.dataset.key=k;
+    if(k==="stock") s.classList.add("recycle");
+    board.appendChild(s); slots[k]=s; });
+  els=cards.map(c=>{const e=makeCardEl(c); board.appendChild(e); return e;});
+  countEl=document.createElement("div"); countEl.className="count"; board.appendChild(countEl);
+  structure(); redraw();
+}
+
+/* ---------- meta ---------- */
+function addCr(n,atId,big){
+  if(players>1 && n>0) return;   /* ve hře více hráčů se hraje o body, ne o kredit */
+  meta.cr+=n; if(n>0) earned+=n;
+  $("hCr").textContent=meta.cr; const sc=$("shCr"); if(sc) sc.textContent=meta.cr;
+  const mc=$("mCr"); if(mc) mc.textContent=meta.cr;
+  const lc=$("lCr"); if(lc) lc.textContent=meta.cr;
+  const kc=$("kCr"); if(kc) kc.textContent=meta.cr;
+  if(n>0&&atId!=null) gain((n>0?"+":"")+n,atId,big);
+  if(meta.cr>=1500) unlock("rich");
+}
+function addXp(n){
+  meta.xp+=n; const need=()=>meta.lv*260;
+  while(meta.xp>=need()){ meta.xp-=need(); meta.lv++; addCr(120); toast("STUPEŇ "+meta.lv+" — +120 KREDITU");
+    if(meta.lv>=5) unlock("lv5"); }
+  $("hLvN").textContent=meta.lv;
+  const lv=$("lLv"); if(lv) lv.textContent=meta.lv;
+  const f=meta.xp/need()*6;
+  ["hXp","lXp"].forEach(id=>{ const b=$(id); if(!b) return;
+    for(let i=0;i<6;i++) b.children[i].classList.toggle("on",i<f); });
+}
+function unlock(id){ if(meta.bdg[id]) return; meta.bdg[id]=true;
+  const b=BADGES.find(x=>x.id===id); newBdg.push(b.c+" "+b.n); toast("ODZNAK "+b.c+" — "+b.n); }
+function gain(t,id,big){
+  const r=els[id].getBoundingClientRect(), b=board.getBoundingClientRect();
+  const d=document.createElement("div"); d.className="gain"+(big?" big":"");
+  d.textContent=t; d.style.left=(r.left-b.left+4)+"px"; d.style.top=(r.top-b.top-4)+"px";
+  board.appendChild(d); setTimeout(()=>d.remove(),950);
+}
+function bumpCombo(){
+  const now=Date.now();
+  combo=(now<comboUntil)?Math.min(5,combo+1):1;
+  comboUntil=now+6000; gs.maxc=Math.max(gs.maxc,combo);
+  if(combo>=5) unlock("cmb");
+  if(combo===2&&!comboSeen){ comboSeen=true;
+    toast("KOMBO ×2 — DALŠÍ KARTA DO 6 S DÁ DVOJNÁSOBNÝ KREDIT"); }
+  if(!comboRaf) comboTick();
+}
+function comboTick(){
+  const left=comboUntil-Date.now(), seg=$("hComboSeg").children;
+  if(left<=0){ combo=0; $("hCombo").textContent="×1";
+    for(let i=0;i<5;i++) seg[i].classList.remove("on"); comboRaf=null; return; }
+  $("hCombo").textContent="×"+combo+" · "+Math.ceil(left/1000)+"S";
+  for(let i=0;i<5;i++) seg[i].classList.toggle("on",i<combo);
+  comboRaf=requestAnimationFrame(comboTick);
+}
+function rollQuests(rnd){
+  const pool=QUESTS.slice(); quests=[];
+  for(let i=0;i<3&&pool.length;i++) quests.push({...pool.splice(Math.floor((rnd?rnd():Math.random())*pool.length),1)[0],p:0,done:false});
+}
+const qval=q=>q.t==="found"?gs.found:q.t==="combo"?gs.maxc:q.t==="flips"?gs.flips:q.t==="stamp"?gs.stamp:moves;
+function updQuests(){
+  quests.forEach(q=>{ q.p=Math.min(q.g,qval(q));
+    if(!q.done&&q.p>=q.g){ q.done=true; addCr(q.r); addXp(30); toast("ÚKOL SPLNĚN — +"+q.r+" KREDITU"); } });
+  $("hQuests").innerHTML=quests.map(q=>'<div class="q'+(q.done?" ok":"")+'">'+q.x+' <b>'+q.p+'/'+q.g+'</b></div>').join("")+
+    (mode==="bet"?'<div class="q">VKLAD <b>'+stake+'</b></div>':
+     mode==="daily"?'<div class="q">DENNÍ ROZDÁNÍ</div>':'');
+}
+
+/* ---------- rozdání ---------- */
+function mulberry(a){ return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);
+  t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}; }
+function shuffled(rnd){ const a=cards.map(c=>c.id);
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function deal(order,seed){
+  dealOrder=order.slice();
+  piles={stock:[],waste:[],free:[],f0:[],f1:[],f2:[],f3:[],t0:[],t1:[],t2:[],t3:[],t4:[],t5:[],t6:[]};
+  cards.forEach(c=>c.up=false);
+  els.forEach(e=>{e.style.visibility="visible"; e.classList.remove("stamp");});
+  let i=0;
+  for(let col=0;col<7;col++) for(let k=0;k<=col;k++){
+    const id=order[i++]; piles[TAB[col]].push(id); cards[id].up=(k===col); }
+  while(i<order.length) piles.stock.push(order[i++]);
+  const rnd=seed!=null?mulberry(seed+77):Math.random;
+  stamp=new Set(); while(stamp.size<3) stamp.add(Math.floor(rnd()*52));
+  stamp.forEach(id=>els[id].classList.add("stamp"));
+  undoStack=[]; moves=0; score=0; finished=false; autoRunning=false; kapsa=false; earned=0;
+  resetMatch();
+  combo=0; comboUntil=0; gs={found:0,flips:0,stamp:0,maxc:0,help:0}; newBdg=[];
+  rollQuests(seed!=null?mulberry(seed+5):null);
+  stopTimer(); startedAt=0; $("hTime").textContent="0:00";
+  if(mode==="bet"){ addCr(-stake); toast("SÁZKA — VLOŽENO "+stake+" KREDITU"); }
+  updHUD(); updQuests(); slotMarks(); dealAnim();
+}
+function dealAnim(){
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){ layout(true); return; }
+  const sp=basePos("stock");
+  board.classList.add("noanim");
+  els.forEach(e=>{e.classList.add("down"); e.style.transform=`translate(${sp.x}px,${sp.y}px)`; e.style.zIndex=10;});
+  const order=[]; for(let c=0;c<7;c++) piles[TAB[c]].forEach(id=>order.push(id));
+  setTimeout(()=>{ board.classList.remove("noanim");
+    order.forEach((id,k)=>els[id].style.transitionDelay=(k*22)+"ms");
+    layout();
+    setTimeout(()=>els.forEach(e=>e.style.transitionDelay=""),order.length*22+700); },30);
+}
+function newGame(){
+  if(mode==="daily"){ const d=new Date();
+    const s=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+    deal(shuffled(mulberry(s)),s); toast("DENNÍ ROZDÁNÍ"); }
+  else deal(shuffled(Math.random));
+}
+const restart=()=>{ if(dealOrder) deal(dealOrder); };
+
+/* ---------- vykreslení ---------- */
+function layout(instant){
+  if(instant) board.classList.add("noanim");
+  Object.keys(piles).forEach(k=>{
+    const b=basePos(k);
+    if(slots[k]) slots[k].style.transform=`translate(${b.x}px,${b.y}px)`;
+    piles[k].forEach((id,n)=>{
+      const p=cardPos(k,n), el=els[id];
+      el.style.transform=`translate(${p.x}px,${p.y}px)`; el.style.zIndex=10+n;
+      el.classList.toggle("down",!cards[id].up);
+      el.classList.toggle("grab",grabbable(k,n)); }); });
+  const s=basePos("stock");
+  countEl.textContent=piles.stock.length;
+  countEl.style.transform=`translate(${s.x+CW-26}px,${s.y+CH-20}px)`;
+  countEl.style.display=piles.stock.length?"":"none";
+  slots.free.style.opacity=piles.free.length?0:1;
+  $("bAuto").disabled=!canAuto(); $("bUndo").disabled=!undoStack.length;
+  if(instant) requestAnimationFrame(()=>board.classList.remove("noanim"));
+}
+function grabbable(k,n){
+  if(k[0]==="t") return cards[piles[k][n]].up;
+  if(k==="waste"||k==="free"||k[0]==="f") return n===piles[k].length-1;
+  return false;
+}
+function updHUD(){ $("hScore").textContent=score; $("hMoves").textContent=moves;
+  $("hCr").textContent=meta.cr; $("hLvN").textContent=meta.lv; addXp(0); }
+const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
+function startTimer(){ if(timerId) return; startedAt=Date.now();
+  timerId=setInterval(()=>$("hTime").textContent=fmt(Date.now()-startedAt),500); }
+function stopTimer(){ if(timerId){clearInterval(timerId);timerId=null;} }
+let tT; function toast(m,alert){ toastEl.textContent=m;
+  toastEl.classList.toggle("alert",!!alert); toastEl.classList.add("on");
+  clearTimeout(tT); tT=setTimeout(()=>toastEl.classList.remove("on"),1800); }
+
+/* ---------- pravidla ---------- */
+const perCard=()=>mode==="bet"?Math.max(1,Math.round(stake/26)):8;
+const isRed=c=>c.s===1||c.s===2;
+function canTab(id,k){ const p=piles[k],c=cards[id];
+  if(!p.length) return c.r===13;
+  const t=cards[p[p.length-1]]; return t.up&&isRed(t)!==isRed(c)&&t.r===c.r+1; }
+function canFnd(id,k){ const p=piles[k],c=cards[id];
+  if(!p.length) return c.r===1;
+  const t=cards[p[p.length-1]]; return t.s===c.s&&c.r===t.r+1; }
+const canFree=()=>kapsa&&piles.free.length===0;
+function fndFor(id){ for(const k of FND) if(canFnd(id,k)) return k; return null; }
+const snap=()=>({p:JSON.stringify(piles),up:cards.map(c=>c.up),moves,score,kapsa,
+  cr:meta.cr,earned,gs:JSON.stringify(gs),combo,comboUntil});
+function pushUndo(){ undoStack.push(snap()); if(undoStack.length>300) undoStack.shift(); }
+function undo(){
+  if(!undoStack.length) return; const s=undoStack.pop();
+  piles=JSON.parse(s.p); s.up.forEach((v,i)=>cards[i].up=v);
+  moves=s.moves; score=s.score; kapsa=s.kapsa; meta.cr=s.cr; earned=s.earned;
+  gs=JSON.parse(s.gs); combo=s.combo; comboUntil=s.comboUntil; finished=false;
+  quests.forEach(q=>{ if(q.p>qval(q)) q.done=false; });
+  sDraw(); updHUD(); updQuests(); slotMarks(); layout();
+}
+function scoreFor(f,t){
+  if(t[0]==="f") return (f==="waste"||f[0]==="t"||f==="free")?10:0;
+  if(t[0]==="t"){ if(f==="waste") return 5; if(f[0]==="f") return -15; }
+  return 0; }
+function move(from,n,to){
+  pushUndo();
+  const mv=piles[from].splice(n), head=mv[0];
+  piles[to].push(...mv);
+  moves++; const dsc=scoreFor(from,to); score+=dsc; award(dsc);
+  if(slots[from]){ slots[from].classList.add("from");
+    setTimeout(()=>slots[from].classList.remove("from"),420); }
+  if(to[0]==="f"){
+    gs.found++; bumpCombo();
+    const st=stamp.has(head); if(st) gs.stamp++;
+    addCr(Math.round(perCard()*combo*(st?3:1)),head,st);
+    if(players===1) addXp(10+combo*2);
+    sHome();
+  } else sPlace();
+  if(from[0]==="t"&&piles[from].length){
+    const t=piles[from][piles[from].length-1];
+    if(!cards[t].up){ cards[t].up=true; score+=5; gs.flips++; addXp(4); } }
+  if(to[0]!=='f') nextP();
+  startTimer(); updHUD(); updQuests(); layout(); checkWin();
+}
+function draw(){
+  if(!piles.stock.length){
+    if(!piles.waste.length){ sNo(); return; }
+    pushUndo(); piles.stock=piles.waste.reverse(); piles.waste=[];
+    piles.stock.forEach(id=>cards[id].up=false);
+    if(drawCount===1) score=Math.max(0,score-20);
+    moves++; sDraw(); nextP(); startTimer(); updHUD(); updQuests(); layout(); return; }
+  pushUndo();
+  for(let i=0;i<drawCount&&piles.stock.length;i++){
+    const id=piles.stock.pop(); cards[id].up=true; piles.waste.push(id); }
+  moves++; sDraw(); nextP(); startTimer(); updHUD(); updQuests(); layout();
+}
+function autoMove(from,n){
+  const id=piles[from][n], top=n===piles[from].length-1;
+  if(top){ const f=fndFor(id); if(f&&f!==from){ move(from,n,f); return true; } }
+  const t=TAB.filter(k=>k!==from&&canTab(id,k));
+  t.sort((a,b)=>(piles[b].length?1:0)-(piles[a].length?1:0));
+  if(t.length){ move(from,n,t[0]); return true; }
+  if(top&&from!=="free"&&canFree()){ move(from,n,"free"); return true; }
+  return false;
+}
+function canAuto(){
+  if(finished) return false;
+  if(FND.reduce((a,k)=>a+piles[k].length,0)===52) return false;
+  return TAB.every(k=>piles[k].every(id=>cards[id].up));
+}
+function autoFinish(){
+  if(autoRunning||!canAuto()) return; autoRunning=true;
+  const step=()=>{
+    if(finished){autoRunning=false;return;}
+    for(const k of [...TAB,"waste","free"]){
+      if(!piles[k].length) continue;
+      const n=piles[k].length-1,id=piles[k][n];
+      if(!cards[id].up) continue;
+      const f=fndFor(id); if(f){ move(k,n,f); return setTimeout(step,200); } }
+    if(piles.stock.length){ draw(); return setTimeout(step,200); }
+    autoRunning=false; };
+  step();
+}
+function hint(){
+  if(meta.cr<10){ toast("NEDOSTATEK KREDITU",1); sNo(); return; }
+  for(const k of [...TAB,"waste","free"]){
+    if(!piles[k].length) continue;
+    const n=piles[k].length-1,id=piles[k][n];
+    if(!cards[id].up) continue;
+    const f=fndFor(id); if(f){ pay(); markMove(id,f,"KARTA MŮŽE NAHORU"); return; } }
+  for(const k of [...TAB,"waste","free"])
+    for(let i=0;i<piles[k].length;i++){
+      const id=piles[k][i]; if(!cards[id].up) continue;
+      for(const t of TAB) if(t!==k&&canTab(id,t)){ pay(); markMove(id,t,"MOŽNÝ TAH"); return; } }
+  toast(piles.stock.length?"LÍZNI Z BALÍČKU":"ŽÁDNÝ TAH",1); sNo();
+}
+const pay=()=>{ addCr(-10); gs.help++; };
+function markMove(id,k,msg){
+  els[id].classList.add("hl"); slots[k].classList.add("hint");
+  setTimeout(()=>{els[id].classList.remove("hl"); slots[k].classList.remove("hint");},1800);
+  toast(msg); sDraw();
+}
+function checkWin(){
+  if(FND.reduce((a,k)=>a+piles[k].length,0)!==52||finished) return;
+  finished=true; autoRunning=false; stopTimer();
+  const el=startedAt?Date.now()-startedAt:0;
+  const bonus=el>0?Math.round(600000/Math.max(30000,el)):0;
+  score+=bonus; addCr((mode==="bet"?stake*2:150)+bonus); if(players===1) addXp(150); meta.wins++;
+  unlock("w1"); if(el>0&&el<240000) unlock("fast");
+  if(mode==="bet") unlock("bet"); if(mode==="daily") unlock("day");
+  if(gs.help===0) unlock("pure");
+  updHUD(); sWin();
+  $("wScore").textContent=score;
+  $("wTime").textContent=fmt(el);
+  $("wMoves").textContent=moves+" TAHŮ";
+  $("wMode").textContent=({classic:"KLASIKA",bet:"SÁZKA",daily:"DENNÍ"})[mode];
+  $("wCr").textContent = players>1 ? "—" : "+"+earned;
+  $("wCmb").textContent="×"+Math.max(1,gs.maxc);
+  $("wQ").textContent=quests.filter(q=>q.done).length+"/"+quests.length;
+  $("wLv").textContent=meta.lv;
+  $("wNote").innerHTML = (players>1? winnerLine()+" · " : "") + (newBdg.length
+    ? "NOVÉ ODZNAKY — <b>"+newBdg.join("</b> / <b>")+"</b>"
+    : (gs.help===0 ? "DOKONČENO BEZ CASH OR CARD A NÁPOVĚDY" : "CASH OR CARD POUŽITO "+gs.help+"×"));
+  buildRadio($("wRadio"),700);
+  setTimeout(()=>$("winp").classList.add("on"),520);
+}
+
+/* ---------- ovládání ---------- */
+let drag=null,press=null,hot=null;
+function locate(id){ for(const k of Object.keys(piles)){const n=piles[k].indexOf(id); if(n>=0) return {key:k,n};} return null; }
+board.addEventListener("pointerdown",e=>{
+  if(finished||autoRunning) return;
+  const slot=e.target.closest(".slot"),c=e.target.closest(".card");
+  if(!c){ if(slot&&slot.dataset.key==="stock") draw();
+          else if(slot&&slot.dataset.key==="free"&&!kapsa) askKapsa();
+          return; }
+  const id=+c.dataset.id,loc=locate(id); if(!loc) return;
+  if(loc.key==="stock"){ draw(); return; }
+  if(!grabbable(loc.key,loc.n)) return;
+  c.classList.add("press");
+  const sp=cardPos(loc.key,loc.n),r=board.getBoundingClientRect();
+  press={x:e.clientX,y:e.clientY,t:Date.now()};
+  drag={ids:piles[loc.key].slice(loc.n),from:loc.key,n:loc.n,
+    dx:e.clientX-(r.left+sp.x),dy:e.clientY-(r.top+sp.y),active:false};
+  grab(board,e);
+});
+board.addEventListener("pointermove",e=>{
+  if(!drag) return;
+  if(!drag.active){ if(Math.hypot(e.clientX-press.x,e.clientY-press.y)<7) return;
+    drag.active=true; buzz(10); unpress();
+    drag.ids.forEach((id,i)=>{els[id].classList.add("dragging"); els[id].style.zIndex=500+i;}); }
+  const r=board.getBoundingClientRect();
+  const x=e.clientX-r.left-drag.dx,y=e.clientY-r.top-drag.dy;
+  drag.ids.forEach((id,i)=>els[id].style.transform=`translate(${x}px,${y+i*FAN_UP}px)`);
+  const b=best(x,y);
+  if(hot&&hot!==b) slots[hot].classList.remove("hot");
+  if(b&&b!==hot) buzz(6);
+  hot=b; if(hot) slots[hot].classList.add("hot");
+});
+function targets(){
+  const h=drag.ids[0],out=[];
+  for(const k of TAB) if(k!==drag.from&&canTab(h,k)) out.push(k);
+  if(drag.ids.length===1){ for(const k of FND) if(k!==drag.from&&canFnd(h,k)) out.push(k);
+    if(drag.from!=="free"&&canFree()) out.push("free"); }
+  return out;
+}
+function best(x,y){
+  let bk=null,bo=CW*CH*.12;
+  for(const k of targets()){
+    const p=piles[k].length?cardPos(k,piles[k].length-1):basePos(k);
+    const ox=Math.max(0,Math.min(x+CW,p.x+CW)-Math.max(x,p.x));
+    const oy=Math.max(0,Math.min(y+CH,p.y+CH)-Math.max(y,p.y));
+    if(ox*oy>bo){bo=ox*oy;bk=k;} }
+  return bk;
+}
+function endDrag(k){
+  if(!drag) return; const d=drag; drag=null;
+  if(hot){slots[hot].classList.remove("hot"); hot=null;}
+  d.ids.forEach(id=>els[id].classList.remove("dragging"));
+  if(k) move(d.from,d.n,k); else { sNo(); layout(); }
+}
+function unpress(){ board.querySelectorAll(".card.press").forEach(c=>c.classList.remove("press")); }
+board.addEventListener("pointerup",e=>{
+  unpress();
+  if(!drag) return;
+  if(drag.active){ const r=board.getBoundingClientRect();
+    endDrag(best(e.clientX-r.left-drag.dx,e.clientY-r.top-drag.dy)); }
+  else { const d=drag; drag=null;
+    if(Date.now()-press.t<450){ if(!autoMove(d.from,d.n)){
+      els[d.ids[0]].classList.add("hl"); setTimeout(()=>els[d.ids[0]].classList.remove("hl"),400); sNo(); } }
+    else layout(); }
+  press=null;
+});
+board.addEventListener("pointercancel",()=>{unpress(); endDrag(null); press=null;});
+board.addEventListener("dblclick",e=>{
+  const c=e.target.closest(".card"); if(!c||finished) return;
+  const l=locate(+c.dataset.id); if(l&&grabbable(l.key,l.n)) autoMove(l.key,l.n);
+});
+
+/* ---------- cash or card ---------- */
+let kapsaAsk=0;
+function askKapsa(){
+  if(Date.now()-kapsaAsk<5000){ kapsaAsk=0; buy("kps"); return; }
+  kapsaAsk=Date.now();
+  toast("KAPSA: ODKLADIŠTĚ NA 1 KARTU ZA "+SHOP.find(x=>x.id==="kps").cost+" — ŤUKNI ZNOVU PRO KOUPI");
+  sDraw();
+}
+function buy(id){
+  const it=SHOP.find(x=>x.id===id);
+  if(id==="kps"&&kapsa){ toast("KAPSA JE ODEMČENÁ"); return; }
+  if(meta.cr<it.cost){ toast("NEDOSTATEK KREDITU — "+it.cost,1); sNo(); return; }
+  addCr(-it.cost); gs.help++; closeOv(); sCoin();
+  if(id==="xray"){ board.classList.add("xray"); setTimeout(()=>board.classList.remove("xray"),3000); toast("PROSVĚCENÍ 3 S"); }
+  else if(id==="mag"){ pushUndo(); let n=0;
+    const sweep=()=>{ for(const k of [...TAB,"waste","free"]){
+        if(!piles[k].length) continue;
+        const i=piles[k].length-1,cid=piles[k][i];
+        if(!cards[cid].up) continue;
+        const f=fndFor(cid); if(f){ move(k,i,f); n++; return setTimeout(sweep,160); } }
+      toast(n?("JEŘÁB ULOŽIL "+n+" KARET"):"JEŘÁB NENAŠEL TAH"); };
+    sweep(); }
+  else if(id==="mix"){ pushUndo();
+    const rest=[...piles.stock,...piles.waste];
+    for(let i=rest.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]];}
+    rest.forEach(c=>cards[c].up=false); piles.stock=rest; piles.waste=[];
+    layout(); toast("BALÍČEK PROMÍCHÁN"); }
+  else if(id==="kps"){ kapsa=true; slotMarks(); layout(); toast("KAPSA ODEMČENA"); }
+  else if(id==="eso"){ pushUndo(); let ok=false;
+    for(const k of ["waste","stock",...TAB]){
+      for(let i=piles[k].length-1;i>=0;i--){
+        const cid=piles[k][i];
+        if(cards[cid].r===1&&fndFor(cid)){ cards[cid].up=true;
+          const f=fndFor(cid); piles[k].splice(i,1); piles[f].push(cid);
+          gs.found++; addCr(10,cid); layout(); checkWin(); ok=true; break; } }
+      if(ok) break; }
+    toast(ok?"ESO ULOŽENO":"ŽÁDNÉ VOLNÉ ESO",!ok); }
+  updHUD(); updQuests();
+}
+function renderShop(){
+  $("shCr").textContent=meta.cr;
+  $("shopList").innerHTML=SHOP.map(it=>{
+    const own=it.id==="kps"&&kapsa, no=meta.cr<it.cost&&!own;
+    return '<button class="opt'+(no||own?" off":"")+'" data-buy="'+it.id+'">'+
+      '<span class="code">'+it.c+'</span><span class="tx">'+it.n+'<small>'+it.d+'</small></span>'+
+      '<span class="cost">'+(own?"AKTIVNÍ":it.cost)+'</span></button>'; }).join("");
+  $("shopList").querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>buy(b.dataset.buy));
+}
+let mtab="mode";
+function renderMenu(){
+  $("tabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===mtab));
+  const B=$("menuBody");
+  if(mtab==="mode"){
+    const m=(id,c,n,d)=>'<button class="opt" data-mode="'+id+'" aria-pressed="'+(mode===id)+'">'+
+      '<span class="code">'+c+'</span><span class="tx">'+n+'<small>'+d+'</small></span></button>';
+    const dr=n=>'<button class="opt" data-draw="'+n+'" aria-pressed="'+(drawCount===n)+'">'+
+      '<span class="code">'+n+'</span><span class="tx">LÍZAT '+n+(n===1?" KARTU":" KARTY")+'</span></button>';
+    B.innerHTML=m("classic","KLA","KLASIKA","8 KREDITU ZA ULOŽENOU KARTU")+
+      '<button class="opt" data-act="bet" aria-pressed="'+(mode==="bet")+'"><span class="code">SÁZ</span>'+
+      '<span class="tx">SÁZKA<small>VLOŽÍŠ KREDIT PŘEDEM. ČÍM VYŠŠÍ VKLAD, TÍM VÍC ZA KAŽDOU KARTU. '+
+      (mode==="bet"?"AKTUÁLNÍ VKLAD "+stake:"VYBER VÝŠI VKLADU")+'</small></span>'+
+      '<span class="cost">'+(betOpen?"▲":"▼")+'</span></button>'+
+      (betOpen?STAKES.map(v=>{
+        const val=v==="ALL"?meta.cr:v, no=val<50||val>meta.cr;
+        return '<button class="opt'+(no?" off":"")+'" data-stake="'+v+'" aria-pressed="'+(mode==="bet"&&stake===val)+'">'+
+          '<span class="code">'+(v==="ALL"?"VŠE":val)+'</span><span class="tx">VKLAD '+val+
+          '<small>ZA KARTU '+Math.max(1,Math.round(val/26))+' · ZA DOKONČENÍ '+(val*2)+
+          ' · KOMBO A RAŽENÉ NÁSOBÍ</small></span></button>'; }).join(""):"")+
+      m("daily","DEN","DENNÍ ROZDÁNÍ","KAŽDÝ DEN STEJNÉ KARTY")+
+      '<div class="spacer"></div>'+dr(1)+dr(3)+
+      '<div class="spacer"></div>'+
+      '<button class="opt" data-act="snd" aria-pressed="'+sound+'"><span class="code">ZVK</span>'+
+      '<span class="tx">ZVUK<small>HLUBOKÉ INDUSTRIÁLNÍ TÓNY</small></span></button>'+
+      '<button class="opt" data-act="shp" aria-pressed="'+useShapes+'"><span class="code">TVR</span>'+
+      '<span class="tx">GEOMETRICKÉ TVARY<small>MÍSTO KLASICKÝCH ZNAKŮ</small></span></button>'+
+      '<div class="legend">'+SUITS.map((s,i)=>'<span class="lg">'+shapeHTML(i,11)+s.nm+'</span>').join("")+'</div>'+
+      '<button class="opt" data-act="rst"><span class="code">OPK</span><span class="tx">STEJNÉ ROZDÁNÍ ZNOVU</span></button>'+
+      '<button class="opt" data-act="new"><span class="code">NOV</span><span class="tx">NOVÁ HRA</span></button>'+
+      '<button class="opt" data-act="look"><span class="code">VZH</span><span class="tx">VZHLED</span></button>'+
+      '<button class="opt" data-act="games"><span class="code">HRY</span><span class="tx">ZPĚT NA VÝBĚR HER</span></button>';
+  } else if(mtab==="deck"){
+    B.innerHTML=DECKS.map((d,i)=>{
+      const own=meta.decks[i];
+      return '<button class="opt'+(own||meta.cr>=d.c?"":" off")+'" data-deck="'+i+'" aria-pressed="'+(meta.deck===i)+'">'+
+        '<span class="code">'+String(i+1).padStart(2,"0")+'</span><span class="tx">'+d.n+
+        '<small>'+(own?"VLASTNÍŠ":"ODEMKNI ZA KREDIT")+'</small></span>'+
+        (own?"":'<span class="cost">'+d.c+'</span>')+'</button>'; }).join("");
+  } else if(mtab==="look"){
+    const card=(t,i)=>
+      '<button class="opt" data-theme="'+i+'" aria-pressed="'+(meta.theme===i)+'">'+
+      '<span class="code" style="border-color:'+t.v.bone+'; background:'+t.v.concrete+'; color:'+t.v.bone+
+      '; padding:0; min-width:52px; height:34px; display:flex; align-items:stretch; overflow:hidden">'+
+      '<span style="flex:1; background:'+t.v.bone+'"></span>'+
+      '<span style="flex:1; background:'+t.v.card+'"></span>'+
+      '<span style="flex:1; background:'+t.v.acc+'"></span></span>'+
+      '<span class="tx">'+t.n+'<small>'+t.d+'</small></span></button>';
+    const hd=x=>'<div class="wnote" style="margin-bottom:14px; margin-top:2px">'+x+'</div>';
+    B.innerHTML=hd("TMAVÉ")+THEMES.map((t,i)=>t.l?"":card(t,i)).join("")+
+      '<div class="spacer"></div>'+hd("SVĚTLÉ")+THEMES.map((t,i)=>t.l?card(t,i):"").join("");
+    B.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>{
+      applyTheme(+b.dataset.theme); renderMenu(); toast("VZHLED — "+THEMES[meta.theme].n); });
+  } else if(mtab==="how"){
+    const sec=(c,n,d)=>'<div class="opt" style="cursor:default"><span class="code">'+c+
+      '</span><span class="tx">'+n+'<small>'+d+'</small></span></div>';
+    B.innerHTML=
+      sec("SÁZ","SÁZKA","VLOŽÍŠ KREDIT PŘEDEM A HRAJEŠ O NĚJ. ZA KAŽDOU ULOŽENOU KARTU DOSTANEŠ VKLAD DĚLENO 26, ZA DOKONČENÍ DVOJNÁSOBEK VKLADU. KOMBO A RAŽENÉ KARTY SE DO TOHO NÁSOBÍ. VYŠŠÍ VKLAD = VYŠŠÍ VÝNOS I VYŠŠÍ RIZIKO.")+
+      sec("KRD","KREDIT","MĚNA HRY. DOSTÁVÁŠ JI ZA KAŽDOU KARTU ULOŽENOU NA ESO-HROMÁDKU. PLATÍŠ JÍ STROJE, NÁPOVĚDU A RUBY KARET.")+
+      sec("KMB","KOMBO","ULOŽ DALŠÍ KARTU NA ESO-HROMÁDKU DO ŠESTI VTEŘIN OD PŘEDCHOZÍ A NÁSOBIČ STOUPNE. ×1 AŽ ×5. PŘI ×3 DOSTÁVÁŠ TROJNÁSOBNÝ KREDIT ZA KAŽDOU KARTU. KDYŽ ŠEST VTEŘIN NIC NEULOŽÍŠ, SPADNE ZPÁTKY NA ×1.")+
+      sec("FIG","FIGURY A ESA","KRÁL, DÁMA, KLUK A ESO MAJÍ DVOJITÝ RÁMEČEK V BARVĚ SVÉ BARVY. POZNÁŠ JE I Z ÚZKÉHO PROUŽKU VE SLOUPCI.")+
+      sec("RAŽ","RAŽENÉ KARTY","TŘI NÁHODNÉ KARTY V BALÍČKU MAJÍ ČERVENÝ BLOK V PRAVÉM HORNÍM ROHU. ULOŽENÍ TAKOVÉ KARTY DÁ TROJNÁSOBNÝ KREDIT — A NÁSOBÍ SE S KOMBEM.")+
+      sec("KPS","KAPSA","ODKLADIŠTĚ NAHOŘE VEDLE BALÍČKU. VEJDE SE TAM JEDNA KARTA A MŮŽE TAM ZŮSTAT, JAK DLOUHO CHCEŠ. POUŽIJ JI, KDYŽ TI JEDNA KARTA BLOKUJE CELÝ SLOUPEC. ODEMYKÁ SE ZA 1111 KREDITU A PLATÍ DO KONCE HRY.")+
+      sec("COC","CASH OR CARD","JEDNORÁZOVÉ POMŮCKY ZA KREDIT. PROSVĚCENÍ UKÁŽE ZAKRYTÉ KARTY, JEŘÁB ULOŽÍ VŠECHNO, CO JDE, MÍCHAČKA PROMÍCHÁ ZBYTEK BALÍČKU, SONDA VYTÁHNE ESO.")+
+      sec("ÚKL","ÚKOLY","TŘI CÍLE NA KAŽDOU HRU V PÁSU POD SKÓRE. ZA SPLNĚNÍ JE KREDIT A ZKUŠENOSTI.")+
+      sec("STP","STUPEŇ","ZKUŠENOSTI SBÍRÁŠ ZA TAHY A ÚKOLY. KAŽDÝ STUPEŇ DÁ 120 KREDITU.");
+  } else {
+    B.innerHTML='<div class="bdg">'+BADGES.map(b=>'<div class="'+(meta.bdg[b.id]?"on":"")+'">'+
+      '<b>'+b.c+'</b><i>'+b.n+'</i></div>').join("")+'</div>'+
+      '<div class="res"><div><i>DOKONČENO</i><b>'+meta.wins+'</b></div>'+
+      '<div><i>STUPEŇ</i><b>'+meta.lv+'</b></div></div>';
+  }
+  B.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{
+    mode=b.dataset.mode; closeOv(); newGame();});
+  B.querySelectorAll("[data-draw]").forEach(b=>b.onclick=()=>{drawCount=+b.dataset.draw; closeOv(); newGame();});
+  B.querySelectorAll("[data-stake]").forEach(b=>b.onclick=()=>{
+    const v=b.dataset.stake==="ALL"?meta.cr:+b.dataset.stake;
+    if(v<50){ toast("NA SÁZKU POTŘEBUJEŠ ASPOŇ 50 KREDITU",1); sNo(); return; }
+    if(v>meta.cr){ toast("NEDOSTATEK KREDITU — "+v,1); sNo(); return; }
+    stake=v; mode="bet"; closeOv(); newGame(); });
+  B.querySelectorAll("[data-deck]").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.deck;
+    if(!meta.decks[i]){ if(meta.cr<DECKS[i].c){toast("NEDOSTATEK KREDITU",1); return;}
+      addCr(-DECKS[i].c); meta.decks[i]=true; toast(DECKS[i].n+" ODEMČEN"); }
+    meta.deck=i; redraw(); renderMenu(); updHUD(); });
+  B.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{
+    const a=b.dataset.act;
+    if(a==="bet"){ betOpen=!betOpen; renderMenu(); }
+    else if(a==="snd"){ sound=!sound; if(sound){ctx(); sPlace();} renderMenu(); }
+    else if(a==="shp"){ useShapes=!useShapes; redraw(); renderMenu(); }
+    else if(a==="look"){ renderLooks(); openOv($("looks")); }
+    else if(a==="games"){ closeOv(); showGame("launch"); }
+    else if(a==="rst"){ closeOv(); restart(); }
+    else { closeOv(); newGame(); } });
+}
+let curGame=null;
+function openOv(el){
+  document.querySelectorAll(".overlay").forEach(o=>{
+    if(o!==el && o.id!=="launch") o.classList.remove("on"); });
+  el.classList.add("on");
+}
+function closeOv(){
+  document.querySelectorAll(".overlay").forEach(o=>o.classList.remove("on"));
+  if(!curGame) $("launch").classList.add("on");   /* nikdy neskončit na prázdné obrazovce */
+}
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeOv);
+$("tabs").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; mtab=b.dataset.tab; renderMenu(); };
+$("bShop").onclick=()=>{ renderShop(); openOv($("shop")); };
+$("shHow").onclick=()=>{ mtab="how"; renderMenu(); openOv($("menu")); };
+$("bMenu").onclick=()=>{ renderMenu(); openOv($("menu")); };
+$("bUndo").onclick=undo; $("bHint").onclick=hint; $("bAuto").onclick=autoFinish;
+$("wNew").onclick=()=>{ closeOv(); newGame(); };
+$("wSame").onclick=()=>{ closeOv(); restart(); };
+document.addEventListener("keydown",e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key==="z"){e.preventDefault(); undo();}
+  else if(e.key===" "){e.preventDefault(); draw();}
+  else if(e.key==="n") newGame();
+  else if(e.key==="Escape") closeOv(); });
+
+const st=document.createElement("style");
+st.textContent="#board.noanim .card{transition:none !important}"+
+  "#board.xray .card.down .front{opacity:.55} #board.xray .card.down .back{opacity:0}";
+document.head.appendChild(st);
+
+/* ================= PŘEPÍNÁNÍ HER ================= */
+function showGame(g){
+  curGame = (g==="launch") ? null : g;
+  document.querySelectorAll(".overlay").forEach(o=>o.classList.remove("on"));
+  fitViewport(); keepAwake(); mpHud();
+  $("solApp").style.display = g==="sol" ? "" : "none";
+  $("mahApp").style.display = g==="mah" ? "" : "none";
+  $("carApp").style.display = g==="car" ? "" : "none";
+  $("rmApp").style.display = g==="rm" ? "" : "none";
+  cActive = g==="car";
+  if(g==="car") setTimeout(()=>{ if(!carReady){ carNew(); carReady=true; } cResize(); cLoop(); },20);
+  if(g==="launch"){ $("launch").classList.add("on"); updHUD(); }
+  if(g==="sol") setTimeout(()=>{ measure(); redraw(); lastCW=CW; layout(true); },20);
+  if(g==="mah") setTimeout(()=>{ if(!mahReady){ mahNew(); mahReady=true; } else mMeasure(); },20);
+}
+let pendGame=null;
+const PNAMES=["HRÁČ A","HRÁČ B","HRÁČ C","HRÁČ D"];
+const GNAMES={sol:"SOLITAIRE",mah:"MAHJONG",car:"CARROM"};
+const GMAX={sol:2,mah:2,car:4};
+const GRULE={
+ sol:"HRÁČI SE STŘÍDAJÍ NA JEDNÉ DESCE. KDO ULOŽÍ KARTU NA ESO-HROMÁDKU, HRAJE DÁL. JAKÝKOLI JINÝ TAH NEBO LÍZNUTÍ PŘEDÁVÁ TAH.",
+ mah:"HRÁČI SE STŘÍDAJÍ. SPRÁVNÁ DVOJICE ZNAMENÁ, ŽE HRAJEŠ DÁL. ŠPATNÝ POKUS PŘEDÁVÁ TAH SOUPEŘI.",
+ car:"HRÁČI SEDÍ KOLEM TELEFONU, KAŽDÝ MÁ SVOU STRANU DESKY. TERČ SE OBJEVÍ U TOHO, KDO JE NA TAHU, A JEHO SKÓRE JE OTOČENÉ K NĚMU. ÚDER, KTERÝM NĚCO DOSTANEŠ DO KAPSY, TI TAH PONECHÁ."};
+function askPlayers(g){
+  if(g==="rm"){ players=1; curP=0; startGame("rm"); return; }
+  pendGame=g;
+  $("psTitle").textContent=GNAMES[g];
+  let h="";
+  for(let n=1;n<=GMAX[g];n++)
+    h+='<button class="opt" data-pl="'+n+'" aria-pressed="'+(players===n)+'"><span class="code">'+n+
+      '</span><span class="tx">'+(n===1?"JEDEN HRÁČ":n+" HRÁČI")+'<small>'+
+      (n===1?"SÁM PROTI DESCE. KREDIT, ÚKOLY A ODZNAKY BĚŽÍ NORMÁLNĚ.":GRULE[g])+'</small></span></button>';
+  $("psList").innerHTML=h;
+  $("psList").querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>{
+    players=+b.dataset.pl; curP=0; pScore=[0,0,0,0];
+    closeOv();
+    if(pendGame==="car" && players===1) askSide();
+    else if(pendGame==="mah") openShapes(true);
+    else startGame(pendGame); });
+  openOv($("pSel"));
+}
+function askSide(){
+  const opt=(v,c,n,d)=>'<button class="opt" data-side="'+v+'" aria-pressed="'+(cSide===v)+'">'+
+    '<span class="code">'+c+'</span><span class="tx">'+n+'<small>'+d+'</small></span></button>';
+  $("sideList").innerHTML=
+    opt(0,"BÍL","BÍLÉ KAMENY","ZA BÍLÝ 10 BODŮ. ČERNÝ V KAPSE JE MÍNUS 5.")+
+    opt(1,"ČER","ČERNÉ KAMENY","ZA ČERNÝ 10 BODŮ. BÍLÝ V KAPSE JE MÍNUS 5.")+
+    opt(-1,"VŠE","VŠECHNY","KAŽDÝ KÁMEN SE POČÍTÁ. VOLNĚJŠÍ HRA, VHODNÉ NA ZAČÁTEK.");
+  $("sideList").querySelectorAll("[data-side]").forEach(b=>b.onclick=()=>{
+    cSide=+b.dataset.side; closeOv(); startGame("car"); });
+  openOv($("cSide"));
+}
+function startGame(g){
+  showGame(g);
+  document.querySelectorAll(".slabs").forEach(sl=>sl.classList.remove("hid"));
+  mpHud();
+  if(g==="sol") newGame();
+  if(g==="mah"){ mahReady=true; mahNew(); }
+  if(g==="car"){ carReady=true; carNew(cForm); }
+  if(g==="rm"){ rmNew(true);
+    let seen=false; try{ seen=localStorage.getItem("rmSeen")==="1"; localStorage.setItem("rmSeen","1"); }catch(e){}
+    if(!seen) setTimeout(()=>openOv($("rmRules")),300); }
+  renderTurns();
+}
+function mpHud(){
+  const hide = players>1 ? "none" : "";
+  ["kCrCell","mCrCell","hCrCell","hLvCell"].forEach(id=>{ const e=$(id); if(e) e.style.display=hide; });
+}
+function renderTurns(){
+  const html = players<2 ? "" :
+    Array.from({length:players},(_,i)=>'<div class="tn'+(i===curP?" on":"")+'">'+
+      PNAMES[i]+'<b>'+pScore[i]+'</b></div>').join("");
+  ["turnsSol","turnsMah"].forEach(id=>{ const e=$(id); if(e) e.innerHTML=html; });
+  const tc=$("turnsCar"); if(tc) tc.innerHTML="";
+}
+function resetMatch(){ curP=0; pScore=[0,0,0,0]; renderTurns(); }
+function award(n){ if(players>1) pScore[curP]=Math.max(0,pScore[curP]+n); renderTurns(); }
+let flashT=[];
+function flashTurn(){
+  const el=$("tflash"), tx=$("tflashT");
+  const deg = (curGame==="car" && players>1) ? [0,180,90,-90][curP] : 0;
+  tx.style.transform="rotate("+deg+"deg)";
+  tx.innerHTML=PNAMES[curP]+"<small>NA TAHU</small>";
+  flashT.forEach(clearTimeout); flashT=[];
+  const show=v=>el.classList.toggle("on",v);
+  show(true);
+  flashT.push(setTimeout(()=>show(false),620));
+  tone(52,.16,"sine",.3); noise(.06,.14); buzz(30);
+}
+function nextP(){ if(players<2) return; curP=(curP+1)%players; renderTurns(); flashTurn(); }
+function winnerLine(){
+  if(players<2) return "";
+  let best=0; for(let i=1;i<players;i++) if(pScore[i]>pScore[best]) best=i;
+  const tie=pScore.slice(0,players).filter(v=>v===pScore[best]).length>1;
+  return tie ? "REMÍZA — "+pScore[best]+" BODŮ" : "VYHRÁVÁ "+PNAMES[best]+" — "+pScore[best]+" BODŮ";
+}
+document.querySelectorAll("[data-game]").forEach(b=>b.onclick=()=>askPlayers(b.dataset.game));
+document.querySelectorAll(".turns").forEach(t=>t.addEventListener("click",()=>{
+  const sl=t.parentElement.querySelector(".slabs");
+  if(sl){ sl.classList.toggle("hid");
+    if(cActive) setTimeout(()=>cResize(true),30); } }));
+let ltab="colors";
+function renderLooks(){
+  $("ltabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lt===ltab));
+  const B=$("lookBody");
+  if(ltab==="colors"){
+    const card=(t,i)=>'<button class="opt" data-theme="'+i+'" aria-pressed="'+(meta.theme===i)+'">'+
+      '<span class="code" style="border-color:'+t.v.bone+'; background:'+t.v.concrete+
+      '; padding:0; min-width:58px; height:34px; display:flex; overflow:hidden">'+
+      famOf(t).slice(0,5).map(c=>'<span style="flex:1; background:'+c+'"></span>').join("")+'</span>'+
+      '<span class="tx">'+t.n+'<small>'+t.d+'</small></span></button>';
+    const hd=x=>'<div class="wnote" style="margin-bottom:14px">'+x+'</div>';
+    B.innerHTML=hd("TMAVÉ")+THEMES.map((t,i)=>t.l?"":card(t,i)).join("")+
+      '<div class="spacer"></div>'+hd("SVĚTLÉ")+THEMES.map((t,i)=>t.l?card(t,i):"").join("");
+    B.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>{
+      applyTheme(+b.dataset.theme); renderLooks(); toast("BARVY — "+THEMES[meta.theme].n); });
+  } else if(ltab==="decks"){
+    B.innerHTML=DECKS.map((d,i)=>{ const own=meta.decks[i];
+      return '<button class="opt'+(own||meta.cr>=d.c?"":" off")+'" data-deck="'+i+'" aria-pressed="'+(meta.deck===i)+'">'+
+        '<span class="code">'+String(i+1).padStart(2,"0")+'</span><span class="tx">'+d.n+
+        '<small>'+(own?"VLASTNÍŠ":"ODEMKNI ZA KREDIT")+'</small></span>'+
+        (own?"":'<span class="cost">'+d.c+'</span>')+'</button>'; }).join("");
+    B.querySelectorAll("[data-deck]").forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.deck;
+      if(!meta.decks[i]){ if(meta.cr<DECKS[i].c){ toast("NEDOSTATEK KREDITU",1); sNo(); return; }
+        addCr(-DECKS[i].c); meta.decks[i]=true; toast(DECKS[i].n+" ODEMČEN"); }
+      meta.deck=i; redraw(); renderLooks(); updHUD(); });
+  } else if(ltab==="pieces"){
+    B.innerHTML=PIECES.map((n,i)=>
+      '<button class="opt" data-pc="'+i+'" aria-pressed="'+(meta.piece===i)+'">'+
+      '<span class="code">'+String(i+1).padStart(2,"0")+'</span>'+
+      '<span class="tx">'+n+'<small>ZNAK NA KAMENECH V CARROMU</small></span></button>').join("");
+    B.querySelectorAll("[data-pc]").forEach(b=>b.onclick=()=>{
+      meta.piece=+b.dataset.pc; renderLooks(); toast("KAMENY — "+PIECES[meta.piece]); });
+  } else if(ltab==="strikers"){
+    B.innerHTML=STRIKERS.map((n,i)=>
+      '<button class="opt" data-strk="'+i+'" aria-pressed="'+(meta.striker===i)+'">'+
+      '<span class="code">'+String(i+1).padStart(2,"0")+'</span>'+
+      '<span class="tx">'+n+'<small>VZOR TERČE V CARROMU</small></span></button>').join("");
+    B.querySelectorAll("[data-strk]").forEach(b=>b.onclick=()=>{
+      meta.striker=+b.dataset.strk; renderLooks(); toast("TERČ — "+STRIKERS[meta.striker]); });
+  } else {
+    B.innerHTML=TILEK.map((d,i)=>{ const own=meta.tiles[i];
+      return '<button class="opt'+(own||meta.cr>=d.c?"":" off")+'" data-tile="'+i+'" aria-pressed="'+(meta.tile===i)+'">'+
+        '<span class="code">'+String(i+1).padStart(2,"0")+'</span><span class="tx">'+d.n+
+        '<small>'+(own?"VLASTNÍŠ":"ODEMKNI ZA KREDIT")+'</small></span>'+
+        (own?"":'<span class="cost">'+d.c+'</span>')+'</button>'; }).join("");
+    B.querySelectorAll("[data-tile]").forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.tile;
+      if(!meta.tiles[i]){ if(meta.cr<TILEK[i].c){ toast("NEDOSTATEK KREDITU",1); sNo(); return; }
+        addCr(-TILEK[i].c); meta.tiles[i]=true; toast(TILEK[i].n+" ODEMČENO"); }
+      meta.tile=i; applyTileSkin(); renderLooks(); updHUD(); });
+  }
+}
+$("ltabs").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; ltab=b.dataset.lt; renderLooks(); };
+document.querySelectorAll("[data-look]").forEach(b=>b.onclick=()=>{ renderLooks(); openOv($("looks")); });
+
+/* ================= CARROM ================= */
+const cvs=$("cCanvas"), g2=cvs.getContext("2d");
+const B=800, W0=62, W1=738, PR=21, SR=27, POK=42, BASE=668;
+let CC=null, cActive=false, carReady=false, cPx=560, cLoopOn=false;
+let cPieces=[], cStr=null, cAim=null, cMoving=false;
+let cScore=0, cShots=0, cCombo=0, cMaxC=0, cQpot=false, cStart=0, cTimer=null, cForm=0, cGuide=false;
+let cSide=-1, cFirstHit=-1;
+const SEAT=[0, Math.PI, Math.PI/2, -Math.PI/2];
+const seatAng=()=> players>1 ? SEAT[curP] : 0;
+function rotXY(x,y,a){ const co=Math.cos(a), si=Math.sin(a), dx=x-400, dy=y-400;
+  return {x:400+dx*co-dy*si, y:400+dx*si+dy*co}; }
+function strikerHome(u){ return rotXY(u===undefined?400:u, BASE, seatAng()); }
+function strikerU(){ const l=rotXY(cStr.x,cStr.y,-seatAng()); return l.x; }
+function freeU(u){
+  const h=rotXY(u,BASE,seatAng());
+  return !cPieces.some(p=>!p.in && Math.hypot(p.x-h.x,p.y-h.y) < p.r+SR+3);
+}
+function autoU(u){
+  u=Math.max(190,Math.min(610,u));
+  if(freeU(u)) return u;
+  for(let d=5; d<=430; d+=5){
+    if(u-d>=190 && freeU(u-d)) return u-d;
+    if(u+d<=610 && freeU(u+d)) return u+d;
+  }
+  return u;
+}
+const clampU=u=>Math.max(190,Math.min(610,u));
+const strikerStuck=()=>!freeU(strikerU());
+const mySide=()=> players===2 ? (curP%2) : (players>2 ? -1 : cSide);
+const sideName=v=> v===0?"BÍLÉ":v===1?"ČERNÉ":"VŠECHNY";
+function C(){ if(CC) return CC;
+  const g=getComputedStyle(document.documentElement), q=n=>g.getPropertyValue("--"+n).trim();
+  CC={strk:q("f5"),card:q("card"),ink:q("cardink"),bone:q("bone"),deep:q("deep"),line:q("line"),black:q("black"),
+      red:q("red"),acc:q("acc"),mark:q("mark"),grey:q("grey")};
+  return CC; }
+const CFORMS=[
+ {n:"KVĚT",d:"KLASICKÉ POSTAVENÍ, DÁMA UPROSTŘED"},
+ {n:"KRUH",d:"JEDEN VELKÝ PRSTENEC"},
+ {n:"KŘÍŽ",d:"DVĚ RAMENA PŘES STŘED"},
+ {n:"MŘÍŽKA",d:"PRAVIDELNÝ RASTR"},
+ {n:"DVOJICE",d:"DVA SHLUKY PROTI SOBĚ"}];
+function cLayout(f){
+  const P=[], X=400, Y=400, add=(x,y)=>P.push({x:X+x,y:Y+y});
+  if(f===0){
+    for(let i=0;i<6;i++){const a=i/6*Math.PI*2; add(Math.cos(a)*46, Math.sin(a)*46);}
+    for(let i=0;i<12;i++){const a=i/12*Math.PI*2+.26; add(Math.cos(a)*92, Math.sin(a)*92);}
+  } else if(f===1){
+    for(let i=0;i<18;i++){const a=i/18*Math.PI*2; add(Math.cos(a)*130, Math.sin(a)*130);}
+  } else if(f===2){
+    [-115,-69,69,115].forEach(y=>{ add(-23,y); add(23,y); });
+    [-115,-69,69,115].forEach(x=>{ add(x,-23); add(x,23); });
+    add(0,-161); add(0,161);
+  } else if(f===3){
+    [-150,-104,-58].forEach(y=>[-52,0,52].forEach(x=>add(x,y)));
+    [58,104,150].forEach(y=>[-52,0,52].forEach(x=>add(x,y)));
+  } else {
+    [-150,-104,-58].forEach(x=>[-46,0,46].forEach(y=>add(x,y)));
+    [58,104,150].forEach(x=>[-46,0,46].forEach(y=>add(x,y)));
+  }
+  return P.slice(0,18);
+}
+function carNew(pick){
+  if(typeof pick==="number") cForm=pick;
+  const P=cLayout(cForm);
+  cPieces=P.map((p,i)=>({x:p.x,y:p.y,vx:0,vy:0,r:PR,k:i%2?1:0,in:false}));
+  cPieces.push({x:400,y:400,vx:0,vy:0,r:PR,k:2,in:false});
+  cStr={x:400,y:BASE,vx:0,vy:0,r:SR,k:3,in:false};
+  cScore=0; cShots=0; cCombo=0; cMaxC=0; cQpot=false; cMoving=false; cAim=null; cGuide=false;
+  resetMatch();
+  if(cTimer){clearInterval(cTimer); cTimer=null;} cStart=0;
+  const hm=strikerHome(autoU(400)); cStr.x=hm.x; cStr.y=hm.y;
+  cHUD(); cResize(true);
+}
+const dprOf=()=>Math.min(3, window.devicePixelRatio||1);
+let lastPx=0;
+function cResize(force){
+  const st=$("cStage");
+  /* v režimu na šířku se celá aplikace otáčí — rozměry se musí spočítat
+     z geometrie otočení, protože měřené hodnoty jsou ještě z původního stavu */
+  const rot=$("carApp").classList.contains("rot");
+  let availW, availH;
+  if(rot){
+    const appLen=parseFloat(getComputedStyle(document.documentElement)
+      .getPropertyValue("--appH")) || window.innerHeight;
+    availW = appLen - 66 - 40 - 6;          /* sloupec se skóre + sloupec s nabídkou */
+    availH = window.innerWidth;
+  } else {
+    availW = st.clientWidth; availH = st.clientHeight;
+  }
+  const extra=10;
+  const w=Math.max(200, Math.min(availW-14, availH-extra, 760));
+  const px=Math.floor(w);
+  if(!force && px===lastPx){ cDraw(); return; }
+  lastPx=px; cPx=px;
+  $("cWrap").style.width=px+"px";
+  const ov=$("cOver"), sw=window.innerWidth, sh=window.innerHeight;
+  ov.width=sw*dprOf(); ov.height=sh*dprOf();
+  ov.style.width=sw+"px"; ov.style.height=sh+"px";
+  const dpr=dprOf();
+  cvs.width=cPx*dpr; cvs.height=cPx*dpr;
+  cvs.style.width=cPx+"px"; cvs.style.height=cPx+"px";
+  g2.setTransform(dpr*cPx/B,0,0,dpr*cPx/B,0,0);
+  cDraw();
+}
+const POCKETS=[[W0,W0],[W1,W0],[W0,W1],[W1,W1]];
+function txt(str,x,y,size,sp,col,align){
+  g2.font="900 "+size+"px Archivo, Helvetica, Arial, sans-serif";
+  g2.fillStyle=col; g2.textBaseline="middle";
+  const w=[...str].reduce((a,ch)=>a+g2.measureText(ch).width+sp,-sp);
+  let px = align==="c" ? x-w/2 : align==="r" ? x-w : x;
+  for(const ch of str){ g2.fillText(ch,px,y); px+=g2.measureText(ch).width+sp; }
+}
+const PIECES=["ČTVEREC","KRUH","TROJÚHELNÍK","KŘÍŽ","PRSTEN","DIAGONÁLA","MŘÍŽKA","TEČKA","HVĚZDA","HLADKÝ"];
+function pieceArt(p,c,ink){
+  const R=p.r,x=p.x,y=p.y;
+  g2.strokeStyle=ink; g2.fillStyle=ink; g2.lineWidth=3.5;
+  const line=(ax,ay,bx,by)=>{ g2.beginPath(); g2.moveTo(x+ax*R,y+ay*R); g2.lineTo(x+bx*R,y+by*R); g2.stroke(); };
+  switch(meta.piece){
+    case 0: g2.strokeRect(x-R*.36,y-R*.36,R*.72,R*.72); break;
+    case 1: g2.beginPath(); g2.arc(x,y,R*.4,0,7); g2.stroke(); break;
+    case 2: g2.beginPath(); g2.moveTo(x,y-R*.44); g2.lineTo(x+R*.42,y+R*.34);
+      g2.lineTo(x-R*.42,y+R*.34); g2.closePath(); g2.stroke(); break;
+    case 3: line(-.5,0,.5,0); line(0,-.5,0,.5); break;
+    case 4: g2.lineWidth=6; g2.beginPath(); g2.arc(x,y,R*.36,0,7); g2.stroke(); break;
+    case 5: line(-.42,-.42,.42,.42); line(-.42,.42,.42,-.42); break;
+    case 6: for(const t of [-.2,.2]){ line(t,-.5,t,.5); line(-.5,t,.5,t); } break;
+    case 7: g2.beginPath(); g2.arc(x,y,R*.22,0,7); g2.fill(); break;
+    case 8: for(let i=0;i<6;i++){ const a=i*Math.PI/3; line(0,0,Math.cos(a)*.5,Math.sin(a)*.5); } break;
+    default: break;
+  }
+}
+const STRIKERS=["KŘÍŽ","TERČ","ČTVEREC","KOTVA","HVĚZDA","PRSTEN","DIAGONÁLA","MŘÍŽKA","JÁDRO","ŠACHOVNICE"];
+function strikerArt(p,c){
+  const R=p.r, x=p.x, y=p.y;
+  g2.strokeStyle=c.ink; g2.fillStyle=c.ink; g2.lineWidth=3.5;
+  const ring=r=>{ g2.beginPath(); g2.arc(x,y,R*r,0,7); g2.stroke(); };
+  const line=(ax,ay,bx,by)=>{ g2.beginPath(); g2.moveTo(x+ax*R,y+ay*R); g2.lineTo(x+bx*R,y+by*R); g2.stroke(); };
+  switch(meta.striker){
+    case 0: g2.strokeRect(x-R*.44,y-R*.44,R*.88,R*.88);
+      line(-.8,0,-.46,0); line(.46,0,.8,0); line(0,-.8,0,-.46); line(0,.46,0,.8); break;
+    case 1: ring(.72); ring(.46); g2.beginPath(); g2.arc(x,y,R*.2,0,7); g2.fill(); break;
+    case 2: g2.fillRect(x-R*.42,y-R*.42,R*.84,R*.84); break;
+    case 3: line(-.82,0,.82,0); line(0,-.82,0,.82);
+      g2.beginPath(); g2.arc(x,y,R*.26,0,7); g2.stroke(); break;
+    case 4: for(let i=0;i<8;i++){ const a=i*Math.PI/4;
+      line(Math.cos(a)*.34,Math.sin(a)*.34,Math.cos(a)*.8,Math.sin(a)*.8); } break;
+    case 5: g2.lineWidth=7; ring(.58); break;
+    case 6: line(-.6,-.6,.6,.6); line(-.6,.6,.6,-.6); break;
+    case 7: for(const t of [-.28,.28]){ line(t,-.78,t,.78); line(-.78,t,.78,t); } break;
+    case 8: g2.beginPath(); g2.arc(x,y,R*.5,0,7); g2.fill();
+      g2.fillStyle=c.strk; g2.beginPath(); g2.arc(x,y,R*.2,0,7); g2.fill(); break;
+    default:
+      g2.beginPath(); g2.moveTo(x,y); g2.arc(x,y,R*.66,0,Math.PI/2); g2.fill();
+      g2.beginPath(); g2.moveTo(x,y); g2.arc(x,y,R*.66,Math.PI,Math.PI*1.5); g2.fill();
+      ring(.66);
+  }
+}
+function disc(p,c){
+  if(p.in) return;
+  g2.beginPath(); g2.arc(p.x,p.y,p.r,0,7);
+  g2.fillStyle = p.k===0?c.card : p.k===1?c.ink : p.k===2?c.red : c.strk;
+  g2.fill();
+  g2.lineWidth=5; g2.strokeStyle=c.ink; g2.stroke();
+  const inner = p.k===1 ? c.card : p.k===2 ? c.card : c.ink;
+  if(p.k===3){
+    strikerArt(p,c);
+  } else if(p.k===2){
+    g2.lineWidth=4; g2.strokeStyle=inner;
+    g2.beginPath();
+    g2.moveTo(p.x-p.r*.5,p.y); g2.lineTo(p.x+p.r*.5,p.y);
+    g2.moveTo(p.x,p.y-p.r*.5); g2.lineTo(p.x,p.y+p.r*.5); g2.stroke();
+  } else {
+    pieceArt(p,c,inner);
+  }
+}
+function cOverDraw(){
+  const oc=$("cOver"); if(!oc) return;
+  const o=oc.getContext("2d"), d=dprOf();
+  o.setTransform(1,0,0,1,0,0); o.clearRect(0,0,oc.width,oc.height);
+  oc.classList.toggle("on", !!cAim && !cMoving);
+  if(!cAim || cMoving) return;
+  o.setTransform(d,0,0,d,0,0);
+  /* překryv leží mimo otáčenou aplikaci, takže se kreslí přímo v souřadnicích dotyku */
+  const ax=cAim.cax, ay=cAim.cay, bx=cAim.cx, by=cAim.cy;
+  const c=C(), dist=Math.hypot(bx-ax,by-ay), back=dist<26;
+  o.strokeStyle=back?c.acc:c.grey; o.lineWidth=3;
+  o.beginPath(); o.arc(ax,ay,26,0,7); o.stroke();
+  o.fillStyle=back?c.acc:c.grey; o.beginPath(); o.arc(ax,ay,6,0,7); o.fill();
+  if(dist>4){
+    o.strokeStyle=c.grey; o.lineWidth=4;
+    o.beginPath(); o.moveTo(ax,ay); o.lineTo(bx,by); o.stroke();
+    o.beginPath(); o.arc(bx,by,9,0,7); o.stroke();
+  }
+}
+function appRot(){
+  const cl=$("carApp").classList;
+  return cl.contains("rot2") ? Math.PI/2 : cl.contains("rot3") ? -Math.PI/2 : 0;
+}
+function cDraw(){
+  cOverDraw();
+  const c=C();
+  const A=appRot();
+  g2.save();
+  g2.setTransform(1,0,0,1,0,0); g2.clearRect(0,0,cvs.width,cvs.height);
+  const k=dprOf()*cPx/B; g2.setTransform(k,0,0,k,0,0);
+  if(A){ g2.translate(400,400); g2.rotate(-A); g2.translate(-400,-400); }
+  /* rám z bednění */
+  g2.fillStyle=c.deep; g2.fillRect(0,0,B,B);
+  g2.strokeStyle=c.line; g2.lineWidth=2;
+  for(let x=6;x<B;x+=13){ g2.beginPath(); g2.moveTo(x,4); g2.lineTo(x,W0-4);
+    g2.moveTo(x,W1+4); g2.lineTo(x,B-4); g2.stroke(); }
+  for(let y=W0;y<W1;y+=13){ g2.beginPath(); g2.moveTo(4,y); g2.lineTo(W0-4,y);
+    g2.moveTo(W1+4,y); g2.lineTo(B-4,y); g2.stroke(); }
+  /* rohové bloky a spony */
+  g2.fillStyle=c.ink;
+  [[0,0],[B-W0,0],[0,B-W0],[B-W0,B-W0]].forEach(([x,y])=>g2.fillRect(x,y,W0,W0));
+  g2.fillStyle=c.line;
+  for(let i=1;i<7;i++){ const t=W0+ i*(W1-W0)/7;
+    g2.fillRect(t-4,22,8,8); g2.fillRect(t-4,B-30,8,8);
+    g2.fillRect(22,t-4,8,8); g2.fillRect(B-30,t-4,8,8); }
+  /* hrací plocha */
+  g2.fillStyle=c.card; g2.fillRect(W0,W0,W1-W0,W1-W0);
+  const G=POK+10;
+  const seg=(lw,off)=>{ g2.lineWidth=lw; g2.beginPath();
+    [[W0+off,W1-off]].forEach(()=>{});
+    g2.moveTo(W0+G,W0+off); g2.lineTo(W1-G,W0+off);
+    g2.moveTo(W0+G,W1-off); g2.lineTo(W1-G,W1-off);
+    g2.moveTo(W0+off,W0+G); g2.lineTo(W0+off,W1-G);
+    g2.moveTo(W1-off,W0+G); g2.lineTo(W1-off,W1-G);
+    g2.stroke(); };
+  g2.strokeStyle=c.ink; seg(7,0);
+  g2.strokeStyle=c.mark; seg(3,22);
+  /* úhlopříčné šipky do kapes */
+  g2.lineWidth=3; g2.strokeStyle=c.mark;
+  [[1,1],[-1,1],[1,-1],[-1,-1]].forEach(([sx,sy])=>{
+    g2.beginPath(); g2.moveTo(400+sx*150,400+sy*150); g2.lineTo(400+sx*236,400+sy*236); g2.stroke(); });
+  /* střed: soustředné otočené čtverce */
+  g2.save(); g2.translate(400,400); g2.rotate(Math.PI/4);
+  g2.strokeStyle=c.mark; g2.lineWidth=3;
+  [188,132,76].forEach(r=>g2.strokeRect(-r/2,-r/2,r,r));
+  g2.restore();
+  g2.strokeStyle=c.ink; g2.lineWidth=4;
+  g2.beginPath(); g2.arc(400,400,96,0,7); g2.stroke();
+  g2.lineWidth=3; g2.beginPath(); g2.arc(400,400,26,0,7); g2.stroke();
+  /* základny na všech stranách */
+  const norm=a=>((a%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
+  const actA=norm(seatAng());
+  for(let s=0;s<4;s++){
+    const act=Math.abs(norm(s*Math.PI/2)-actA)<0.01;
+    g2.save(); g2.translate(400,400); g2.rotate(s*Math.PI/2);
+    g2.strokeStyle = act ? c.ink : c.mark; g2.lineWidth = act ? 5 : 3;
+    g2.beginPath(); g2.moveTo(-210,268); g2.lineTo(210,268);
+    g2.moveTo(-210,238); g2.lineTo(210,238); g2.stroke();
+    [-210,210].forEach(x=>{ g2.beginPath(); g2.arc(x,253,16,0,7); g2.stroke(); });
+    g2.restore();
+  }
+  /* kapsy */
+  POCKETS.forEach(([x,y],i)=>{
+    g2.fillStyle=c.deep; g2.beginPath(); g2.arc(x,y,POK,0,7); g2.fill();
+    g2.strokeStyle=c.ink; g2.lineWidth=7; g2.stroke();
+    const fresh = pFlash.i===i && Date.now()-pFlash.t<520;
+    g2.strokeStyle = fresh ? c.acc : c.mark;
+    g2.lineWidth = fresh ? 7 : 3;
+    g2.beginPath(); g2.arc(x,y,POK-13,0,7); g2.stroke();
+    if(fresh){ g2.lineWidth=5; g2.beginPath(); g2.arc(x,y,POK+12,0,7); g2.stroke(); } });
+  /* bezpečný pás rámu mezi kapsami */
+  const SL=W0+POK+16, SRt=W1-POK-16, SW=SRt-SL;
+
+  /* popisky ve spodním rámu */
+  const by=B-W0/2;
+  if(players>1){
+    for(let pi=0;pi<players;pi++){
+      g2.save(); g2.translate(400,400); g2.rotate(SEAT[pi]); g2.translate(-400,-400);
+      const act=pi===curP;
+      g2.fillStyle = act ? c.bone : c.deep;
+      g2.fillRect(SL-14, W1+8, SRt-SL+28, W0-16);
+      if(!act){ g2.strokeStyle=c.line; g2.lineWidth=3; g2.strokeRect(SL-14, W1+8, SRt-SL+28, W0-16); }
+      const own = players===2 ? pi%2 : -1;
+      const fg = act?c.black:c.bone, dim = act?c.black:c.grey;
+      let nx=SL;
+      if(own>=0){
+        g2.beginPath(); g2.arc(SL+11,by-14,11,0,7);
+        g2.fillStyle = own===0?c.card:c.ink; g2.fill();
+        g2.lineWidth=3; g2.strokeStyle=fg; g2.stroke();
+        nx=SL+32;
+      }
+      const aiming = act && cAim && !cMoving;
+      const power = aiming ? Math.min(1, Math.hypot(cAim.ax-cAim.x, cAim.ay-cAim.y)/220) : 0;
+      const powerBar=()=>{
+        const n=8, gap=5, w=(SRt-SL-(n-1)*gap)/n;
+        for(let i=0;i<n;i++){
+          const X=SL+i*(w+gap);
+          g2.fillStyle = (power*n>i) ? c.acc : (act?"rgba(0,0,0,.18)":c.line);
+          g2.fillRect(X,by+9,w,11);
+        }
+      };
+      if(own>=0){
+        /* dva hráči: každý má vlastní barvu */
+        txt(PNAMES[pi],nx,by-14,16,6,dim,"l");
+        txt(String(pScore[pi]),SRt,by-12,32,2,fg,"r");
+        if(aiming) powerBar();
+        else {
+          const mine=cPieces.filter(q=>q.k===own);
+          const gap=6, dw=Math.min(24,(SRt-SL-8*gap)/mine.length);
+          mine.forEach((q,k)=>{
+            const X=SL+k*(dw+gap);
+            if(q.in){ g2.fillStyle=fg; g2.fillRect(X,by+9,dw,11); }
+            else { g2.strokeStyle=dim; g2.lineWidth=2.5; g2.strokeRect(X,by+9,dw,11); }
+          });
+        }
+        if(act){
+          const q0=cPieces.find(q=>q.k===2);
+          g2.beginPath(); g2.arc(SRt-10,by+14,10,0,7);
+          if(q0.in&&!cQpot){ g2.fillStyle=c.red; g2.fill(); }
+          g2.lineWidth=3; g2.strokeStyle=c.red; g2.stroke();
+          txt("NA TAHU",SRt-34,by+14,12,6,fg,"r");
+        }
+      } else {
+        /* tři a čtyři hráči: všichni hrají na všechny kameny — jen jméno a body */
+        txt(PNAMES[pi],SL,by-14,17,6,dim,"l");
+        txt(String(pScore[pi]),SRt,by-12,32,2,fg,"r");
+        if(aiming) powerBar();
+        else if(act) txt("NA TAHU",SL,by+14,12,6,fg,"l");
+      }
+      g2.restore();
+    }
+  } else {
+    txt("CARROM",SL,by,24,6,c.bone,"l");
+    if(cQpot) txt("KRYJ DÁMU",SRt,by,15,5,c.acc,"r");
+  }
+  (()=>{ const sd=mySide();
+    if(sd>=0){
+      g2.beginPath(); g2.arc(400,by,12,0,7);
+      g2.fillStyle=sd===0?c.card:c.ink; g2.fill();
+      g2.lineWidth=3; g2.strokeStyle=c.bone; g2.stroke();
+    } })();
+  /* kameny */
+  cPieces.forEach(p=>disc(p,c));
+  if(!cStr.in){
+    disc(cStr,c);
+    if(!cMoving && strikerStuck()){
+      g2.strokeStyle=c.red; g2.lineWidth=5;
+      g2.beginPath(); g2.arc(cStr.x,cStr.y,SR+9,0,7); g2.stroke();
+      g2.lineWidth=4;
+      g2.beginPath();
+      g2.moveTo(cStr.x-SR*.7,cStr.y-SR*.7); g2.lineTo(cStr.x+SR*.7,cStr.y+SR*.7);
+      g2.moveTo(cStr.x+SR*.7,cStr.y-SR*.7); g2.lineTo(cStr.x-SR*.7,cStr.y+SR*.7);
+      g2.stroke();
+    }
+  }
+  if(players>1){
+    g2.save(); g2.translate(400,400); g2.rotate(seatAng()); g2.translate(-400,-400);
+    g2.fillStyle=c.acc; g2.fillRect(W0,B-9,W1-W0,9);
+    g2.restore();
+  }
+  /* dráha, po které se posouvá terč */
+  if(!cMoving){
+    g2.save(); g2.translate(400,400); g2.rotate(seatAng()); g2.translate(-400,-400);
+    g2.strokeStyle=c.acc; g2.lineWidth=3;
+    g2.beginPath(); g2.moveTo(190,BASE); g2.lineTo(610,BASE); g2.stroke();
+    g2.lineWidth=2.5;
+    for(let x=190;x<=610;x+=60){ g2.beginPath();
+      g2.moveTo(x,BASE-5); g2.lineTo(x,BASE+5); g2.stroke(); }
+    g2.lineWidth=3;
+    [190,610].forEach(x=>{ g2.beginPath();
+      g2.moveTo(x,BASE-11); g2.lineTo(x,BASE+11); g2.stroke(); });
+    g2.restore();
+  }
+  /* míření */
+  if(cAim && !cMoving){
+    const dx=cAim.ax-cAim.x, dy=cAim.ay-cAim.y, d=Math.hypot(dx,dy);
+    if(d>2){
+      const ux=dx/d, uy=dy/d, pw=Math.min(1,d/220);
+
+
+      let px=cStr.x, py=cStr.y, vx=ux, vy=uy, L=cGuide?900:340;
+      g2.strokeStyle=c.acc; g2.lineWidth=5; g2.beginPath(); g2.moveTo(px,py);
+      let step=5, left=L, bounces=0; cFirstHit=-1;
+      while(left>0 && bounces<2 && cFirstHit<0){
+        px+=vx*step; py+=vy*step; left-=step;
+        if(px<W0+SR||px>W1-SR){ vx=-vx; bounces++; }
+        if(py<W0+SR||py>W1-SR){ vy=-vy; bounces++; }
+        g2.lineTo(px,py);
+        for(let i=0;i<cPieces.length;i++){ const q=cPieces[i];
+          if(!q.in && Math.hypot(q.x-px,q.y-py)<q.r+SR){ cFirstHit=i; break; } }
+      }
+      g2.stroke();
+      g2.beginPath(); g2.arc(px,py,7,0,7); g2.fillStyle=c.acc; g2.fill();
+      if(cFirstHit>=0){ const q=cPieces[cFirstHit];
+        const side=mySide(), ok = q.k===2 || side===-1 || q.k===side;
+        g2.strokeStyle = ok ? c.acc : c.grey; g2.lineWidth=6;
+        g2.beginPath(); g2.arc(q.x,q.y,q.r+9,0,7); g2.stroke();
+        g2.lineWidth=3;
+        g2.beginPath(); g2.arc(q.x,q.y,q.r+16,0,7); g2.stroke(); }
+    }
+  }
+  g2.restore();
+}
+let pFlash={i:-1,t:0};
+function cPot(i){ pFlash={i:i,t:Date.now()}; tone(44,.34,"sine",.34); noise(.14,.2); buzz(26); }
+function mouthAt(p){
+  for(let i=0;i<4;i++){ const [x,y]=POCKETS[i];
+    if(Math.hypot(p.x-x,p.y-y) < POK+p.r*0.9) return i; }
+  return -1;
+}
+
+function cStep(){
+  const all=[...cPieces,cStr];
+  for(let s=0;s<3;s++){
+    for(const p of all){
+      if(p.in) continue;
+      const ox=p.x, oy=p.y;
+      p.x+=p.vx/3; p.y+=p.vy/3;
+      /* spojité hledání kapsy po celé ujeté dráze */
+      const dist=Math.hypot(p.x-ox,p.y-oy);
+      const nsteps=Math.max(1,Math.ceil(dist/5));
+      let cap=false;
+      for(let k=1;k<=nsteps && !cap;k++){
+        const sx=ox+(p.x-ox)*k/nsteps, sy=oy+(p.y-oy)*k/nsteps;
+        for(let i=0;i<4;i++){ const [gx,gy]=POCKETS[i];
+          if(Math.hypot(sx-gx,sy-gy) < POK-4){
+            p.in=true; p.vx=p.vy=0; p.x=gx; p.y=gy; cPot(i); cap=true; break; } }
+      }
+      if(cap) continue;
+      /* mantinel se v ústí kapsy přeruší */
+      if(mouthAt(p)<0){
+        if(p.x-p.r<W0){p.x=W0+p.r; p.vx=-p.vx*.72; hit(.3);}
+        if(p.x+p.r>W1){p.x=W1-p.r; p.vx=-p.vx*.72; hit(.3);}
+        if(p.y-p.r<W0){p.y=W0+p.r; p.vy=-p.vy*.72; hit(.3);}
+        if(p.y+p.r>W1){p.y=W1-p.r; p.vy=-p.vy*.72; hit(.3);}
+      } else if(p.x<W0-p.r||p.x>W1+p.r||p.y<W0-p.r||p.y>W1+p.r){
+        const i=mouthAt(p), g=POCKETS[i<0?0:i];
+        p.in=true; p.vx=p.vy=0; p.x=g[0]; p.y=g[1]; cPot(i<0?0:i);
+      }
+    }
+    const live=all.filter(p=>!p.in);
+    for(let i=0;i<live.length;i++) for(let j=i+1;j<live.length;j++){
+      const a=live[i], b=live[j];
+      const dx=b.x-a.x, dy=b.y-a.y, d=Math.hypot(dx,dy), md=a.r+b.r;
+      if(d>0 && d<md){
+        const nx=dx/d, ny=dy/d, ov=(md-d)/2;
+        const ma=a.r===SR?1.6:1, mb=b.r===SR?1.6:1, tm=ma+mb;
+        a.x-=nx*ov; a.y-=ny*ov; b.x+=nx*ov; b.y+=ny*ov;
+        const rvx=b.vx-a.vx, rvy=b.vy-a.vy, vn=rvx*nx+rvy*ny;
+        if(vn<0){ const imp=-1.9*vn/tm;
+          a.vx-=imp*nx*mb; a.vy-=imp*ny*mb;
+          b.vx+=imp*nx*ma; b.vy+=imp*ny*ma;
+          hit(Math.min(1,Math.abs(vn)/14)); }
+      } }
+  }
+  all.forEach(p=>{ if(p.in) return;
+    p.vx*=.986; p.vy*=.986;
+    if(Math.hypot(p.vx,p.vy)<.12){p.vx=0;p.vy=0;} });
+  return all.some(p=>!p.in && (p.vx||p.vy));
+}
+let hitT=0;
+function hit(v){ const n=Date.now(); if(n-hitT<45||v<.12) return; hitT=n; tone(70+v*90,.09,"sine",.12*v); }
+function cLoop(){
+  if(!cActive){ cLoopOn=false; return; }
+  cLoopOn=true;
+  if(cMoving){ if(!cStep()) cRest(); }
+  cDraw();
+  requestAnimationFrame(cLoop);
+}
+function cRest(){
+  cMoving=false; cGuide=false;
+  const pot=cPieces.filter(p=>p.in&&!p.counted);
+  const side=mySide();
+  let n=0, wrong=0, queen=false;
+  pot.forEach(p=>{ p.counted=true;
+    if(p.k===2) queen=true;
+    else if(side===-1||p.k===side) n++;
+    else wrong++; });
+  if(wrong){
+    if(players===2){ const other=(curP+1)%players; pScore[other]+=wrong*10; renderTurns();
+      toast("CIZÍ KÁMEN — "+(wrong*10)+" BODŮ SOUPEŘI",1); }
+    else { cScore=Math.max(0,cScore-wrong*5); award(-wrong*5);
+      toast("CIZÍ KÁMEN — MÍNUS "+(wrong*5),1); }
+  }
+  let pass=false;
+  if(cStr.in){
+    cScore=Math.max(0,cScore-20); toast("FAUL — TERČ V KAPSE",1); sNo();
+    const back=cPieces.filter(p=>p.in).pop();
+    if(back){ back.in=false; back.counted=false; back.x=400; back.y=400+(Math.random()*40-20); }
+    cStr.in=false; pass=true;
+  }
+  cStr.vx=cStr.vy=0;
+  if(cStr.in) award(-20);
+  if(n>0||queen){
+    cCombo=Math.min(5,cCombo+1); cMaxC=Math.max(cMaxC,cCombo);
+    let pts=n*10 + (queen?40:0);
+    if(queen && n>0){ cQpot=false; pts+=20; toast("DÁMA ROVNOU KRYTÁ — +20"); }
+    else if(queen){ cQpot=true; toast("DÁMA — KRYJ JI DALŠÍM KAMENEM"); }
+    else if(cQpot){ cQpot=false; pts+=20; toast("DÁMA KRYTÁ — +20"); }
+    cScore+=pts*cCombo; award(pts*cCombo);
+    if(players===1){ addCr(8*n*cCombo); addXp(8+cCombo*2); } sHome();
+  } else {
+    cCombo=0; pass=true;
+    if(cQpot){ const q=cPieces.find(p=>p.k===2);
+      if(q&&q.in){ q.in=false; q.counted=false; q.x=400; q.y=400; cQpot=false;
+        toast("DÁMA SE VRACÍ DOPROSTŘED",1); } }
+  }
+  if(pass) nextP();
+  const hm=strikerHome(autoU(400)); cStr.x=hm.x; cStr.y=hm.y;
+  cHUD();
+  if(cDone(side)) cWin();
+}
+function cDone(side){
+  if(cQpot) return false;
+  const q=cPieces.find(p=>p.k===2);
+  if(!q || !q.in) return false;
+  if(side===-1) return cPieces.every(p=>p.in);
+  return cPieces.filter(p=>p.k===side).every(p=>p.in);
+}
+function carFlip(){
+  const a=$("carApp");
+  a.classList.remove("seat1","rot","rot2","rot3");
+  if(players>1){
+    if(curP===1) a.classList.add("seat1");
+    else if(curP===2) a.classList.add("rot","rot2");
+    else if(curP===3) a.classList.add("rot","rot3");
+  }
+  [20,120,320].forEach(t=>setTimeout(()=>cResize(true),t));
+}
+function cHUD(){
+  carFlip();
+  const left=cPieces.filter(p=>!p.in).length;
+  const sb=$("kSlabB");
+  if(sb) sb.innerHTML = (players>1
+    ? Array.from({length:players},(_,i)=>'<div class="cell c-ps'+(i===curP?" on":"")+'">'+
+        '<i>'+PNAMES[i]+'</i><b>'+pScore[i]+'</b></div>').join("")
+    : '<div class="cell c-score"><i>SKÓRE</i><b>'+cScore+'</b></div>')+
+    '<div class="cell c-met"><i>ZBÝVÁ</i><b>'+left+'</b></div>'+
+    '<div class="cell c-met"><i>ČAS</i><b id="kTime">'+
+      (cStart?fmt(Date.now()-cStart):"0:00")+'</b></div>';
+  $("kShots").textContent=cShots;
+  $("kCr").textContent=meta.cr;
+  $("kCombo").textContent="×"+Math.max(1,cCombo);
+  const seg=$("kSeg").children;
+  for(let i=0;i<5;i++) seg[i].classList.toggle("on",i<cCombo);
+
+  const ac=$("kAimC"); if(ac) ac.textContent = players>1 ? "ZDARMA" : "10";
+
+
+}
+function cPos(e){ const r=cvs.getBoundingClientRect();
+  return {x:(e.clientX-r.left)/cPx*B, y:(e.clientY-r.top)/cPx*B}; }
+let cSlide=false;
+const cZone=$("cStage");
+cZone.addEventListener("pointerdown",e=>{
+  if(cMoving) return;
+  const p=cPos(e);
+  if(Math.hypot(p.x-cStr.x,p.y-cStr.y) < SR*1.9){ cSlide=true; cAim=null; }
+  else { cSlide=false; cAim={ax:p.x, ay:p.y, x:p.x, y:p.y,
+    cax:e.clientX, cay:e.clientY, cx:e.clientX, cy:e.clientY}; }
+  grab(cZone,e); cHUD(); cDraw();
+});
+function slideTo(p){
+  const l=rotXY(p.x,p.y,-seatAng());
+  const h=strikerHome(clampU(l.x));
+  cStr.x=h.x; cStr.y=h.y;
+}
+cZone.addEventListener("pointermove",e=>{
+  if(cMoving) return;
+  if(cSlide){ slideTo(cPos(e)); cDraw(); return; }
+  if(!cAim) return;
+  const q=cPos(e); cAim.x=q.x; cAim.y=q.y; cAim.cx=e.clientX; cAim.cy=e.clientY;
+  cDraw(); });
+cZone.addEventListener("pointerup",e=>{
+  if(cSlide){ cSlide=false; sDraw(); cHUD(); cDraw(); return; }
+  if(!cAim||cMoving) return;
+  const dx=cAim.ax-cAim.x, dy=cAim.ay-cAim.y, d=Math.hypot(dx,dy);
+  cAim=null;
+  if(d<26){ toast("ÚDER ZRUŠEN"); sDraw(); cDraw(); cHUD(); return; }
+  if(strikerStuck()){ toast("TERČ JE ZASEKNUTÝ O KÁMEN — POSUŇ HO",1); sNo(); cDraw(); cHUD(); return; }
+  const pw=Math.min(1,d/220)*26;
+  cStr.vx=dx/d*pw; cStr.vy=dy/d*pw;
+  cMoving=true; cShots++;
+  if(!cTimer){ cStart=Date.now(); cTimer=setInterval(()=>{ const t=$("kTime"); if(t) t.textContent=fmt(Date.now()-cStart); },500); }
+  tone(58,.22,"sine",.3); noise(.08,.16); buzz(16);
+  cHUD();
+});
+cZone.addEventListener("pointercancel",()=>{ cAim=null; cSlide=false; cDraw(); });
+function cWin(){
+  if(cTimer){clearInterval(cTimer); cTimer=null;}
+  const el=cStart?Date.now()-cStart:0;
+  const bonus=Math.max(0, 400-cShots*8);
+  cScore+=bonus;
+  const cwCr = players===1 ? 250+bonus : 0;
+  if(players===1){ addCr(cwCr); addXp(150); }
+  $("kwScore").textContent=cScore; $("kwTime").textContent=fmt(el);
+  $("kwShots").textContent=cShots+" ÚDERŮ"; $("kwCr").textContent = players===1 ? "+"+cwCr : "—";
+  $("kwCmb").textContent="×"+Math.max(1,cMaxC);
+  if(players>1){ $("cWin").querySelector(".sub").textContent=winnerLine(); }
+  buildRadio($("kwRadio")); sWin();
+  setTimeout(()=>$("cWin").classList.add("on"),420);
+}
+$("kToggle").onclick=()=>{
+  const b=$("carBar"); b.classList.toggle("open");
+  $("kToggle").textContent = b.classList.contains("open") ? "ZAVŘÍT" : "NABÍDKA";
+};
+$("kClose").onclick=()=>{ $("carBar").classList.remove("open"); $("kToggle").textContent="NABÍDKA"; };
+$("kLook").onclick=()=>{ $("carBar").classList.remove("open"); $("kToggle").textContent="NABÍDKA";
+  renderLooks(); openOv($("looks")); };
+$("kNew").onclick=()=>{ carNew(); toast("NOVÁ HRA — "+CFORMS[cForm].n); };
+$("kAgain").onclick=()=>{ carNew(cForm); toast("ZNOVU"); };
+$("kBack").onclick=()=>showGame("launch");
+$("kRules").onclick=()=>openOv($("cRules"));
+$("kAim").onclick=()=>{
+  if(players===1){
+    if(meta.cr<10){ toast("NEDOSTATEK KREDITU",1); sNo(); return; }
+    addCr(-10);
+  }
+  cGuide=true; toast("PRODLOUŽENÉ MÍŘENÍ NA JEDEN ÚDER"); cDraw(); };
+let formAsk=0;
+$("kForm").onclick=()=>{
+  $("formList").innerHTML=CFORMS.map((f,i)=>
+    '<button class="opt" data-form="'+i+'" aria-pressed="'+(cForm===i)+'"><span class="code">'+
+    String(i+1).padStart(2,"0")+'</span><span class="tx">'+f.n+'<small>'+f.d+'</small></span></button>').join("");
+  $("formList").querySelectorAll("[data-form]").forEach(b=>b.onclick=()=>{
+    if(cShots>0 && Date.now()-formAsk>4000){ formAsk=Date.now();
+      toast("ROZEHRÁNO — ZMĚNA ZAČNE NOVOU HRU, ŤUKNI ZNOVU",1); sNo(); return; }
+    formAsk=0; closeOv(); carNew(+b.dataset.form); toast("ROZLOŽENÍ — "+CFORMS[cForm].n); });
+  openOv($("cForms")); };
+$("kwNew").onclick=()=>{ closeOv(); carNew(); };
+$("kwBack").onclick=()=>{ closeOv(); showGame("launch"); };
+if(window.ResizeObserver) new ResizeObserver(()=>{ if(cActive) cResize(); }).observe($("cStage"));
+
+/* ================= MAHJONG ================= */
+const MSHAPES=["","tri","dia"];
+/* 34 druhů po čtyřech kusech + 4 květy + 4 období = 144 dlaždic.
+   g = klíč shody, c = index barvy z palety */
+const MKINDS=(()=>{ const a=[], col=[0,1,3];
+  for(let f=0;f<3;f++) for(let n=1;n<=9;n++) a.push({t:String(n),f,c:col[f],g:"s"+f+n});
+  ["S","J","V","Z"].forEach(l=>a.push({t:l,c:4,g:"w"+l}));
+  [["hollow",1],["tri hollow",3],["dia hollow",0]].forEach(([sh,c],i)=>a.push({t:"",sh,c,g:"d"+i}));
+  return a; })();
+const MFLOW=[1,2,3,4].map(n=>({t:"+",n,c:5,g:"FL"}));
+const MSEAS=[1,2,3,4].map(n=>({t:"=",n,c:2,g:"SE"}));
+const mShuf=a=>{ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+function mPairList(n){
+  const groups=MKINDS.map(k=>[[k,k],[k,k]]);
+  groups.push([[MFLOW[0],MFLOW[1]],[MFLOW[2],MFLOW[3]]], [[MSEAS[0],MSEAS[1]],[MSEAS[2],MSEAS[3]]]);
+  mShuf(groups);
+  const out=[];
+  for(let i=0; out.length<n; i++){ const g=groups[i%groups.length];
+    out.push(g[0]); if(out.length<n) out.push(g[1]); }
+  return mShuf(out);
+}
+/* souřadnice v půlkách dlaždice: dlaždice zabírá 2×2, takže může ležet i o půl posunutá */
+function mkLayout(fn){
+  const p=[];
+  const row=(z,y,w,off)=>{ const o=(off===undefined)?(12-w)/2:off;
+    for(let i=0;i<w;i++) p.push({x:2*(o+i),y:2*y,z}); };
+  const half=(z,y,x,n)=>{ for(let i=0;i<n;i++) p.push({x:x+2*i,y,z}); };
+  fn(row,half);
+  let mx=1e9,my=1e9; p.forEach(t=>{ mx=Math.min(mx,t.x); my=Math.min(my,t.y); });
+  p.forEach(t=>{ t.x-=mx; t.y-=my; });
+  if(p.length%2) p.pop();
+  return p;
+}
+const LAYOUTS=[
+ {n:"ŽELVA", d:"KLASICKÉ ROZLOŽENÍ", f:(r,h)=>{
+   [[2,12],[6,8],[4,10],[2,12],[2,12],[4,10],[6,8],[2,12]].forEach(([x,n],i)=>h(0,i*2,x,n));
+   h(0,7,0,1); h(0,7,26,2);
+   for(let y=2;y<=12;y+=2) h(1,y,8,6);
+   for(let y=4;y<=10;y+=2) h(2,y,10,4);
+   h(3,6,12,2); h(3,8,12,2);
+   h(4,7,13,1); }},
+ {n:"PYRAMIDA", d:"PATRA POSUNUTÁ O PŮL DLAŽDICE", f:(r,h)=>{
+   for(let z=0;z<6;z++) for(let y=0;y<6-z;y++) h(z,z+y*2,z,8-z); }},
+ {n:"CIHLOVÁ ZEĎ", d:"ŘADY NA VAZBU", f:(r,h)=>{
+   for(let y=0;y<6;y++) h(0,y*2,y%2,y%2?11:12);
+   for(let y=1;y<5;y++) h(1,y*2,y%2?5:4,y%2?7:8); }},
+ {n:"ZIKKURAT", d:"USTUPUJÍCÍ PATRA, GEISEL", f:r=>{
+   [8,10,12,12,10,8].forEach((w,y)=>r(0,y,w));
+   [4,6,6,4].forEach((w,i)=>r(1,i+1,w));
+   [2,2].forEach((w,i)=>r(2,i+2,w)); }},
+ {n:"OBRÁCENÁ PYRAMIDA", d:"SLOVENSKÝ ROZHLAS", f:r=>{
+   [12,10,8,6].forEach((w,y)=>r(0,y,w));
+   [8,6,4].forEach((w,y)=>r(1,y,w));
+   [4,2].forEach((w,y)=>r(2,y,w)); }},
+ {n:"DVOJVĚŽÍ", d:"GENEX, DVĚ VĚŽE S MŮSTKEM", f:r=>{
+   for(let y=0;y<6;y++){ r(0,y,4,0); r(0,y,4,8); }
+   r(0,2,4,4); r(0,3,4,4);
+   for(let y=1;y<5;y++){ r(1,y,2,1); r(1,y,2,9); } }},
+ {n:"KONZOLY", d:"MINISTERSTVO SILNIC, ODSKOKY", f:r=>{
+   for(let y=0;y<6;y++) r(0,y,8, y%2?4:0);
+   r(1,1,6,5); r(1,2,6,1); r(1,3,6,5); r(1,4,6,1); }},
+ {n:"KŘÍŽ", d:"SVISLÉ A VODOROVNÉ RAMENO", f:r=>{
+   for(let y=0;y<6;y++) r(0,y,4,4);
+   r(0,2,4,0); r(0,2,4,8); r(0,3,4,0); r(0,3,4,8);
+   for(let y=1;y<5;y++) r(1,y,2,5); }},
+ {n:"PANEL", d:"PANELÁK, PLNÝ RASTR", f:r=>{
+   for(let y=0;y<5;y++) r(0,y,12,0);
+   for(let y=1;y<4;y++) r(1,y,8,2); }},
+ {n:"MOST", d:"MOSTOVKA NA DVOU PILÍŘÍCH", f:r=>{
+   r(0,0,12,0); r(0,1,12,0);
+   for(let y=2;y<6;y++){ r(0,y,3,0); r(0,y,3,9); }
+   r(1,0,8,2); r(1,1,8,2); }},
+ {n:"BARBAKÁN", d:"BLOKY KOLEM PRÁZDNÉHO DVORA", f:r=>{
+   r(0,0,12,0); r(0,5,12,0);
+   for(let y=1;y<5;y++){ r(0,y,3,0); r(0,y,3,9); }
+   r(1,0,8,2); r(1,5,8,2); r(1,2,2,1); r(1,2,2,9); r(1,3,2,1); r(1,3,2,9); }},
+ {n:"VĚŽ", d:"JEDEN ŠTÍHLÝ MONOLIT", f:r=>{
+   for(let y=0;y<7;y++) r(0,y,6,3);
+   for(let y=1;y<6;y++) r(1,y,4,4);
+   for(let y=2;y<5;y++) r(2,y,2,5); }},
+ {n:"TRIBUNA", d:"STUPŇOVITÉ HLEDIŠTĚ", f:r=>{
+   [12,12,10,8,6].forEach((w,y)=>r(0,y,w));
+   [8,8,6].forEach((w,i)=>r(1,i+1,w)); }},
+ {n:"HŘEBEN", d:"SVISLÁ ŽEBRA NA PATCE", f:r=>{
+   for(let y=0;y<6;y++) for(let x=0;x<12;x+=2) r(0,y,1,x);
+   r(0,6,12,0); r(1,6,8,2); }},
+ {n:"ŠACHOVNICE", d:"STŘÍDAVÉ BLOKY A DÍRY", f:r=>{
+   for(let y=0;y<6;y++) for(let x=0;x<12;x++) if((x+y)%2===0) r(0,y,1,x);
+   for(let y=1;y<5;y++) for(let x=2;x<10;x++) if((x+y)%2===0) r(1,y,1,x); }},
+ {n:"SCHODIŠTĚ", d:"STUPNĚ PO DIAGONÁLE", f:r=>{
+   for(let y=0;y<6;y++) r(0,y,6,y);
+   for(let y=1;y<5;y++) r(1,y,4,y+1); }},
+ {n:"ARÉNA", d:"PRSTENEC KOLEM DVORA", f:r=>{
+   r(0,0,8,2); r(0,1,12,0); r(0,4,12,0); r(0,5,8,2);
+   for(let y=2;y<4;y++){ r(0,y,3,0); r(0,y,3,9); }
+   r(1,1,8,2); r(1,4,8,2); }},
+ {n:"KOMÍN", d:"HALA S VYSOKÝM KOMÍNEM", f:r=>{
+   for(let y=2;y<6;y++) r(0,y,12,0);
+   for(let y=3;y<6;y++) r(1,y,8,2);
+   r(0,0,2,5); r(0,1,2,5); r(1,2,2,5);
+   for(let y=3;y<6;y++) r(2,y,2,5); }},
+ {n:"VĚTRNÍK", d:"TŘI RAMENA KOLEM JÁDRA", f:r=>{
+   r(0,0,8,0); r(0,1,8,0);
+   r(0,2,8,4); r(0,3,8,4);
+   r(0,4,8,0); r(0,5,8,0);
+   r(1,2,4,4); r(1,3,4,4); }},
+ {n:"TERASY", d:"HABITAT, POSUNUTÉ KRABICE", f:r=>{
+   [[4,0],[6,1],[8,2],[10,1],[12,0],[10,0]].forEach(([w,o],y)=>r(0,y,w,o));
+   r(1,2,4,4); r(1,3,6,3); r(1,4,8,2); }},
+ {n:"TUNEL", d:"DVĚ DESKY S PRŮCHODEM", f:r=>{
+   r(0,0,12,0); r(0,1,12,0); r(0,4,12,0); r(0,5,12,0);
+   r(1,0,8,2); r(1,5,8,2); r(2,0,4,4); r(2,5,4,4); }}
+];
+let mLay=0;
+let LAYOUT=mkLayout(LAYOUTS[0].f);
+const mBoard=$("mBoard"), mStage=$("mStage");
+let mTiles=[], mEls=[], mLeftN=0, mSel=-1, mPairs=0, mScore=0, mUndoS=[];
+let mStart=0, mTimer=null, mCombo=0, mUntil=0, mRaf=null, mReadyDone=false, mahReady=false;
+let TW=44, TH=57, DX=6, DY=6, mZ=0, mPoss=1, mStuck=false;
+
+function mMeasure(){
+  const vw=Math.max(220,mStage.clientWidth||0), vh=Math.max(240,mStage.clientHeight||0);
+  let cx=1, cy=1; mZ=0;
+  mTiles.forEach(t=>{ cx=Math.max(cx,t.x/2+1); cy=Math.max(cy,t.y/2+1); mZ=Math.max(mZ,t.z); });
+  TW=Math.min(Math.floor((vw-20)/(cx+.13*mZ+.3)), 62);
+  const thMax=Math.floor((vh-24)/(cy+.11*mZ+.2));
+  if(thMax<TW*1.12) TW=Math.floor(thMax/1.12);
+  TW=Math.max(18,TW);
+  TH=Math.max(Math.round(TW*1.12), Math.min(Math.round(TW*1.3), thMax));
+  DX=Math.max(2,Math.round(TW*.13)); DY=Math.max(2,Math.round(TH*.11));
+  mBoard.style.setProperty("--tb", Math.max(1,Math.round(TW*.07))+"px");
+  mBoard.style.setProperty("--ts", Math.max(3,Math.round(TW*.17))+"px");
+  mBoard.style.width=Math.ceil(cx*TW+mZ*DX+6)+"px";
+  mBoard.style.height=Math.ceil(cy*TH+mZ*DY+8)+"px";
+  mLayout();
+}
+function isFree(i,alive){
+  /* volná = nic na ní neleží (ani zčásti) a má volný levý nebo pravý bok */
+  const t=mTiles[i]; let l=false,r=false;
+  for(let j=0;j<mTiles.length;j++){
+    if(!alive[j]||j===i) continue;
+    const o=mTiles[j];
+    if(Math.abs(o.y-t.y)>=2) continue;
+    if(o.z>t.z && Math.abs(o.x-t.x)<2) return false;
+    if(o.z===t.z){ if(o.x===t.x-2) l=true; else if(o.x===t.x+2) r=true; }
+  }
+  return !(l&&r);
+}
+const mPortrait=()=>window.innerHeight>window.innerWidth*1.15;
+function mOrient(p){
+  let mx=0; p.forEach(t=>{ mx=Math.max(mx,t.x/2+1); });
+  if(mPortrait() && mx>12) p.forEach(t=>{ const a=t.x; t.x=t.y; t.y=a; });
+  return p;
+}
+function mahNew(pick){
+  if(pick==="rnd") mLay=Math.floor(Math.random()*LAYOUTS.length);
+  else if(typeof pick==="number") mLay=pick;
+  LAYOUT=mOrient(mkLayout(LAYOUTS[mLay].f));
+  mTiles=LAYOUT.map(p=>({...p,type:null,gone:false}));
+  mDeal();
+  mLeftN=mTiles.length; mSel=-1; mPairs=0; mScore=0; mUndoS=[]; resetMatch();
+  mCombo=0; mUntil=0;
+  if(mTimer){clearInterval(mTimer); mTimer=null;} mStart=0; $("mTime").textContent="0:00";
+  mBuild(); mMeasure(); mHUD();
+}
+function mDeal(idx, mkPairs){
+  /* rozdává odzadu: bere vždy dvě volné dlaždice a dá jim stejný druh — hra má tedy řešení */
+  idx=idx||mTiles.map((_,k)=>k);
+  mkPairs=mkPairs||(()=>mPairList(idx.length/2));
+  let best=null, bestLeft=1e9;
+  for(let att=0; att<120; att++){
+    const pairs=mkPairs(), alive=mTiles.map(()=>false), types={};
+    idx.forEach(k=>alive[k]=true);
+    let p=0;
+    for(; p<pairs.length; p++){
+      const free=idx.filter(k=>alive[k]&&isFree(k,alive));
+      if(free.length<2) break;
+      const a=free.splice(Math.floor(Math.random()*free.length),1)[0];
+      const b=free.splice(Math.floor(Math.random()*free.length),1)[0];
+      types[a]=pairs[p][0]; types[b]=pairs[p][1]; alive[a]=alive[b]=false;
+    }
+    const left=idx.length-2*p;
+    if(left<bestLeft){ bestLeft=left; best={types,pairs,p,alive}; }
+    if(!left) break;
+  }
+  if(bestLeft){ const rest=idx.filter(k=>best.alive[k]);
+    for(let k=0;k+1<rest.length;k+=2){ const pr=best.pairs[best.p+k/2];
+      best.types[rest[k]]=pr[0]; best.types[rest[k+1]]=pr[1]; } }
+  idx.forEach(k=>mTiles[k].type=best.types[k]);
+  return bestLeft===0;
+}
+function mFace(t){
+  const tn=(x,px)=>'<span class="tnum" style="font-size:'+Math.round(px)+'px">'+x+'</span>';
+  const sh=(c,px)=>'<span class="sh '+c+'" style="width:'+px+'px;height:'+px+'px"></span>';
+  const k=t.g[0];
+  if(k==="s") return tn(t.t,TW*.46)+'<span class="ts">'+sh(MSHAPES[t.f],Math.round(TW*.21))+'</span>';
+  if(k==="w") return tn(t.t,TW*.52);
+  if(k==="d") return '<span class="ts" style="margin:0">'+sh(t.sh,Math.round(TW*.44))+'</span>';
+  return tn(t.t,TW*.46)+tn(t.n,TW*.28);
+}
+function applyTileSkin(){ mBoard.className="tk"+meta.tile; }
+function mBuild(){
+  mBoard.innerHTML=""; applyTileSkin();
+  mEls=mTiles.map((t,i)=>{
+    const e=document.createElement("div"); e.className="tile"; e.dataset.i=i;
+    mBoard.appendChild(e); return e; });
+  mFaces();
+}
+function mFaces(){ mTiles.forEach((t,i)=>{
+  mEls[i].innerHTML=mFace(t.type);
+  mEls[i].style.color = "var(--f"+t.type.c+")"; }); }
+function mLayout(){
+  const alive=mTiles.map(t=>!t.gone);
+  mTiles.forEach((t,i)=>{
+    const e=mEls[i];
+    e.style.width=TW+"px"; e.style.height=TH+"px";
+    e.style.transform=`translate(${t.x*TW/2+t.z*DX}px,${t.y*TH/2+(mZ-t.z)*DY}px)`;
+    e.style.zIndex=10000*t.z+100*t.y+t.x+1;
+    e.classList.toggle("gone",t.gone);
+    e.classList.toggle("dead", !t.gone && !isFree(i,alive));
+    e.classList.toggle("sel", i===mSel);
+  });
+  mFaces();
+}
+function mHUD(){
+  $("mScore").textContent=mScore; $("mPairs").textContent=mPairs;
+  $("mLeft").textContent=mLeftN; $("mCr").textContent=meta.cr;
+  $("mUndo").disabled=!mUndoS.length;
+  const alive=mTiles.map(t=>!t.gone);
+  const free=mTiles.map((t,i)=>(!t.gone&&isFree(i,alive))?i:-1).filter(i=>i>=0);
+  let pairs=0; const seen={};
+  free.forEach(i=>{ const k=mTiles[i].type.g; seen[k]=(seen[k]||0)+1; });
+  Object.values(seen).forEach(v=>pairs+=Math.floor(v/2));
+  $("mInfo").innerHTML='<div class="q'+(pairs?"":" ok")+'">MOŽNÉ DVOJICE <b>'+pairs+'</b></div>';
+  mPoss=pairs;
+  const me=$("mMix").querySelector("em"); if(me) me.textContent = mixFree() ? "ZDARMA" : "40";
+  if(pairs===0 && mLeftN>0){ if(!mStuck){ mStuck=true; toast("ŽÁDNÝ TAH — ZAMÍCHEJ, JE TO ZDARMA",1); } }
+  else mStuck=false;
+}
+function mComboTick(){
+  const left=mUntil-Date.now(), seg=$("mSeg").children;
+  if(left<=0){ mCombo=0; $("mCombo").textContent="×1";
+    for(let i=0;i<5;i++) seg[i].classList.remove("on"); mRaf=null; mHUD(); return; }
+  $("mCombo").textContent="×"+mCombo+" · "+Math.ceil(left/1000)+"S";
+  for(let i=0;i<5;i++) seg[i].classList.toggle("on",i<mCombo);
+  mRaf=requestAnimationFrame(mComboTick);
+}
+function mStartTimer(){ if(mTimer) return; mStart=Date.now();
+  mTimer=setInterval(()=>$("mTime").textContent=fmt(Date.now()-mStart),500); }
+mBoard.addEventListener("click",e=>{
+  const el=e.target.closest(".tile"); if(!el) return;
+  const i=+el.dataset.i, t=mTiles[i];
+  if(t.gone) return;
+  const alive=mTiles.map(x=>!x.gone);
+  if(!isFree(i,alive)){ toast("DLAŽDICE JE ZABLOKOVANÁ",1); sNo(); return; }
+  if(mSel===i){ mSel=-1; mLayout(); sDraw(); return; }
+  if(mSel<0){ mSel=i; mLayout(); sDraw(); return; }
+  const a=mTiles[mSel];
+  if(a.type.g===t.type.g){
+    mUndoS.push([mSel,i]);
+    a.gone=true; t.gone=true; mLeftN-=2; mPairs++;
+    const now=Date.now();
+    mCombo=(now<mUntil)?Math.min(5,mCombo+1):1; mUntil=now+6000;
+    if(!mRaf) mComboTick();
+    mScore+=20*mCombo; award(20*mCombo); addCr(6*mCombo);
+    if(players===1) addXp(8+mCombo*2);
+    mSel=-1; sHome(); mStartTimer(); mLayout(); mHUD();
+    if(mLeftN===0){ if(players>1) $("mWin").querySelector(".sub").textContent=winnerLine(); mWin(); }
+  } else { mSel=i; mLayout(); sDraw(); nextP(); }
+});
+function mWin(){
+  if(mTimer){clearInterval(mTimer); mTimer=null;}
+  const el=mStart?Date.now()-mStart:0;
+  const bonus=el>0?Math.round(500000/Math.max(30000,el)):0;
+  mScore+=bonus; addCr(200+bonus); if(players===1) addXp(150);
+  $("mwScore").textContent=mScore; $("mwTime").textContent=fmt(el);
+  $("mwPairs").textContent=mPairs+" PÁRŮ"; $("mwCr").textContent = players>1 ? "—" : "+"+(200+bonus);
+  $("mwCmb").textContent="×"+Math.max(1,mCombo);
+  buildRadio($("mwRadio"));
+  sWin(); setTimeout(()=>$("mWin").classList.add("on"),420);
+}
+/* stavby na výherní obrazovku: x = blok, r = barevný blok, . = prázdno; kreslí se odspodu */
+const MONUMENTS=[
+ {n:"SLOVENSKÝ ROZHLAS / BRATISLAVA", rows:[
+  "xxxxxxxxxxxxxxxxxxxxxxxx",".rrrrrrrrrrrrrrrrrrrrrr.","..xxxxxxxxxxxxxxxxxxxx..","...rrrrrrrrrrrrrrrrrr...","....xxxxxxxxxxxxxxxx....",".....xxxxxxxxxxxxxx.....",".........xxxxxx.........",".........xxxxxx.........",".......xxxxxxxxxx......."]},
+ {n:"GENEX, ZÁPADNÍ BRÁNA / BĚLEHRAD", rows:[
+  ".................rrrr...","................rrrrrr..",".................xxxx...","....xxxxxx.......xxxx...","....xxxxxxxxxxxxxxxxxx..","....xxxxxx......xxxxxx..","....x.xx.x......x.xx.x..","....xxxxxx......xxxxxx..","....x.xx.x......x.xx.x..","....xxxxxx......xxxxxx..","....x.xx.x......x.xx.x..","....xxxxxx......xxxxxx.."]},
+ {n:"VÝCHODNÍ BRÁNA / BĚLEHRAD", rows:[
+  "...........xx...........","..........xxxx..........",".........xxxxxx.........","...xx....x.rr.x....xx...","..xxxx...xxxxxx...xxxx..",".xxxxxx..x.xx.x..xxxxxx.",".x.rr.x..xxxxxx..x.rr.x.",".xxxxxx..x.xx.x..xxxxxx.",".x.xx.x..xxxxxx..x.xx.x.",".xxxxxx..x.xx.x..xxxxxx.",".x.xx.x..xxxxxx..x.xx.x."]},
+ {n:"PAMÁTNÍK KOSMAJ / U BĚLEHRADU", rows:[
+  "...........xx...........","..x........xx........x..","..xx.......xx.......xx..","...xx......xx......xx...","...xxx.....xx.....xxx...","....xxx....xx....xxx....",".....xxx...xx...xxx.....","......xxx..rr..xxx......",".......xxx.rr.xxx.......","........xxxrrxxx........",".........xxrrxx........."]},
+ {n:"PANELÁK / JIŽNÍ MĚSTO, PRAHA", rows:[
+  "xxxxxxxxxxxxxxxxxxxxxxxx","x.x.xrx.x.x.x.x.xrx.x.xx","xxxxxxxxxxxxxxxxxxxxxxxx","x.x.x.x.xrx.x.x.x.x.xrxx","xxxxxxxxxxxxxxxxxxxxxxxx","xrx.x.x.x.x.xrx.x.x.x.xx","xxxxxxxxxxxxxxxxxxxxxxxx","x.x.x.xrx.x.x.x.x.x.x.xx","xxxxxxxxxxxxxxxxxxxxxxxx","x.xx.x.x.xx.x.x.xx.x.xxx"]},
+ {n:"GEISELOVA KNIHOVNA / SAN DIEGO", rows:[
+  "......xxxxxxxxxxxx......","....xxxxxxxxxxxxxxxx....","..xxxxxxxxxxxxxxxxxxxx..","rrrrrrrrrrrrrrrrrrrrrrrr","..xxxxxxxxxxxxxxxxxxxx..","....xxxxxxxxxxxxxxxx....","......xxxxxxxxxxxx......",".........xxxxxx.........",".........xxxxxx.........",".........xxxxxx........."]},
+ {n:"HABITAT 67 / MONTREAL", rows:[
+  "............xx..........","..........xx..xx........","........xx..rr..xx......","......xx..xx..xx..xx....","....xx..xx..xx..rr..xx..","..xx..rr..xx..xx..xx..xx","xx..xx..xx..xx..xx..xx..","..xx..xx..rr..xx..xx..xx"]},
+ {n:"TORRES BLANCAS / MADRID", rows:[
+  "..rrrrrr..rrrrrr..rrrrrr","...xxxx....xxxx....xxxx.","..xxxxxx..xxxxxx..xxxxxx","...xxxx....xxxx....xxxx.","..xxxxxx..xxxxxx..xxxxxx","...xxxx....xxxx....xxxx.","..xxxxxx..xxxxxx..xxxxxx","...xxxx....xxxx....xxxx.","...xxxxxxxxxxxxxxxxxxxx."]},
+ {n:"MINISTERSTVO SILNIC / TBILISI", rows:[
+  "......xxxxxxxxxxxxxxxxxx","......xxxxxxxxxxxxxxxxxx","..........xx......xx....","rrrrrrrrrrrrrrrrrr......","rrrrrrrrrrrrrrrrrr......","..........xx......xx....","......xxxxxxxxxxxxxxxxxx","......xxxxxxxxxxxxxxxxxx","..........xx......xx....","..........xx......xx...."]},
+ {n:"ŽIŽKOVSKÝ VYSÍLAČ / PRAHA", rows:[
+  "...........rr...........","...........rr...........","...........rr...........","...........xx...........",".........xxxxxx.........","........xx.xx.xx........","......xxxxxxxxxxxx......","........xx.xx.xx........","......xxxxxxxxxxxx......","........xx.xx.xx........","........xx.xx.xx........","........xx.xx.xx........"]},
+ {n:"MOST SNP / BRATISLAVA", rows:[
+  ".......rrrrrrrrrr.......","......rrrrrrrrrrrr......",".........xx..xx.........",".........xx..xx.........","........xx....xx........","........xx....xx........",".......xx......xx.......","xxxxxxxxxxxxxxxxxxxxxxxx","......xx........xx......","......xx........xx......"]},
+ {n:"BUZLUDŽA / BULHARSKO", rows:[
+  "....................rr..","....................xx..","....................xx..","....................xx..","....xxxxxxxxxxxx....xx..","..xxxxxxxxxxxxxxxx..xx..","xxxxxxxxxxxxxxxxxxxxxx..","..xxxxxxxxxxxxxxxx..xx..","......xxxxxxxx......xx.."]},
+ {n:"HOTEL THERMAL / KARLOVY VARY", rows:[
+  "........xxxxxxxx........","........x.x.x.xx........","........xxxxxxxx........","........x.x.x.xx........","........xxxxxxxx........","........x.x.x.xx........","........xxxxxxxx........","..rrrrrrrrrrrrrrrrrrrr..","xxxxxxxxxxxxxxxxxxxxxxxx","..xx..xx..xx..xx..xx..xx"]},
+ {n:"TRELLICK TOWER / LONDÝN", rows:[
+  "....rr..................","....xx..................","....xxxxxxxxxxxxxxx.....","....xx.x.x.x.x.x.xx.....","....xx.xxxxxxxxxxxx.....","....xxxx.x.x.x.x.xx.....","....xx.xxxxxxxxxxxx.....","....xx.x.x.x.x.x.xx.....","....xxxxxxxxxxxxxxx.....","....xx.x.x.x.x.x.xx.....","....xx.xxxxxxxxxxxx....."]},
+ {n:"UNITÉ D'HABITATION / MARSEILLE", rows:[
+  "....xx..........xxxx....","xxxxxxxxxxxxxxxxxxxxxxxx","x.r.x.r.x.r.x.r.x.r.x.rx","xxxxxxxxxxxxxxxxxxxxxxxx","x.r.x.r.x.r.x.r.x.r.x.rx","xxxxxxxxxxxxxxxxxxxxxxxx","x.r.x.r.x.r.x.r.x.r.x.rx","xxxxxxxxxxxxxxxxxxxxxxxx",".xx...xx...xx...xx...xx."]},
+ {n:"FEDERÁLNÍ SHROMÁŽDĚNÍ / PRAHA", rows:[
+  "xxxxxxxxxxxxxxxxxxxxxxxx","x.x.x.x.x.x.x.x.x.x.x.xx","xxxxxxxxxxxxxxxxxxxxxxxx","..xx................xx..","..xx..rrrrrrrrrrrr..xx..","..xx..r.r.r.r.r.rr..xx..","..xx..rrrrrrrrrrrr..xx..","..xx..r.r.r.r.r.rr..xx.."]},
+ {n:"ZIKKURAT", rows:[
+  "..........rrrr..........","........xxxxxxxx........","......xxxxxxxxxxxx......","....xxxxxxxxxxxxxxxx....","..xxxxxxxxxxxxxxxxxxxx..","xxxxxxxxxxxxxxxxxxxxxxxx"]}
+];
+let lastMon=-1, monBag=[];
+function buildRadio(ev,delay){
+  /* stavby se střídají: všech osm se vystřídá, než se některá zopakuje */
+  if(!monBag.length){ monBag=mShuf(MONUMENTS.map((_,i)=>i));
+    if(monBag[monBag.length-1]===lastMon) monBag.unshift(monBag.pop()); }
+  const m=monBag.pop(); lastMon=m; const M=MONUMENTS[m];
+  ev.innerHTML="";
+  const cells=[], cols=M.rows[0].length;
+  let aw = window.innerWidth>=860 ? (window.innerWidth-92)/2 : window.innerWidth-32;
+  aw=Math.min(aw,640)-28;
+  const bw=Math.max(5,Math.min(18,Math.floor(aw/cols)-2));
+  ev.style.setProperty("--rb",bw+"px");
+  M.rows.forEach((row,ri)=>{ const rw=document.createElement("div"); rw.className="rw";
+    for(const ch of row){ const i=document.createElement("i");
+      if(ch==="."){ i.style.visibility="hidden"; }
+      else { if(ch==="r") i.classList.add("r"); cells.push({el:i,ri}); }
+      rw.appendChild(i); }
+    ev.appendChild(rw); });
+  const ba=document.createElement("div"); ba.className="base"; ev.appendChild(ba);
+  const cp=document.createElement("div"); cp.className="cap"; cp.textContent=M.n; ev.appendChild(cp);
+  const step=Math.max(3,Math.round(900/cells.length));
+  cells.slice().sort((a,b)=>b.ri-a.ri).forEach((c,i)=>setTimeout(()=>c.el.classList.add("on"),(delay||600)+i*step));
+}
+$("mUndo").onclick=()=>{
+  if(!mUndoS.length) return;
+  const [a,b]=mUndoS.pop();
+  mTiles[a].gone=false; mTiles[b].gone=false; mLeftN+=2; mPairs--;
+  mScore=Math.max(0,mScore-20); mSel=-1; sDraw(); mLayout(); mHUD();
+};
+$("mTip").onclick=()=>{
+  if(meta.cr<10){ toast("NEDOSTATEK KREDITU",1); sNo(); return; }
+  const alive=mTiles.map(t=>!t.gone);
+  const free=mTiles.map((t,i)=>(!t.gone&&isFree(i,alive))?i:-1).filter(i=>i>=0);
+  for(let i=0;i<free.length;i++) for(let j=i+1;j<free.length;j++){
+    const A=mTiles[free[i]].type,B=mTiles[free[j]].type;
+    if(A.g===B.g){
+      addCr(-10);
+      mEls[free[i]].classList.add("tip"); mEls[free[j]].classList.add("tip");
+      setTimeout(()=>{mEls[free[i]].classList.remove("tip"); mEls[free[j]].classList.remove("tip");},1800);
+      toast("TAHLE DVOJICE JDE"); sDraw(); mHUD(); return; } }
+  toast("ŽÁDNÁ DVOJICE — ZAMÍCHEJ",1); sNo();
+};
+const mixFree=()=>players>1 || mPoss===0;
+$("mMix").onclick=()=>{
+  if(!mLeftN) return;
+  if(!mixFree()){
+    if(meta.cr<40){ toast("NEDOSTATEK KREDITU — 40",1); sNo(); return; }
+    addCr(-40);
+  }
+  const idx=mTiles.map((t,i)=>t.gone?-1:i).filter(i=>i>=0);
+  const by={}; idx.forEach(i=>{ const ty=mTiles[i].type; (by[ty.g]=by[ty.g]||[]).push(ty); });
+  const pairs=[]; Object.values(by).forEach(a=>{ for(let k=0;k+1<a.length;k+=2) pairs.push([a[k],a[k+1]]); });
+  const ok=mDeal(idx, ()=>mShuf(pairs.slice()));
+  mSel=-1; mLayout(); mHUD();
+  if(ok) toast("DLAŽDICE PROMÍCHÁNY");
+  else { toast("TAHLE STAVBA UŽ DOHRÁT NEJDE — DEJ NOVOU HRU",1); sNo(); }
+};
+$("mNew").onclick=()=>{ mahNew(); toast("NOVÁ HRA — "+LAYOUTS[mLay].n); };
+$("bGames").onclick=()=>showGame("launch");
+let shapeAsk=0;
+$("mLook").onclick=()=>{ renderLooks(); openOv($("looks")); };
+function shapeThumb(L){
+  const po=mPortrait();
+  if(L._th && L._po===po) return L._th;
+  L._po=po;
+  const p=mOrient(mkLayout(L.f)); let mx=0,my=0;
+  p.forEach(t=>{ mx=Math.max(mx,t.x+2); my=Math.max(my,t.y+2); });
+  L._n=p.length;
+  return L._th='<svg class="thumb" viewBox="0 0 '+mx+' '+my+'" width="64" height="42" aria-hidden="true">'+
+    p.slice().sort((a,b)=>a.z-b.z).map(t=>'<rect x="'+(t.x+.15)+'" y="'+(t.y+.15)+
+      '" width="1.7" height="1.7" fill="currentColor" opacity="'+Math.min(1,.28+t.z*.2)+'"/>').join("")+'</svg>';
+}
+function openShapes(start){
+  $("shapeList").innerHTML=
+    '<button class="opt" data-shape="rnd"><span class="code" style="min-width:64px">?</span>'+
+    '<span class="tx">NÁHODNÝ TVAR<small>POKAŽDÉ JINÁ STAVBA</small></span></button>'+
+    LAYOUTS.map((L,i)=>{ const th=shapeThumb(L);
+      return '<button class="opt" data-shape="'+i+'" aria-pressed="'+(!start&&mLay===i)+'">'+th+
+        '<span class="tx">'+L.n+'<small>'+L.d+' · '+L._n+' DLAŽDIC</small></span></button>'; }).join("");
+  $("shapeList").querySelectorAll("[data-shape]").forEach(b=>b.onclick=()=>{
+    const v=b.dataset.shape, pick = v==="rnd" ? Math.floor(Math.random()*LAYOUTS.length) : +v;
+    if(start){ mLay=pick; closeOv(); startGame("mah"); return; }
+    if(mPairs>0 && Date.now()-shapeAsk>4000){ shapeAsk=Date.now();
+      toast("ROZEHRÁNO — ZMĚNA TVARU ZAČNE NOVOU HRU, ŤUKNI ZNOVU",1); sNo(); return; }
+    shapeAsk=0; closeOv(); mahNew(pick); toast("TVAR — "+LAYOUTS[mLay].n); });
+  openOv($("mShapes"));
+}
+$("mShape").onclick=()=>openShapes(false);
+$("mBack").onclick=()=>showGame("launch");
+$("mwNew").onclick=()=>{ closeOv(); mahNew(); };
+$("mwBack").onclick=()=>{ closeOv(); showGame("launch"); };
+if(window.ResizeObserver) new ResizeObserver(()=>{ if($("mahApp").style.display!=="none") mMeasure(); }).observe(mStage);
+
+
+/* ================= MAHJONG U STOLU — skutečný mahjong proti třem automatům ================= */
+/*RM-CORE*/
+const RNAME=["TY","AUTOMAT A","AUTOMAT B","AUTOMAT C"];
+const RSHORT=["TY","AUT A","AUT B","AUT C"];
+const RWK={V:29,J:28,Z:30,S:27};                 /* index dlaždice větru v MKINDS */
+let rm=null, rmScores=[0,0,0,0], rmDealer=0, rmSel=-1, rmTimer=null, rmHandNo=0;
+const rmWind=p=>["V","J","Z","S"][(p-rm.dealer+4)%4];
+const rmCnt=a=>{ const c=new Array(34).fill(0); a.forEach(k=>c[k]++); return c; };
+
+/* složená ruka: zbývající dlaždice tvoří `need` sad (trojice nebo postupka) a jeden pár */
+function rmComplete(c,need,pair){
+  let i=0; while(i<34&&!c[i]) i++;
+  if(i===34) return need===0&&pair;
+  if(!pair&&c[i]>=2){ c[i]-=2; const r=rmComplete(c,need,true); c[i]+=2; if(r) return true; }
+  if(need>0&&c[i]>=3){ c[i]-=3; const r=rmComplete(c,need-1,pair); c[i]+=3; if(r) return true; }
+  if(need>0&&i<27&&i%9<7&&c[i+1]&&c[i+2]){
+    c[i]--;c[i+1]--;c[i+2]--; const r=rmComplete(c,need-1,pair); c[i]++;c[i+1]++;c[i+2]++; if(r) return true; }
+  return false;
+}
+function rmSeven(c){ let p=0; for(let i=0;i<34;i++){ if(c[i]===2) p++; else if(c[i]===4) p+=2; else if(c[i]) return false; } return p===7; }
+function rmWinCnt(c,nm){ return (!nm&&rmSeven(c))||rmComplete(c,4-nm,false); }
+function rmIsWin(hand,nm){ return hand.length===14-3*nm && rmWinCnt(rmCnt(hand),nm); }
+function rmAllTrip(c,need,pair){
+  let i=0; while(i<34&&!c[i]) i++;
+  if(i===34) return need===0&&pair;
+  if(!pair&&c[i]===2){ c[i]-=2; const r=rmAllTrip(c,need,true); c[i]+=2; return r; }
+  if(need>0&&c[i]>=3){ c[i]-=3; const r=rmAllTrip(c,need-1,pair); c[i]+=3; return r; }
+  return false;
+}
+
+/* kolik výměn chybí do složení (−1 = složeno) */
+/* rozložení ruky na hotové sady / rozdělané / samotné — jen pro zobrazení */
+function rmGroups(ks){
+  const memo=new Map();
+  const go=used=>{
+    const key=used.join("");
+    if(memo.has(key)) return memo.get(key);
+    const f=used.indexOf(0);
+    if(f<0) return {s:0,g:[]};
+    const k=ks[f], suit=k<27?Math.floor(k/9):-1;
+    const find=(want,from)=>{for(let j=from;j<ks.length;j++) if(!used[j]&&ks[j]===want) return j; return -1;};
+    let best=null;
+    const tryG=(pos,t,sc)=>{const u=used.slice(); pos.forEach(j=>u[j]=1); const r=go(u);
+      const tot=r.s+sc+(t==="pair"&&!r.g.some(x=>x.t==="pair")?2:0);
+      if(!best||tot>best.s) best={s:tot,g:[{t,p:pos},...r.g]};};
+    const a=find(k,f+1), b=a>=0?find(k,a+1):-1;
+    if(b>=0) tryG([f,a,b],"set",10);
+    if(suit>=0){
+      const n1=(k%9)<8?find(k+1,f+1):-1, n2=(k%9)<7?find(k+2,f+1):-1;
+      if(n1>=0&&n2>=0) tryG([f,n1,n2],"set",10);
+      if(n1>=0) tryG([f,n1],"part",3);
+      if(n2>=0) tryG([f,n2],"part",2);
+    }
+    if(a>=0) tryG([f,a],"pair",4);
+    tryG([f],"one",0);
+    memo.set(key,best); return best;
+  };
+  const g=go(ks.map(()=>0)).g.map(x=>({t:x.t==="pair"?"part":x.t,p:x.p.sort((m,n)=>m-n)}));
+  return g.sort((x,y)=>x.p[0]-y.p[0]);
+}
+function rmShanten(c,nm){
+  let best=8;
+  (function rec(i,m,t,pair){
+    while(i<34&&!c[i]) i++;
+    if(i>=34){ const s=8-2*m-Math.min(t,4-m)-(pair?1:0); if(s<best) best=s; return; }
+    if(c[i]>=3){ c[i]-=3; rec(i,m+1,t,pair); c[i]+=3; }
+    if(i<27&&i%9<7&&c[i+1]&&c[i+2]){ c[i]--;c[i+1]--;c[i+2]--; rec(i,m+1,t,pair); c[i]++;c[i+1]++;c[i+2]++; }
+    if(c[i]>=2){
+      if(!pair){ c[i]-=2; rec(i,m,t,true); c[i]+=2; }
+      c[i]-=2; rec(i,m,t+1,pair); c[i]+=2; }
+    if(i<27){
+      if(i%9<8&&c[i+1]){ c[i]--;c[i+1]--; rec(i,m,t+1,pair); c[i]++;c[i+1]++; }
+      if(i%9<7&&c[i+2]){ c[i]--;c[i+2]--; rec(i,m,t+1,pair); c[i]++;c[i+2]++; } }
+    const sv=c[i]; c[i]=0; rec(i+1,m,t,pair); c[i]=sv;
+  })(0,nm,0,false);
+  if(!nm){ let p=0,kinds=0; for(let i=0;i<34;i++){ if(c[i]) kinds++; if(c[i]>=2) p++; }
+    best=Math.min(best, 6-p+Math.max(0,7-kinds)); }
+  return best;
+}
+function rmSeen(p){
+  const s=new Array(34).fill(0);
+  rm.hands[p].forEach(k=>s[k]++);
+  for(let q=0;q<4;q++){ rm.disc[q].forEach(k=>s[k]++); rm.melds[q].forEach(m=>m.tiles.forEach(k=>s[k]++)); }
+  return s;
+}
+/* automat: zahodí dlaždici, po které je nejblíž ke složení a čeká na nejvíc živých dlaždic */
+function rmBestDiscard(p){
+  const c=rmCnt(rm.hands[p]), nm=rm.melds[p].length, seen=rmSeen(p);
+  let best=null;
+  for(let d=0;d<34;d++){ if(!c[d]) continue;
+    c[d]--;
+    const s=rmShanten(c,nm); let uk=0;
+    for(let x=0;x<34;x++){
+      const left=4-seen[x]; if(left<=0) continue;
+      const near = c[x] || (x<27 && ((x%9>0&&c[x-1])||(x%9<8&&c[x+1])||(x%9>1&&c[x-2])||(x%9<7&&c[x+2])));
+      if(!near) continue;
+      c[x]++; if(rmShanten(c,nm)<s) uk+=left; c[x]--; }
+    c[d]++;
+    const iso = d>=27 ? 3 : (d%9===0||d%9===8 ? 2 : (d%9===1||d%9===7 ? 1 : 0));
+    const sc=-s*1000+uk*4+iso+Math.random();
+    if(!best||sc>best.sc) best={d,sc,s,uk};
+  }
+  return best;
+}
+function rmChows(c,k){
+  const o=[]; if(k>=27) return o; const n=k%9;
+  if(n>=2&&c[k-2]&&c[k-1]) o.push([k-2,k-1]);
+  if(n>=1&&n<=7&&c[k-1]&&c[k+1]) o.push([k-1,k+1]);
+  if(n<=6&&c[k+1]&&c[k+2]) o.push([k+1,k+2]);
+  return o;
+}
+/* automat bere odhoz jen tehdy, když ho to posune blíž ke složení */
+function rmBotClaim(q,k,canChow){
+  const nm=rm.melds[q].length, c=rmCnt(rm.hands[q]);
+  c[k]++; const win=rmWinCnt(c,nm); c[k]--;
+  if(win) return {t:"win"};
+  const cur=rmShanten(c,nm);
+  const after=use=>{ use.forEach(x=>c[x]--); let b=9;
+    for(let d=0;d<34;d++){ if(!c[d]) continue; c[d]--; b=Math.min(b,rmShanten(c,nm+1)); c[d]++; }
+    use.forEach(x=>c[x]++); return b; };
+  if(c[k]>=3){ c[k]-=3; const s=rmShanten(c,nm+1); c[k]+=3; if(s<=cur) return {t:"kong"}; }
+  if(c[k]>=2&&after([k,k])<cur) return {t:"pung"};
+  if(canChow) for(const use of rmChows(c,k)) if(after(use)<cur) return {t:"chow",use};
+  return null;
+}
+/* body: 10 × 2^násobky (nejvýš 6 násobků) */
+function rmFan(p,self){
+  const c=rmCnt(rm.hands[p]), melds=rm.melds[p], f=[];
+  const full=c.slice(); melds.forEach(m=>m.tiles.forEach(k=>full[k]++));
+  const trip=k=>melds.some(m=>m.t!=="chow"&&m.tiles[0]===k)||c[k]>=3;
+  if(self) f.push(["VLASTNÍ TAH",1]);
+  if(!melds.length) f.push(["SKRYTÁ RUKA",1]);
+  const seven=!melds.length&&rmSeven(c);
+  if(seven) f.push(["SEDM PÁRŮ",3]);
+  [31,32,33].forEach(k=>{ if(trip(k)) f.push(["TROJICE DRAKŮ",1]); });
+  if(trip(RWK.V)) f.push(["VÍTR KOLA",1]);
+  if(trip(RWK[rmWind(p)])) f.push(["VLASTNÍ VÍTR",1]);
+  if(!seven&&!melds.some(m=>m.t==="chow")&&rmAllTrip(c.slice(),4-melds.length,false)) f.push(["SAMÉ TROJICE",3]);
+  const suits=new Set(); let hon=false;
+  full.forEach((v,k)=>{ if(!v) return; if(k<27) suits.add(Math.floor(k/9)); else hon=true; });
+  if(suits.size===1) f.push(hon?["SMÍŠENÁ BARVA",3]:["ČISTÁ BARVA",6]);
+  const fan=f.reduce((a,x)=>a+x[1],0);
+  return {f,fan,pts:10*Math.pow(2,Math.min(fan,6))};
+}
+/*RM-CORE-END*/
+
+let rmAdv=true, rmHard=false;
+try{ rmHard = localStorage.getItem("rmHard")==="1"; }catch(e){}
+function rmBotDiscard(p){
+  if(rmHard) return rmBestDiscard(p).d;
+  /* lehcí automat: jen hlídá, ať se nevzdaluje od složení, jinak hází dost náhodně */
+  const c=rmCnt(rm.hands[p]), nm=rm.melds[p].length; let best=9, opts=[];
+  for(let d=0;d<34;d++){ if(!c[d]) continue; c[d]--; const s=rmShanten(c,nm); c[d]++;
+    if(s<best){ best=s; opts=[d]; } else if(s===best) opts.push(d); }
+  return opts[Math.floor(Math.random()*opts.length)];
+}
+try{ rmAdv = localStorage.getItem("rmAdv")!=="0"; }catch(e){}
+const RTN=k=>{ const K=MKINDS[k]; return K.g[0]==="s"?K.t+["■","▲","◆"][K.f]:K.g[0]==="w"?K.t:["DRAK ▢","DRAK △","DRAK ◇"][k-31]; };
+function rmWaits(hand,nm){
+  const c=rmCnt(hand), w=[];
+  for(let x=0;x<34;x++){ if(c[x]>=4) continue; c[x]++; if(rmWinCnt(c,nm)) w.push(x); c[x]--; }
+  return w;
+}
+function rmAdvice(){
+  if(!rm) return null;
+  const nm=rm.melds[0].length;
+  if(rm.phase==="claim"){
+    const k=rm.last.k, by=RNAME[rm.last.by];
+    const ck=rm.last.by+"|"+k+"|"+rm.wall.length;
+    if(!rm.advK||rm.advK.key!==ck) rm.advK={key:ck,rec:rmBotClaim(0,k,(rm.last.by+1)%4===0)};
+    const rec=rm.advK.rec;
+    let ri=-1;
+    if(rec) ri=rm.opts.findIndex(o=>o.t===rec.t&&(o.t!=="chow"||String(o.use)===String(rec.use)));
+    const why = !rec ? "NEVZAL BYCH — NEPŘIBLÍŽÍ TĚ TO K VÝHŘE. ŤUKNI NA DÁL."
+      : rec.t==="win" ? "TOUHLE DLAŽDICÍ VYHRÁVÁŠ! ŤUKNI NA MAHJONG."
+      : "VZAL BYCH — "+({pung:"MÁŠ DVĚ STEJNÉ, BUDE TROJICE.",kong:"MÁŠ TŘI STEJNÉ, BUDE ČTVEŘICE.",chow:"DOPLNÍ TI POSTUPKU."})[rec.t];
+    return {you:true, tag:"ROZHODUJEŠ TY", html:by+" ODHODIL "+rmT(k,22)+" A MŮŽEŠ SI HO VZÍT.<small>"+why+"</small>", recBtn:ri<0?"pass":String(ri)};
+  }
+  if(rm.phase==="discard"&&rm.turn===0){
+    const h=rm.hands[0];
+    if(rmIsWin(h,nm)) return {you:true, tag:"VÝHRA", html:"MÁŠ SLOŽENO!<small>ŤUKNI NA ŽLUTÉ TLAČÍTKO MAHJONG DOLE.</small>"};
+    const key=h.slice().sort((a,b)=>a-b).join(",")+"|"+rm.wall.length;
+    if(!rm.advC||rm.advC.key!==key) rm.advC={key,b:rmBestDiscard(0)};
+    const b=rm.advC.b, idx=h.lastIndexOf(b.d);
+    const h2=h.slice(); h2.splice(idx,1);
+    let line;
+    if(b.s===0){ const w=rmWaits(h2,nm);
+      line="PO ODHOZU ČEKÁŠ NA VÝHRU: "+w.map(x=>rmT(x,18)).join("")+" — STAČÍ JEDNA Z NICH."; }
+    else line="DO VÝHRY TI CHYBÍ "+(b.s+1)+" "+(b.s+1===1?"DLAŽDICE":b.s+1<5?"DLAŽDICE":"DLAŽDIC")+". SKLÁDEJ TROJICE A POSTUPKY.";
+    return {you:true, tag:"TVŮJ TAH", html:"ODHOĎ "+rmT(b.d,22)+" — ŤUKNI NA NI DVAKRÁT.<small>"+line+"</small>", recTile:idx};
+  }
+  if(rm.phase==="over") return {tag:"KONEC", html:"KOLO SKONČILO."};
+  const who=rm.turn===0?"TY":RNAME[rm.turn];
+  const c=rmCnt(rm.hands[0]), s=rmShanten(c,nm);
+  return {tag:"ČEKEJ", html:"HRAJE "+who+" — NIC NEDĚLEJ.<small>"+
+    (s<=0?"TVOJE RUKA ČEKÁ NA VÝHRU: "+rmWaits(rm.hands[0],nm).map(x=>rmT(x,16)).join(""):"DO VÝHRY TI CHYBÍ "+(s+1)+" DLAŽDICE.")+"</small>"};
+}
+function rmFace(K,w){
+  const tn=(x,px)=>'<span class="tnum" style="font-size:'+Math.round(px)+'px">'+x+'</span>';
+  const sh=(c,px)=>'<span class="sh '+c+'" style="width:'+px+'px;height:'+px+'px"></span>';
+  const k=K.g[0];
+  if(k==="s") return tn(K.t,w*.5)+sh(MSHAPES[K.f],Math.max(4,Math.round(w*.22)));
+  if(k==="w") return tn(K.t,w*.56);
+  return sh(K.sh,Math.round(w*.48));
+}
+function rmT(k,w,cls,attr){
+  const K=MKINDS[k];
+  return '<span class="mt'+(cls||"")+'"'+(attr||"")+' style="--w:'+w+'px;color:var(--f'+K.c+')">'+rmFace(K,w)+'</span>';
+}
+function rmRender(){
+  if(!rm) return;
+  const live=rm.phase!=="over";
+  const act = rm.phase==="claim" ? 0 : rm.turn;
+  $("rmTop").innerHTML=[0,1,2,3].map(p=>'<div class="cell c-ps'+(live&&act===p?" on":"")+'"><i>'+RSHORT[p]+' · '+rmWind(p)+
+    '</i><b>'+rmScores[p]+'</b></div>').join("")+'<div class="cell c-met"><i>ZEĎ</i><b>'+rm.wall.length+'</b></div>';
+  const blk=p=>'<div class="rmp'+(live&&rm.turn===p?" on":"")+'"><div class="rmh"><b>'+RNAME[p]+'</b><i>'+
+      ({V:"VÝCHOD",J:"JIH",Z:"ZÁPAD",S:"SEVER"})[rmWind(p)]+(p===rm.dealer?" · ROZDÁVÁ":"")+'</i>'+
+      (p?'<span class="rmbk">'+"<i></i>".repeat(rm.hands[p].length)+'</span>':"")+
+      '<span class="rmml">'+rm.melds[p].map(m=>'<span class="rmm">'+m.tiles.map(k=>rmT(k,20)).join("")+'</span>').join("")+'</span></div>'+
+    '<div class="rmd">'+rm.disc[p].map((k,i)=>rmT(k,24,(rm.last&&rm.last.by===p&&i===rm.disc[p].length-1?" last":""))).join("")+'</div></div>';
+  $("rmTable").innerHTML=blk(1)+blk(2)+blk(3)+blk(0);
+  const adv=rmAdvice(), tip=$("rmTip");
+  tip.classList.toggle("off",!rmAdv); tip.classList.toggle("you",!!(adv&&adv.you));
+  tip.innerHTML=adv?'<span class="tk">'+adv.tag+'</span><span class="tx">'+adv.html+'</span>':"";
+  /* ruka: seřazená, právě líznutá dlaždice stojí zvlášť vpravo */
+  const h=rm.hands[0], idx=h.map((_,i)=>i);
+  let hold=-1; if(rm.drawn>=0) hold=h.lastIndexOf(rm.drawn);
+  const rest=idx.filter(i=>i!==hold).sort((a,b)=>h[a]-h[b]||a-b);
+  const hw=Math.max(16,Math.min(46,Math.floor(($("rmStage").clientWidth-14-40-7)/14.2)));
+  const cls=i=>(rmSel===i?" sel":"")+(rmAdv&&adv&&adv.recTile===i?" adv":"");
+  const gr=rmGroups(rest.map(i=>h[i]));
+  $("rmHand").innerHTML=gr.map(g=>'<span class="rmg '+g.t+'">'+g.p.map(n=>rmT(h[rest[n]],hw,cls(rest[n]),' data-h="'+rest[n]+'"')).join("")+'</span>').join("")+
+    (hold>=0?'<span class="rmgap"></span><span class="rmg new">'+rmT(h[hold],hw,cls(hold),' data-h="'+hold+'"')+'</span>':"");
+  /* nabídka tahů */
+  const A=$("rmActs"); let a="";
+  if(rm.phase==="claim"){
+    a=rm.opts.map((o,i)=>{
+      const lab=o.t==="win"?"MAHJONG<small>VÝHRA</small>":o.t==="kong"?"KONG<small>ČTVEŘICE</small>":o.t==="pung"?"PUNG<small>TROJICE</small>":
+        "CHOW "+[rm.last.k,...o.use].sort((x,y)=>x-y).map(k=>MKINDS[k].t).join("")+"<small>POSTUPKA</small>";
+      const rc=rmAdv&&adv&&adv.recBtn===String(i)?" rec":"";
+      return '<button data-a="'+i+'" class="'+(o.t==="win"?"win":"")+rc+'">'+lab+'</button>'; }).join("")+
+      '<button data-a="pass" class="pass'+(rmAdv&&adv&&adv.recBtn==="pass"?" rec":"")+'">DÁL<small>NEBRAT</small></button>';
+  } else if(rm.phase==="discard"&&rm.turn===0){
+    a=(rmIsWin(h,rm.melds[0].length)?'<button data-a="tsumo" class="win">MAHJONG</button>':"")+
+      '<span class="st">'+(rmSel<0?"ŤUKNI NA DLAŽDICI, KTEROU CHCEŠ ODHODIT":"ŤUKNI NA NI ZNOVU = ODHODIT")+'</span>';
+  } else if(live){ a='<span class="st">'+(rm.turn?"HRAJE "+RNAME[rm.turn]:"")+'</span>'; }
+  A.innerHTML=a;
+}
+function rmNew(reset){
+  clearTimeout(rmTimer);
+  if(reset){ rmScores=[0,0,0,0]; rmDealer=Math.floor(Math.random()*4); rmHandNo=0; }
+  rmHandNo++;
+  const wall=[]; for(let k=0;k<34;k++) for(let i=0;i<4;i++) wall.push(k);
+  mShuf(wall);
+  rm={wall,hands:[[],[],[],[]],melds:[[],[],[],[]],disc:[[],[],[],[]],turn:rmDealer,dealer:rmDealer,
+      phase:"wait",last:null,drawn:-1,opts:null,botClaims:[]};
+  for(let i=0;i<13;i++) for(let p=0;p<4;p++) rm.hands[p].push(wall.pop());
+  rmDrawFor(rm.dealer);
+}
+function rmDrawFor(p,fromBack){
+  if(!rm.wall.length){ rmEnd(null); return; }
+  const k=fromBack?rm.wall.shift():rm.wall.pop();
+  rm.hands[p].push(k); rm.turn=p; rm.drawn=p===0?k:-1; rm.phase="discard"; rm.last=null; rmSel=-1;
+  rmRender();
+  if(p!==0) rmTimer=setTimeout(()=>rmBotTurn(p),650);
+}
+function rmBotTurn(p){
+  if(rmIsWin(rm.hands[p],rm.melds[p].length)){ rmEnd({p,self:true}); return; }
+  rmDiscard(p,rmBotDiscard(p));
+}
+function rmDiscard(p,k){
+  const h=rm.hands[p]; h.splice(h.lastIndexOf(k),1);
+  rm.disc[p].push(k); rm.last={k,by:p}; rm.drawn=-1; rmSel=-1; sPlace();
+  rm.botClaims=[];
+  for(let i=1;i<4;i++){ const q=(p+i)%4; if(!q) continue;
+    const cl=rmBotClaim(q,k,i===1); if(cl&&(rmHard||cl.t==="win")) rm.botClaims.push(Object.assign({q,dist:i},cl)); }
+  if(p!==0){
+    const nm=rm.melds[0].length, c=rmCnt(rm.hands[0]), o=[];
+    c[k]++; if(rmWinCnt(c,nm)) o.push({t:"win"}); c[k]--;
+    if(c[k]>=3) o.push({t:"kong"});
+    if(c[k]>=2) o.push({t:"pung"});
+    if((p+1)%4===0) rmChows(c,k).forEach(use=>o.push({t:"chow",use}));
+    if(o.length){ rm.phase="claim"; rm.opts=o; rmRender(); buzz(18); return; }
+  }
+  rm.phase="wait"; rmRender();
+  rmTimer=setTimeout(()=>rmResolve(null),450);
+}
+/* přednost: mahjong > pung a kong > chow; při shodě ten, kdo je dřív na řadě */
+function rmResolve(mine){
+  const p=rm.last.by, k=rm.last.k, all=rm.botClaims.slice();
+  if(mine) all.push(Object.assign({q:0,dist:(4-p)%4},mine));
+  const pri=c=>c.t==="win"?3:c.t==="chow"?1:2;
+  all.sort((a,b)=>pri(b)-pri(a)||a.dist-b.dist);
+  const c=all[0]; rm.opts=null;
+  if(!c){ rmDrawFor((p+1)%4); return; }
+  rm.disc[p].pop();
+  if(c.t==="win"){ rm.hands[c.q].push(k); rmEnd({p:c.q,self:false,from:p}); return; }
+  const h=rm.hands[c.q], take=x=>h.splice(h.indexOf(x),1);
+  if(c.t==="pung"){ take(k);take(k); rm.melds[c.q].push({t:"pung",tiles:[k,k,k]}); }
+  else if(c.t==="kong"){ take(k);take(k);take(k); rm.melds[c.q].push({t:"kong",tiles:[k,k,k,k]}); }
+  else { c.use.forEach(take); rm.melds[c.q].push({t:"chow",tiles:[k].concat(c.use).sort((a,b)=>a-b)}); }
+  if(c.q) toast(RNAME[c.q]+" BERE "+({pung:"PUNG",kong:"KONG",chow:"CHOW"})[c.t]);
+  sHome();
+  rm.turn=c.q; rm.last=null;
+  if(c.t==="kong"){ rmDrawFor(c.q,true); return; }
+  rm.phase="discard"; rm.drawn=-1; rmSel=-1; rmRender();
+  if(c.q!==0) rmTimer=setTimeout(()=>rmDiscard(c.q,rmBotDiscard(c.q)),700);
+}
+function rmEnd(w){
+  clearTimeout(rmTimer); rm.phase="over";
+  let title,sub,hand="",list="";
+  if(!w){ title="REMÍZA"; sub="ZEĎ JE DOBRÁNA, NIKDO NESLOŽIL"; rmDealer=(rmDealer+1)%4; }
+  else {
+    const r=rmFan(w.p,w.self), pay=[0,0,0,0];
+    if(w.self){ for(let q=0;q<4;q++) if(q!==w.p){ pay[q]-=r.pts; pay[w.p]+=r.pts; } }
+    else { pay[w.from]-=2*r.pts; pay[w.p]+=2*r.pts; }
+    pay.forEach((v,i)=>rmScores[i]+=v);
+    title=w.p===0?"MAHJONG":RNAME[w.p]+" SLOŽIL";
+    sub=w.self?"VLASTNÍM TAHEM — PLATÍ VŠICHNI TŘI":"Z ODHOZU — PLATÍ "+RNAME[w.from];
+    hand=rm.melds[w.p].map(m=>'<span class="rmm">'+m.tiles.map(k=>rmT(k,22)).join("")+'</span>').join("")+
+      '<span class="rmm">'+rm.hands[w.p].slice().sort((a,b)=>a-b).map(k=>rmT(k,22)).join("")+'</span>';
+    const row=(a,b)=>'<div class="opt" style="cursor:default"><span class="tx">'+a+'</span><span class="cost">'+b+'</span></div>';
+    list=(r.f.length?r.f.map(x=>row(x[0],"×"+Math.pow(2,x[1]))).join(""):row("OBYČEJNÁ RUKA","×1"))+
+      row("HODNOTA RUKY",r.pts)+row(w.p===0?"ZÍSKÁVÁŠ":"TVŮJ ÚČET",(pay[0]>0?"+":"")+pay[0]);
+    if(w.p===0){ addCr(Math.min(400,pay[0])); addXp(60); sWin(); } else sNo();
+    if(w.p!==rmDealer) rmDealer=(rmDealer+1)%4;
+  }
+  $("reTitle").textContent=title; $("reSub").textContent=sub;
+  $("reHand").innerHTML=hand; $("reHand").style.display=hand?"":"none";
+  $("reList").innerHTML=list;
+  const rr=$("reRadio"); rr.style.display = (w&&w.p===0) ? "" : "none";
+  if(w&&w.p===0) buildRadio(rr,900);
+  $("reScores").innerHTML=[0,1,2,3].map(p=>'<div><i>'+RNAME[p]+'</i><b>'+rmScores[p]+'</b></div>').join("");
+  rmRender();
+  setTimeout(()=>{ if(curGame==="rm") openOv($("rmEnd")); },w?700:300);
+}
+$("rmHand").addEventListener("click",e=>{
+  const el=e.target.closest(".mt"); if(!el||!rm||rm.turn!==0||rm.phase!=="discard") return;
+  const i=+el.dataset.h;
+  if(rmSel===i){ rmDiscard(0,rm.hands[0][i]); }
+  else { rmSel=i; sDraw(); rmRender(); }
+});
+$("rmActs").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b||!rm) return;
+  const a=b.dataset.a;
+  if(a==="tsumo"){ if(rm.turn===0&&rm.phase==="discard") rmEnd({p:0,self:true}); return; }
+  if(rm.phase!=="claim") return;
+  rm.phase="wait";
+  rmResolve(a==="pass"?null:rm.opts[+a]);
+});
+$("rmRulesB").onclick=()=>openOv($("rmRules"));
+$("rmAdvS").textContent=rmAdv?"ZAP":"VYP";
+$("rmAdvB").onclick=()=>{ rmAdv=!rmAdv; try{localStorage.setItem("rmAdv",rmAdv?"1":"0");}catch(e){}
+  $("rmAdvS").textContent=rmAdv?"ZAP":"VYP"; rmRender(); };
+$("rmLvlS").textContent=rmHard?"TĚŽCÍ":"LEHCÍ";
+$("rmLvlB").onclick=()=>{ rmHard=!rmHard; try{localStorage.setItem("rmHard",rmHard?"1":"0");}catch(e){}
+  $("rmLvlS").textContent=rmHard?"TĚŽCÍ":"LEHCÍ";
+  toast(rmHard?"TĚŽCÍ AUTOMATY: BEROU ODHOZY A HRAJÍ NA VÝHRU":"LEHCÍ AUTOMATY: NEBEROU ODHOZY, HÁZEJÍ VOLNĚJI"); };
+$("rmNewB").onclick=()=>{ rmNew(true); toast("NOVÁ HRA — SKÓRE OD NULY"); };
+$("rmBackB").onclick=()=>{ clearTimeout(rmTimer); showGame("launch"); };
+$("reNext").onclick=()=>{ closeOv(); rmNew(false); };
+$("reBack").onclick=()=>{ closeOv(); showGame("launch"); };
+if(window.ResizeObserver) new ResizeObserver(()=>{ if(curGame==="rm") rmRender(); }).observe($("rmStage"));
+let rmSig="", rmSigT=0;
+setInterval(()=>{
+  if(curGame!=="rm"||!rm||rm.phase==="over"||rm.phase==="claim") { rmSigT=0; return; }
+  if(rm.turn===0&&rm.phase==="discard"){ rmSigT=0; return; }
+  const sig=rm.turn+"|"+rm.phase+"|"+rm.wall.length+"|"+rm.disc.map(d=>d.length).join(",");
+  if(sig!==rmSig){ rmSig=sig; rmSigT=Date.now(); return; }
+  if(Date.now()-rmSigT>4000){ rmSigT=Date.now(); clearTimeout(rmTimer);
+    if(rm.phase==="discard") rmDiscard(rm.turn,rmBotDiscard(rm.turn));
+    else if(rm.phase==="wait"&&rm.last) rmResolve(null); }
+},1000);
+
+/* ================= UZAMČENÍ OBRAZOVKY NA MOBILU ================= */
+function fitViewport(){
+  const vv=window.visualViewport;
+  const h=Math.round(vv&&vv.height?vv.height:window.innerHeight);
+  document.documentElement.style.setProperty("--appH", h+"px");
+}
+fitViewport();
+["resize","orientationchange"].forEach(ev=>window.addEventListener(ev,()=>{
+  fitViewport(); setTimeout(fitViewport,180); setTimeout(fitViewport,500); }));
+if(window.visualViewport){
+  window.visualViewport.addEventListener("resize",fitViewport);
+  window.visualViewport.addEventListener("scroll",()=>{ window.scrollTo(0,0); fitViewport(); });
+}
+window.addEventListener("scroll",()=>window.scrollTo(0,0),{passive:true});
+
+["gesturestart","gesturechange","gestureend"].forEach(ev=>
+  document.addEventListener(ev, e=>e.preventDefault(), {passive:false}));
+let lastTap=0;
+document.addEventListener("touchend", e=>{
+  const n=Date.now();
+  if(n-lastTap<330) e.preventDefault();
+  lastTap=n;
+}, {passive:false});
+document.addEventListener("touchmove", e=>{
+  if(!e.target.closest("#stage,#mStage,#cStage,.overlay,.quests,.mini"))
+    e.preventDefault();
+}, {passive:false});
+document.addEventListener("contextmenu", e=>{
+  if(e.target.closest("#board,#mBoard,#cCanvas,.slide,.card,.tile")) e.preventDefault(); });
+
+let wakeLock=null;
+async function keepAwake(){
+  try{ if("wakeLock" in navigator && !wakeLock){
+    wakeLock=await navigator.wakeLock.request("screen");
+    wakeLock.addEventListener("release",()=>{ wakeLock=null; }); } }catch(e){}
+}
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="visible"){ fitViewport(); keepAwake(); } else wakeLock=null; });
+document.addEventListener("pointerdown", keepAwake, {once:false});
+
+applyTheme(0);
+buildDeck(); measure(); buildBoard(); newGame(); updHUD();
+requestAnimationFrame(()=>{measure(); redraw(); lastCW=CW; layout(true);});
+setTimeout(()=>reflow(),400);
+let lastCW=0;
+function reflow(){ measure(); if(CW!==lastCW){ lastCW=CW; redraw(); } layout(true); }
+if(window.ResizeObserver) new ResizeObserver(reflow).observe(stage);
+})();
+</script>
+</body>
+</html>
