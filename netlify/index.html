@@ -446,6 +446,7 @@ body::before{
   user-select:none; overflow:hidden}
 .mt .tnum{font-weight:900; line-height:1; letter-spacing:-.07em; color:currentColor}
 .mt .sh{background:currentColor}
+.mt .tsvg{width:100%; height:100%; display:block; padding:1px}
 .mt .sh.hollow{background:transparent; border:2px solid currentColor}
 .mt .sh.tri.hollow{background:currentColor; border:0}
 .mt .sh.tri.hollow::after{background:var(--card)}
@@ -828,8 +829,9 @@ body::before{
 <div class="overlay" id="rmRules"><div class="in">
   <h2>O ČEM TO JE</h2><div class="sub">MAHJONG U STOLU — ZA MINUTU</div>
   <div class="opt" style="cursor:default"><span class="code">1</span><span class="tx">JE TO JAKO ŽOLÍKY<small>MÁŠ V RUCE 13 DLAŽDIC. NA TAHU JEDNU LÍZNEŠ A JEDNU ODHODÍŠ. SKLÁDÁŠ Z NICH SKUPINKY. KDO PRVNÍ SLOŽÍ CELOU RUKU, VYHRÁL KOLO.</small></span></div>
-  <div class="opt" style="cursor:default"><span class="code">2</span><span class="tx">CO SKLÁDÁŠ<small>CELÁ RUKA = 4 SKUPINKY + 1 PÁR (DVĚ STEJNÉ). SKUPINKA JE BUĎ TROJICE STEJNÝCH (7▲ 7▲ 7▲), NEBO POSTUPKA TŘÍ ČÍSEL STEJNÉHO TVARU (3■ 4■ 5■). PÍSMENA A VELKÉ DUTÉ TVARY TVOŘÍ JEN TROJICE.</small></span></div>
-  <div class="opt" style="cursor:default"><span class="code">3</span><span class="tx">CO ZNAMENAJÍ ZNAKY<small>ČÍSLO + MALÝ TVAR = BARVA. TŘI BARVY: ■ ČTVERCE, ▲ TROJÚHELNÍKY, ◆ KOSOČTVERCE. POSTUPKA MUSÍ BÝT V JEDNÉ BARVĚ. S, J, V, Z JSOU VĚTRY, VELKÉ DUTÉ TVARY JSOU DRACI.</small></span></div>
+  <div class="opt" style="cursor:default"><span class="code">2</span><span class="tx">CO SKLÁDÁŠ<small>CELÁ RUKA = 4 SKUPINKY + 1 PÁR (DVĚ STEJNÉ). SKUPINKA JE BUĎ TROJICE STEJNÝCH (TŘIKRÁT 7 BAMBUSŮ), NEBO POSTUPKA TŘÍ ČÍSEL Z JEDNÉ BARVY (3-4-5 KRUHŮ). VĚTRY A DRACI TVOŘÍ JEN TROJICE.</small></span></div>
+  <div class="opt" style="cursor:default"><span class="code">3</span><span class="tx">CO JE NA DLAŽDICÍCH<small>TŘI BARVY ČÍSEL 1–9: KRUHY (KOLEČKA), BAMBUSY (TYČKY, JEDNIČKA JE PTÁK) A ZNAKY (ČÍNSKÉ ČÍSLO NAD ČERVENÝM 萬). ČÍSLO JE I MALÉ V ROHU. VĚTRY: 東 VÝCHOD, 南 JIH, 西 ZÁPAD, 北 SEVER. DRACI: 中 ČERVENÝ, 發 ZELENÝ, PRÁZDNÝ RÁMEČEK BÍLÝ.</small></span></div>
+  <button class="opt" id="rmTradB"><span class="code">ZN</span><span class="tx">VZHLED DLAŽDIC: <span id="rmTradS"></span><small>PŘEPNE MEZI ČÍNSKÝMI ZNAKY A JEDNODUCHÝMI BETONOVÝMI ZNAČKAMI</small></span></button>
   <div class="opt" style="cursor:default"><span class="code">4</span><span class="tx">BRANÍ CIZÍ DLAŽDICE<small>KDYŽ NĚKDO ODHODÍ DLAŽDICI, KTERÁ TI DOPLNÍ SKUPINKU, MŮŽEŠ SI JI VZÍT: PUNG = TROJICE, KONG = ČTVEŘICE, CHOW = POSTUPKA (JEN OD HRÁČE PŘED TEBOU). TA SKUPINKA PAK LEŽÍ VYLOŽENÁ A UŽ SE NEMĚNÍ. KDYŽ NECHCEŠ, DÁŠ DÁL.</small></span></div>
   <div class="opt" style="cursor:default"><span class="code">5</span><span class="tx">RÁDCE<small>ŽLUTÝ PRUH NAD RUKOU TI VŽDY ŘEKNE, CO SE DĚJE A CO UDĚLAT. DOPORUČENÁ DLAŽDICE MÁ RÁMEČEK, DOPORUČENÉ TLAČÍTKO PODTRŽENÍ. VYPNEŠ HO TLAČÍTKEM RÁDCE.</small></span></div>
   <div class="opt" style="cursor:default"><span class="code">6</span><span class="tx">BODY<small>ZÁKLAD 10 BODŮ, KAŽDÝ BONUS ZDVOJNÁSOBUJE: LÍZNUTÁ VÝHERNÍ DLAŽDICE, NIC NEVYLOŽENO, TROJICE DRAKŮ, SVŮJ VÍTR, VŠECHNO V JEDNÉ BARVĚ A DALŠÍ.</small></span></div>
@@ -3040,7 +3042,8 @@ function rmBotDiscard(p){
   return opts[Math.floor(Math.random()*opts.length)];
 }
 try{ rmAdv = localStorage.getItem("rmAdv")!=="0"; }catch(e){}
-const RTN=k=>{ const K=MKINDS[k]; return K.g[0]==="s"?K.t+["■","▲","◆"][K.f]:K.g[0]==="w"?K.t:["DRAK ▢","DRAK △","DRAK ◇"][k-31]; };
+const RTN=k=>{ const K=MKINDS[k]; if(!rmTrad) return K.g[0]==="s"?K.t+["■","▲","◆"][K.f]:K.g[0]==="w"?K.t:["DRAK ▢","DRAK △","DRAK ◇"][k-31];
+  return K.g[0]==="s"?K.t+" "+["KRUHŮ","ZNAKŮ","BAMBUSŮ"][K.f]:K.g[0]==="w"?({V:"VÝCHOD",J:"JIH",Z:"ZÁPAD",S:"SEVER"})[K.t]:["ČERVENÝ DRAK","ZELENÝ DRAK","BÍLÝ DRAK"][k-31]; };
 function rmWaits(hand,nm){
   const c=rmCnt(hand), w=[];
   for(let x=0;x<34;x++){ if(c[x]>=4) continue; c[x]++; if(rmWinCnt(c,nm)) w.push(x); c[x]--; }
@@ -3080,7 +3083,67 @@ function rmAdvice(){
   return {tag:"ČEKEJ", html:"HRAJE "+who+" — NIC NEDĚLEJ.<small>"+
     (s<=0?"TVOJE RUKA ČEKÁ NA VÝHRU: "+rmWaits(rm.hands[0],nm).map(x=>rmT(x,16)).join(""):"DO VÝHRY TI CHYBÍ "+(s+1)+" DLAŽDICE.")+"</small>"};
 }
+/* ---- tradiční čínské dlaždice (SVG 30×40): f0 = kruhy, f1 = znaky (萬), f2 = bambusy ---- */
+let rmTrad=true;
+try{ rmTrad = localStorage.getItem("rmTrad")!=="0"; }catch(e){}
+const RM_CN=["一","二","三","四","五","六","七","八","九"], RM_WIND={S:"北",J:"南",V:"東",Z:"西"};
+const RM_CJK='font-family="PingFang SC,Hiragino Sans GB,Noto Serif CJK SC,Noto Sans CJK SC,Songti SC,serif"';
+const RM_DOTS={1:[[15,20,10.5]],2:[[15,11,6],[15,29,6]],3:[[8,8.5,5],[15,20,5],[22,31.5,5]],
+  4:[[9,12,5.5],[21,12,5.5],[9,28,5.5],[21,28,5.5]],
+  5:[[8.5,9,5],[21.5,9,5],[15,20,5],[8.5,31,5],[21.5,31,5]],
+  6:[[9,8,4.8],[21,8,4.8],[9,20,4.8],[21,20,4.8],[9,32,4.8],[21,32,4.8]],
+  7:[[6.5,6,3.8],[15,10,3.8],[23.5,14,3.8],[9,24,4.3],[21,24,4.3],[9,34,4.3],[21,34,4.3]],
+  8:[[9,5.8,4.2],[21,5.8,4.2],[9,15.3,4.2],[21,15.3,4.2],[9,24.7,4.2],[21,24.7,4.2],[9,34.2,4.2],[21,34.2,4.2]],
+  9:[[6.5,8,4.2],[15,8,4.2],[23.5,8,4.2],[6.5,20,4.2],[15,20,4.2],[23.5,20,4.2],[6.5,32,4.2],[15,32,4.2],[23.5,32,4.2]]};
+/* která kolečka jsou červená / zelená (jinak tmavá) */
+const RM_DOTC={3:["f3","f1","f0"],5:["f0","f3","f1","f3","f0"],7:["f3","f3","f3","f1","f1","f1","f1"],
+  9:["f0","f0","f0","f1","f1","f1","f3","f3","f3"],2:["f3","f0"],4:["f0","f3","f3","f0"],6:["f3","f3","f1","f1","f1","f1"],8:["f0","f0","f0","f0","f0","f0","f0","f0"]};
+/* bambusy: [x, y, výška], volitelně barva */
+const RM_BAM={2:[[15,4,14],[15,22,14]],3:[[15,4,14],[8,22,14],[22,22,14]],
+  4:[[9,4,14],[21,4,14],[9,22,14],[21,22,14]],
+  5:[[7,4,14],[23,4,14],[15,13,14,"f1"],[7,22,14],[23,22,14]],
+  6:[[6,4,14],[15,4,14],[24,4,14],[6,22,14],[15,22,14],[24,22,14]],
+  7:[[15,2,10,"f1"],[6,14,11],[15,14,11],[24,14,11],[6,27,11],[15,27,11],[24,27,11]],
+  8:[[4.5,4,14],[11.5,4,14],[18.5,4,14],[25.5,4,14],[4.5,22,14],[11.5,22,14],[18.5,22,14],[25.5,22,14]],
+  9:[[6,3,10],[15,3,10,"f1"],[24,3,10],[6,15,10],[15,15,10,"f1"],[24,15,10],[6,27,10],[15,27,10,"f1"],[24,27,10]]};
+function rmSvg(K,w){
+  const F=c=>"var(--"+c+")", k=K.g[0];
+  let b="";
+  const idx=(t,c)=> w>=34 ? '<text x="2.2" y="7.4" font-size="6.6" font-weight="900" fill="'+F(c)+'" font-family="Archivo,sans-serif">'+t+'</text>' : "";
+  if(k==="s"&&K.f===0){                                 /* kruhy */
+    const n=+K.t, C=RM_DOTC[n]||[];
+    RM_DOTS[n].forEach(([x,y,r],i)=>{ const c=F(C[i]||"f0");
+      if(n===1) b+='<circle cx="15" cy="20" r="10.5" fill="none" stroke="'+F("f3")+'" stroke-width="2.2"/><circle cx="15" cy="20" r="6.6" fill="'+F("f1")+'"/><circle cx="15" cy="20" r="3.4" fill="var(--card)"/><circle cx="15" cy="20" r="1.6" fill="'+F("f0")+'"/>';
+      else b+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/><circle cx="'+x+'" cy="'+y+'" r="'+(r*.52).toFixed(2)+'" fill="var(--card)"/><circle cx="'+x+'" cy="'+y+'" r="'+(r*.22).toFixed(2)+'" fill="'+c+'"/>'; });
+    if(n>1&&w>=34) b='<g transform="translate(4 4.6) scale(.84)">'+b+'</g>'+idx(n,"f0");
+  } else if(k==="s"&&K.f===1){                          /* znaky */
+    b+='<text x="15" y="17" text-anchor="middle" font-size="15" font-weight="700" fill="'+F("f0")+'" '+RM_CJK+'>'+RM_CN[+K.t-1]+'</text>'+
+       '<text x="15" y="36.5" text-anchor="middle" font-size="16" font-weight="700" fill="'+F("f1")+'" '+RM_CJK+'>萬</text>';
+    b+=idx(K.t,"f1");
+  } else if(k==="s"){                                   /* bambusy */
+    const n=+K.t;
+    if(n===1){ /* pták */
+      b+='<path d="M8 30 Q4 22 9 15 Q12 10 16 12 Q21 7 24 11 Q22 13 20 14 Q23 20 19 26 Q15 31 8 30 Z" fill="'+F("f3")+'"/>'+
+         '<path d="M8 30 L4 37 M10 30 L9 38 M12 29 L14 37" stroke="'+F("f1")+'" stroke-width="1.6" fill="none"/>'+
+         '<circle cx="21.5" cy="11" r="1.3" fill="var(--card)"/><path d="M24 11 L28 12 L24 13 Z" fill="'+F("f1")+'"/>'+
+         '<path d="M11 20 Q14 17 17 20" stroke="var(--card)" stroke-width="1.2" fill="none"/>';
+    } else RM_BAM[n].forEach(([x,y,h,c])=>{ const col=F(c||"f3");
+      b+='<rect x="'+(x-2.1)+'" y="'+y+'" width="4.2" height="'+h+'" rx="2" fill="'+col+'"/>'+
+         '<rect x="'+(x-2.8)+'" y="'+(y+h/2-.8)+'" width="5.6" height="1.6" fill="'+col+'"/>'+
+         '<rect x="'+(x-.5)+'" y="'+(y+1.5)+'" width="1" height="'+(h-3)+'" fill="var(--card)" opacity=".55"/>'; });
+    if(w>=34) b='<g transform="translate(4 4.6) scale(.84)">'+b+'</g>'+idx(n,"f3");
+  } else if(k==="w"){                                   /* větry */
+    b+='<text x="15" y="29" text-anchor="middle" font-size="21" font-weight="700" fill="'+F("f0")+'" '+RM_CJK+'>'+RM_WIND[K.t]+'</text>'+idx(K.t,"f4");
+  } else {                                              /* draci */
+    const d=K.g[1];
+    if(d==="0") b+='<text x="15" y="28.5" text-anchor="middle" font-size="22" font-weight="900" fill="'+F("f1")+'" '+RM_CJK+'>中</text>';
+    else if(d==="1") b+='<text x="15" y="28.5" text-anchor="middle" font-size="21" font-weight="700" fill="'+F("f3")+'" '+RM_CJK+'>發</text>';
+    else b+='<rect x="6" y="7" width="18" height="26" fill="none" stroke="'+F("f0")+'" stroke-width="2.4"/><rect x="9.5" y="10.5" width="11" height="19" fill="none" stroke="'+F("f0")+'" stroke-width="1"/>';
+  }
+  return '<svg class="tsvg" viewBox="0 0 30 40" preserveAspectRatio="xMidYMid meet">'+b+'</svg>';
+}
 function rmFace(K,w){
+  if(rmTrad) return rmSvg(K,w);
   const tn=(x,px)=>'<span class="tnum" style="font-size:'+Math.round(px)+'px">'+x+'</span>';
   const sh=(c,px)=>'<span class="sh '+c+'" style="width:'+px+'px;height:'+px+'px"></span>';
   const k=K.g[0];
@@ -3247,6 +3310,9 @@ $("rmActs").addEventListener("click",e=>{
   rmResolve(a==="pass"?null:rm.opts[+a]);
 });
 $("rmRulesB").onclick=()=>openOv($("rmRules"));
+const rmTradLbl=()=>{ $("rmTradS").textContent=rmTrad?"ČÍNSKÉ ZNAKY":"BETONOVÉ ZNAČKY"; };
+rmTradLbl();
+$("rmTradB").onclick=()=>{ rmTrad=!rmTrad; try{ localStorage.setItem("rmTrad",rmTrad?"1":"0"); }catch(e){} rmTradLbl(); rmRender(); };
 $("rmAdvS").textContent=rmAdv?"ZAP":"VYP";
 $("rmAdvB").onclick=()=>{ rmAdv=!rmAdv; try{localStorage.setItem("rmAdv",rmAdv?"1":"0");}catch(e){}
   $("rmAdvS").textContent=rmAdv?"ZAP":"VYP"; rmRender(); };
