@@ -437,12 +437,31 @@ body::before{
 .rmmid i{font-style:normal; font-size:10px; letter-spacing:.24em; color:var(--grey); text-align:center}
 .rmmid b{font-size:12px; letter-spacing:.18em; font-weight:900; text-align:center}
 .rmmid{display:none}
-#rmBar{grid-template-columns:repeat(6,1fr)}
-#rmBar button{min-width:0; padding-left:2px; padding-right:2px}
-#rmBar button.dim em{color:var(--line)}
-#rmBar button em{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-#rmBar button.hint em{color:var(--acc)}
 #rmTip .tx small b{color:inherit}
+#rmTW{flex:1; min-height:0; position:relative; display:flex; flex-direction:column}
+#rmCtl{position:absolute; left:6px; right:6px; bottom:6px; z-index:5; display:none; flex-direction:column;
+  border:3px solid var(--bone); box-shadow:0 0 0 5px var(--black), 0 10px 30px rgba(0,0,0,.6)}
+#rmCtl.show{display:flex}
+#rmCtl.flow{display:flex; position:static; flex:0 0 96px; height:96px; border-width:3px 0 0; box-shadow:none}
+#rmCtl #rmTip{border-top:0; height:auto; min-height:62px; flex:1 1 auto; min-width:0}
+#rmCtl .rmacts{flex:0 0 48px; height:48px; display:none; border-top:3px solid var(--bone)}
+#rmCtl.act .rmacts{display:flex}
+#rmCtl.flow.act #rmTip .tx small{display:none}
+#rmCtl.flow.act #rmTip{min-height:0}
+.c-hint{flex:0 0 50px; border:0; border-left:3px solid var(--bone); background:var(--black); color:var(--acc); font:inherit; font-weight:900;
+  cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:0}
+.c-hint b{font-size:22px; line-height:.8} .c-hint i{font-style:normal; font-size:7.5px; letter-spacing:.1em; color:var(--bone); white-space:nowrap}
+.c-hint.dim{color:var(--line)} .c-hint.dim i{color:var(--grey)}
+.c-hint.on{background:var(--acc); color:var(--black)} .c-hint.on i{color:var(--black)}
+.c-menu{flex:0 0 56px; border:0; border-left:3px solid var(--bone); background:var(--bone); color:var(--black); font:inherit;
+  font-weight:900; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:0}
+.c-menu b{font-size:22px; line-height:.8} .c-menu i{font-style:normal; font-size:8px; letter-spacing:.16em}
+.rmseg{display:flex; margin-top:9px}
+.rmseg button{flex:1; font:inherit; font-weight:900; font-size:10.5px; letter-spacing:.12em; padding:10px 4px; cursor:pointer;
+  background:var(--black); color:var(--bone); border:3px solid var(--bone); margin-left:-3px}
+.rmseg button:first-child{margin-left:0}
+.rmseg button.on{background:var(--bone); color:var(--black)}
+.rmmid.tight{flex-direction:row; gap:14px} .rmmid.tight i:last-child{display:none}
 .rmal{border:3px solid var(--line); padding:8px; margin-bottom:-3px}
 .rmal h3{margin:0 0 6px; font-size:11px; letter-spacing:.16em}
 .rmal div{display:flex; flex-wrap:wrap; gap:3px}
@@ -502,7 +521,7 @@ body::before{
 .mt .sh.tri.hollow{background:currentColor; border:0}
 .mt .sh.tri.hollow::after{background:var(--card)}
 .mt.last{border-color:var(--acc); border-bottom-color:var(--acc); background:var(--bone)}
-#rmMine{border-top:3px solid var(--bone); background:var(--black); padding:14px 4px 8px}
+#rmMine{border-top:3px solid var(--bone); background:var(--black); padding:12px 4px calc(10px + env(safe-area-inset-bottom))}
 #rmTip{border-top:3px solid var(--bone); background:var(--bone); color:var(--black);
   padding:6px 10px; display:flex; align-items:center; gap:10px; height:84px; flex:0 0 84px; overflow:hidden}
 #rmTip.off{display:none}
@@ -608,7 +627,7 @@ body::before{
   .overlay{padding:calc(34px + var(--sat)) 34px 34px}
   .overlay .in{max-width:640px}
   /* ---- Mahjong u stolu na počítači: skutečný stůl, žádný boční sloupec ---- */
-  #rmApp{grid-template-columns:1fr; grid-template-rows:auto 1fr auto; grid-template-areas:"side" "stage" "bar"}
+  #rmApp{grid-template-columns:1fr; grid-template-rows:auto 1fr; grid-template-areas:"side" "stage"}
   #rmApp .side{border-right:0; overflow:visible}
   #rmApp .slab{flex-wrap:nowrap}
   #rmApp #rmTop .c-ps{flex:1 1 0; padding:8px 14px}
@@ -628,7 +647,6 @@ body::before{
   #rmTip .tx{flex:0 1 760px}
   #rmLeg{margin-top:8px}
   #rmTable .rmmid{display:flex}
-  .rmmid.tight{flex-direction:row; gap:14px} .rmmid.tight i:last-child{display:none}
 }
 </style>
 </head>
@@ -753,19 +771,10 @@ body::before{
 <div class="app" id="rmApp" style="display:none">
   <div class="side"><div class="slabs"><div class="slab s-b" id="rmTop"></div></div></div>
   <div id="rmStage">
-    <div id="rmTable"></div>
-    <div id="rmTip"></div>
-    <div id="rmMine"><div id="rmHand"></div><div id="rmLeg"><span><i></i>HOTOVÁ SADA</span><span><i class="p"></i>PÁR</span><span><i class="d"></i>ROZDĚLANÁ</span></div></div>
-    <div class="rmacts" id="rmActs"></div>
+    <div id="rmTW"><div id="rmTable"></div>
+      <div id="rmCtl"><div id="rmTip"></div><div class="rmacts" id="rmActs"></div></div></div>
+    <div id="rmMine"><div id="rmHand"></div></div>
   </div>
-  <nav class="bar" id="rmBar">
-    <button id="rmAdvB">RÁDCE<em id="rmAdvS">ZAP</em></button>
-    <button id="rmHintB">NÁPOVĚDA<em id="rmHintS">1× ZA KOLO</em></button>
-    <button id="rmRulesB">JAK HRÁT<em>A VZHLED</em></button>
-    <button id="rmLvlB">AUTOMATY<em id="rmLvlS">LEHCÍ</em></button>
-    <button id="rmNewB">NOVÁ</button>
-    <button id="rmBackB">HRY</button>
-  </nav>
 </div>
 
 <div class="app" id="carApp" style="display:none">
@@ -901,6 +910,19 @@ body::before{
   <button class="opt" data-close><span class="tx">ZAVŘÍT</span></button>
 </div></div>
 
+<div class="overlay" id="rmMenu"><div class="in">
+  <h2>MAHJONG</h2><div class="sub">U STOLU · MENU</div>
+  <button class="opt" id="rmRulesB"><span class="code">?</span><span class="tx">JAK HRÁT<small>PRAVIDLA ZA MINUTU, CO JE NA DLAŽDICÍCH A CO ZNAMENAJÍ ČÁRY POD RUKOU</small></span></button>
+  <div class="opt" style="cursor:default"><span class="code">RO</span><span class="tx">ROZLOŽENÍ NA MOBILU<small>NA POČÍTAČI JE VŽDY STŮL</small>
+    <span class="rmseg" id="rmLaySeg"><button data-lay="kompas">KOMPAS</button><button data-lay="stul">STŮL</button><button data-lay="seznam">SEZNAM</button></span></span></div>
+  <button class="opt" id="rmTradB"><span class="code">ZN</span><span class="tx">DLAŽDICE: <span id="rmTradS"></span><small>ČÍNSKÉ ZNAKY, NEBO JEDNODUCHÉ BETONOVÉ ZNAČKY</small></span></button>
+  <button class="opt" id="rmAdvB"><span class="code">RA</span><span class="tx">RÁDCE: <span id="rmAdvS"></span><small>ZAPNUTÝ RADÍ KAŽDÝ TAH. VYPNUTÝ: NAHOŘE MÁŠ TLAČÍTKO ? S JEDNOU NÁPOVĚDOU ZA KOLO A PRUH S RADOU SE UKÁŽE, JEN KDYŽ HO CHCEŠ.</small></span></button>
+  <button class="opt" id="rmLvlB"><span class="code">AU</span><span class="tx">AUTOMATY: <span id="rmLvlS"></span><small>LEHČÍ NEBEROU ODHOZY, TĚŽŠÍ HRAJÍ NA VÝHRU</small></span></button>
+  <button class="opt" id="rmNewB"><span class="code">NO</span><span class="tx">NOVÁ HRA<small>SKÓRE OD NULY</small></span></button>
+  <button class="opt" id="rmBackB"><span class="code">◀</span><span class="tx">ZPĚT NA VÝBĚR HER</span></button>
+  <div class="spacer"></div>
+  <button class="opt" data-close><span class="code">OK</span><span class="tx">ZPĚT DO HRY</span></button>
+</div></div>
 <div class="overlay" id="rmAllOv"><div class="in">
   <h2>ODHOZENÉ</h2><div class="sub">VŠECHNY DLAŽDICE, KTERÉ UŽ HRÁČI ODHODILI</div>
   <div id="rmAllL"></div>
@@ -911,11 +933,9 @@ body::before{
   <h2>O ČEM TO JE</h2><div class="sub">MAHJONG U STOLU — ZA MINUTU</div>
   <div class="opt" style="cursor:default"><span class="code">1</span><span class="tx">JE TO JAKO ŽOLÍKY<small>MÁŠ V RUCE 13 DLAŽDIC. NA TAHU JEDNU LÍZNEŠ A JEDNU ODHODÍŠ. SKLÁDÁŠ Z NICH SKUPINKY. KDO PRVNÍ SLOŽÍ CELOU RUKU, VYHRÁL KOLO.</small></span></div>
   <div class="opt" style="cursor:default"><span class="code">2</span><span class="tx">CO SKLÁDÁŠ<small>CELÁ RUKA = 4 SKUPINKY + 1 PÁR (DVĚ STEJNÉ). SKUPINKA JE BUĎ TROJICE STEJNÝCH (TŘIKRÁT 7 BAMBUSŮ), NEBO POSTUPKA TŘÍ ČÍSEL Z JEDNÉ BARVY (3-4-5 KRUHŮ). VĚTRY A DRACI TVOŘÍ JEN TROJICE.</small></span></div>
-  <div class="opt" style="cursor:default"><span class="code">3</span><span class="tx">CO JE NA DLAŽDICÍCH<small>TŘI BARVY ČÍSEL 1–9: KRUHY (KOLEČKA), BAMBUSY (TYČKY, JEDNIČKA JE PTÁK) A ZNAKY (ČÍNSKÉ ČÍSLO NAD ČERVENÝM 萬). ČÍSLO JE I MALÉ V ROHU. VĚTRY: 東 VÝCHOD, 南 JIH, 西 ZÁPAD, 北 SEVER. DRACI: 中 ČERVENÝ, 發 ZELENÝ, PRÁZDNÝ RÁMEČEK BÍLÝ.</small></span></div>
-  <button class="opt" id="rmLayB"><span class="code">RO</span><span class="tx">ROZLOŽENÍ NA MOBILU: <span id="rmLayS"></span><small>MALÝ STŮL · KOMPAS · SEZNAM — KAŽDÉ ŤUKNUTÍ PŘEPNE NA DALŠÍ. NA POČÍTAČI JE VŽDY STŮL.</small></span></button>
-  <button class="opt" id="rmTradB"><span class="code">ZN</span><span class="tx">VZHLED DLAŽDIC: <span id="rmTradS"></span><small>PŘEPNE MEZI ČÍNSKÝMI ZNAKY A JEDNODUCHÝMI BETONOVÝMI ZNAČKAMI</small></span></button>
+  <div class="opt" style="cursor:default"><span class="code">3</span><span class="tx">CO JE NA DLAŽDICÍCH<small>TŘI BARVY ČÍSEL 1–9: KRUHY (KOLEČKA), BAMBUSY (TYČKY, JEDNIČKA JE PTÁK) A ZNAKY (ČÍNSKÉ ČÍSLO NAD ČERVENÝM 萬). ČÍSLO JE I MALÉ V ROHU. VĚTRY: 東 VÝCHOD, 南 JIH, 西 ZÁPAD, 北 SEVER. DRACI: 中 ČERVENÝ, 發 ZELENÝ, PRÁZDNÝ RÁMEČEK BÍLÝ. ČÁRY POD TVOU RUKOU: BAREVNÁ = HOTOVÁ SADA, BÍLÁ = PÁR, ČÁRKOVANÁ = ROZDĚLANÁ.</small></span></div>
   <div class="opt" style="cursor:default"><span class="code">4</span><span class="tx">BRANÍ CIZÍ DLAŽDICE<small>KDYŽ NĚKDO ODHODÍ DLAŽDICI, KTERÁ TI DOPLNÍ SKUPINKU, MŮŽEŠ SI JI VZÍT: PUNG = TROJICE, KONG = ČTVEŘICE, CHOW = POSTUPKA (JEN OD HRÁČE PŘED TEBOU). TA SKUPINKA PAK LEŽÍ VYLOŽENÁ A UŽ SE NEMĚNÍ. KDYŽ NECHCEŠ, DÁŠ DÁL.</small></span></div>
-  <div class="opt" style="cursor:default"><span class="code">5</span><span class="tx">RÁDCE A NÁPOVĚDA<small>ZAPNUTÝ RÁDCE TI V PRUHU NAD RUKOU RADÍ KAŽDÝ TAH: DOPORUČENÁ DLAŽDICE MÁ RÁMEČEK, DOPORUČENÉ TLAČÍTKO JE ZVÝRAZNĚNÉ. KDYŽ HO VYPNEŠ, MÁŠ JEDNU NÁPOVĚDU ZA KOLO — TLAČÍTKO NÁPOVĚDA TI PORADÍ JEN S JEDNÍM TAHEM.</small></span></div>
+  <div class="opt" style="cursor:default"><span class="code">5</span><span class="tx">RÁDCE A NÁPOVĚDA<small>ZAPNUTÝ RÁDCE TI V PRUHU NAD RUKOU RADÍ KAŽDÝ TAH: DOPORUČENÁ DLAŽDICE MÁ RÁMEČEK, DOPORUČENÉ TLAČÍTKO JE ZVÝRAZNĚNÉ. KDYŽ HO VYPNEŠ, MÁŠ JEDNU NÁPOVĚDU ZA KOLO — ČTVEREČEK ? NAHOŘE TI PORADÍ S JEDNÍM TAHEM. VŠE OSTATNÍ NAJDEŠ V MENU VPRAVO NAHOŘE.</small></span></div>
   <div class="opt" style="cursor:default"><span class="code">6</span><span class="tx">BODY<small>ZÁKLAD 10 BODŮ, KAŽDÝ BONUS ZDVOJNÁSOBUJE: LÍZNUTÁ VÝHERNÍ DLAŽDICE, NIC NEVYLOŽENO, TROJICE DRAKŮ, SVŮJ VÍTR, VŠECHNO V JEDNÉ BARVĚ A DALŠÍ.</small></span></div>
   <div class="spacer"></div>
   <button class="opt" data-close><span class="code">OK</span><span class="tx">JDEME HRÁT</span></button>
@@ -3237,8 +3257,8 @@ function rmT(k,w,cls,attr){
   const K=MKINDS[k];
   return '<span class="mt'+(cls||"")+'"'+(attr||"")+' style="--w:'+w+'px;color:var(--f'+K.c+')">'+rmFace(K,w)+'</span>';
 }
-let rmLay="stul";
-try{ rmLay=localStorage.getItem("rmLay")||"stul"; }catch(e){}
+let rmLay="kompas";
+try{ rmLay=localStorage.getItem("rmLay")||"kompas"; }catch(e){}
 const RM_LAYS={stul:"MALÝ STŮL",kompas:"KOMPAS",seznam:"SEZNAM"};
 function rmDecKey(){ return rm.phase+"|"+rm.turn+"|"+rm.wall.length+"|"+(rm.last?rm.last.by+":"+rm.last.k:"")+"|"+rm.hands[0].length+"|"+rm.melds[0].length; }
 function rmRender(){
@@ -3284,21 +3304,22 @@ function rmRender(){
   if(mm&&L==="kompas"){ const t=mm.querySelector(".mt"); if(t) t.style.setProperty("--w",Math.max(30,Math.min(80,Math.floor((mm.clientHeight-20)/1.34)))+"px"); }
   const adv0=rmAdvice(), tip=$("rmTip"), dk=rmDecKey();
   const showAdv=rmAdv||(rm.hintKey&&rm.hintKey===dk);
+  const hintOn=!rmAdv&&showAdv, used=!!rm.hintUsed&&!hintOn;
+  $("rmTop").insertAdjacentHTML("beforeend",(rmAdv?"":'<button class="c-hint'+(hintOn?" on":used?" dim":"")+'" data-hint><b>'+(used?"–":"?")+'</b><i>'+(hintOn?"RADA":used?"POUŽITO":"RADA 1×")+'</i></button>')+
+    '<button class="c-menu" data-menu><b>≡</b><i>MENU</i></button>');
   let adv=adv0;
   if(adv0&&!showAdv){                       /* rádce vypnutý: jen co se děje, bez rady */
-    const hl=rm.hintNote===dk?"NÁPOVĚDA FUNGUJE, AŽ BUDEŠ NA TAHU.":rm.hintUsed?"NÁPOVĚDU V TOMHLE KOLE UŽ JSI POUŽIL.":"POTŘEBUJEŠ RADU? ŤUKNI NA NÁPOVĚDA — MÁŠ JEDNU ZA KOLO.";
+    const hl=rm.hintNote===dk?"NÁPOVĚDA FUNGUJE, AŽ BUDEŠ NA TAHU.":(adv0.tag==="TVŮJ TAH"&&rmSel>=0)?"ŤUKNI NA NI ZNOVU = ODHODIT.":"";
     let h0;
     if(rm.phase==="claim") h0=RNAME[rm.last.by]+" ODHODIL "+rmT(rm.last.k,22)+" — MŮŽEŠ SI HO VZÍT, NEBO DÁT DÁL.";
     else if(adv0.tag==="VÝHRA") h0="MÁŠ SLOŽENO!";
     else if(adv0.tag==="TVŮJ TAH") h0="ODHOĎ JEDNU DLAŽDICI — DVAKRÁT NA NI ŤUKNI.";
     else if(adv0.tag==="KONEC") h0="KOLO SKONČILO.";
     else h0=rm.turn===0?"ODHODIL JSI — AUTOMATY SE ROZHODUJÍ.":"HRAJE "+RNAME[rm.turn]+".";
-    adv={you:adv0.you, tag:adv0.tag, html:h0+"<small>"+hl+"</small>"};
+    adv={you:adv0.you, tag:adv0.tag, html:h0+(hl?"<small>"+hl+"</small>":"")};
   }
   tip.classList.remove("off"); tip.classList.toggle("you",!!(adv&&adv.you)); tip.classList.toggle("hint",!rmAdv&&!!showAdv);
   tip.innerHTML=adv?'<span class="tk">'+(!rmAdv&&showAdv?"NÁPOVĚDA":adv.tag)+'</span><span class="tx">'+adv.html+'</span>':"";
-  const HB=$("rmHintB"); HB.classList.toggle("dim",rmAdv||!!rm.hintUsed); HB.classList.toggle("hint",!rmAdv&&!rm.hintUsed);
-  $("rmHintS").textContent=rmAdv?"—":rm.hintUsed?"POUŽITA":"1× ZA KOLO";
   /* ruka: seřazená, právě líznutá dlaždice stojí zvlášť vpravo */
   const h=rm.hands[0], idx=h.map((_,i)=>i);
   let hold=-1; if(rm.drawn>=0) hold=h.lastIndexOf(rm.drawn);
@@ -3335,9 +3356,12 @@ function rmRender(){
       '<button data-a="pass" class="pass'+(showAdv&&adv&&adv.recBtn==="pass"?" rec":"")+'">DÁL<small>NEBRAT</small></button>';
   } else if(rm.phase==="discard"&&rm.turn===0){
     a=(rmIsWin(h,rm.melds[0].length)?'<button data-a="tsumo" class="win">MAHJONG</button>':"")+
-      '<span class="st">'+(rmSel<0?"ŤUKNI NA DLAŽDICI, KTEROU CHCEŠ ODHODIT":"ŤUKNI NA NI ZNOVU = ODHODIT")+'</span>';
-  } else if(live){ a='<span class="st">'+(rm.turn?"HRAJE "+RNAME[rm.turn]:"AUTOMATY SE ROZHODUJÍ")+'</span>'; }
+      "";
+  }
   A.innerHTML=a;
+  const hasB=a.indexOf("<button")>=0, C=$("rmCtl");
+  C.classList.toggle("act",hasB); C.classList.toggle("flow",rmAdv);
+  C.classList.toggle("show",!rmAdv&&(hasB||hintOn||rm.hintNote===dk));
 }
 function rmNew(reset){
   clearTimeout(rmTimer);
@@ -3444,13 +3468,14 @@ $("rmActs").addEventListener("click",e=>{
 $("rmRulesB").onclick=()=>openOv($("rmRules"));
 const rmTradLbl=()=>{ $("rmTradS").textContent=rmTrad?"ČÍNSKÉ ZNAKY":"BETONOVÉ ZNAČKY"; };
 rmTradLbl();
-const rmLayLbl=()=>{ $("rmLayS").textContent=RM_LAYS[rmLay]; };
+const rmLayLbl=()=>{ document.querySelectorAll("#rmLaySeg button").forEach(b=>b.classList.toggle("on",b.dataset.lay===rmLay)); };
 rmLayLbl();
-$("rmLayB").onclick=()=>{ const o=Object.keys(RM_LAYS); rmLay=o[(o.indexOf(rmLay)+1)%o.length];
-  try{ localStorage.setItem("rmLay",rmLay); }catch(e){} rmLayLbl(); rmRender(); };
-$("rmHintB").onclick=()=>{ if(!rm||rmAdv||rm.hintUsed||rm.phase==="over") return;
+document.querySelectorAll("#rmLaySeg button").forEach(b=>b.onclick=()=>{ rmLay=b.dataset.lay;
+  try{ localStorage.setItem("rmLay",rmLay); }catch(e){} rmLayLbl(); rmRender(); });
+$("rmTop").addEventListener("click",e=>{ if(e.target.closest("[data-menu]")) openOv($("rmMenu")); else if(e.target.closest("[data-hint]")) rmHint(); });
+function rmHint(){ if(!rm||rmAdv||rm.hintUsed||rm.phase==="over") return;
   const a=rmAdvice(); if(!a||!a.you){ rm.hintNote=rmDecKey(); rmRender(); return; }
-  rm.hintUsed=true; rm.hintKey=rmDecKey(); rmRender(); };
+  rm.hintUsed=true; rm.hintKey=rmDecKey(); rmRender(); }
 $("rmTable").addEventListener("click",e=>{ if(e.target.closest("[data-all]")) rmShowAll(); });
 function rmShowAll(){
   $("rmAllL").innerHTML=[1,2,3,0].map(p=>'<div class="rmal"><h3>'+RNAME[p]+' · '+rm.disc[p].length+'</h3><div>'+
@@ -3465,8 +3490,8 @@ $("rmLvlS").textContent=rmHard?"TĚŽCÍ":"LEHCÍ";
 $("rmLvlB").onclick=()=>{ rmHard=!rmHard; try{localStorage.setItem("rmHard",rmHard?"1":"0");}catch(e){}
   $("rmLvlS").textContent=rmHard?"TĚŽCÍ":"LEHCÍ";
   toast(rmHard?"TĚŽCÍ AUTOMATY: BEROU ODHOZY A HRAJÍ NA VÝHRU":"LEHCÍ AUTOMATY: NEBEROU ODHOZY, HÁZEJÍ VOLNĚJI"); };
-$("rmNewB").onclick=()=>{ rmNew(true); toast("NOVÁ HRA — SKÓRE OD NULY"); };
-$("rmBackB").onclick=()=>{ clearTimeout(rmTimer); showGame("launch"); };
+$("rmNewB").onclick=()=>{ closeOv(); rmNew(true); toast("NOVÁ HRA — SKÓRE OD NULY"); };
+$("rmBackB").onclick=()=>{ clearTimeout(rmTimer); closeOv(); showGame("launch"); };
 $("reNext").onclick=()=>{ closeOv(); rmNew(false); };
 $("reBack").onclick=()=>{ closeOv(); showGame("launch"); };
 if(window.ResizeObserver) new ResizeObserver(()=>{ if(curGame==="rm") rmRender(); }).observe($("rmStage"));
