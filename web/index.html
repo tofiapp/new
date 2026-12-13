@@ -451,6 +451,19 @@ body::before{
 #rmCtl.act .rmacts{display:flex}
 #rmCtl.flow.act #rmTip .tx small{display:none}
 #rmCtl.flow.act #rmTip{min-height:0}
+@media (max-width:859px){
+  #rmCtl{left:0; right:0; top:0; bottom:0; border:0; box-shadow:none; background:var(--black)}
+  #rmCtl #rmTip{flex:1 1 auto; flex-direction:column; justify-content:center; align-items:flex-start; gap:14px; padding:18px 18px}
+  #rmCtl #rmTip .tk{font-size:11px; padding:7px 10px}
+  #rmCtl #rmTip .tx{font-size:15px; line-height:1.35; max-height:none; overflow:visible}
+  #rmCtl #rmTip .tx small{display:block; font-size:11px; line-height:1.5; margin-top:10px}
+  #rmCtl.show #rmTip .mt{--w:40px !important; vertical-align:middle}
+  #rmCtl.show #rmTip small .mt{--w:24px !important}
+  #rmCtl.show .rmacts{flex:0 0 66px; height:66px}
+  #rmCtl.flow #rmTip{flex-direction:row; align-items:center; gap:10px; padding:6px 10px}
+  #rmCtl.flow #rmTip .tx{font-size:11.5px; max-height:72px; overflow:hidden}
+  #rmCtl.flow #rmTip .tx small{margin-top:2px; font-size:inherit}
+}
 .c-hint{flex:0 0 50px; border:0; border-left:3px solid var(--bone); background:var(--black); color:var(--acc); font:inherit; font-weight:900;
   cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:0}
 .c-hint b{font-size:22px; line-height:.8} .c-hint i{font-style:normal; font-size:7.5px; letter-spacing:.1em; color:var(--bone); white-space:nowrap}
@@ -524,7 +537,7 @@ body::before{
   user-select:none; overflow:hidden}
 .mt .tnum{font-weight:900; line-height:1; letter-spacing:-.07em; color:currentColor}
 .mt .sh{background:currentColor}
-.mt .tsvg{width:100%; height:100%; display:block; padding:1px}
+.mt .tsvg{width:100%; height:100%; display:block; padding:1px; shape-rendering:geometricPrecision; text-rendering:geometricPrecision}
 .mt .sh.hollow{background:transparent; border:2px solid currentColor}
 .mt .sh.tri.hollow{background:currentColor; border:0}
 .mt .sh.tri.hollow::after{background:var(--card)}
@@ -617,6 +630,8 @@ body::before{
   font-weight:900; font-size:11.5px; letter-spacing:.14em; padding:13px 14px; text-align:center;
   transform:translateY(101%); transition:transform var(--slow) var(--heavy)}
 .toast.on{transform:translateY(0)}
+.toast.top{top:0; bottom:auto; padding-top:calc(13px + env(safe-area-inset-top)); padding-bottom:13px; transform:translateY(-101%)}
+.toast.top.on{transform:translateY(0)}
 .toast.alert{background:var(--acc); color:var(--black)}
 
 @media (min-width:860px){
@@ -651,6 +666,11 @@ body::before{
   #rmTable .p1 .rmh, #rmTable .p3 .rmh{flex-wrap:wrap}
   #rmTable .p1 .rmml, #rmTable .p3 .rmml{flex-wrap:wrap; margin-left:0; width:100%}
   #rmTable .rmd{min-height:0}
+  #rmTip .tx{font-size:clamp(12px,.85vw,17px)} #rmTip .tx small{font-size:clamp(10px,.66vw,14px)} #rmTip .tk{font-size:clamp(9px,.6vw,12px)}
+  #rmCtl.flow{flex-basis:clamp(96px,11vh,150px); height:clamp(96px,11vh,150px)} #rmCtl.flow #rmTip .tx{max-height:none}
+  #rmActs button{font-size:clamp(11px,.8vw,16px)}
+  #rmTable .rmh b{font-size:clamp(11px,.85vw,17px)} #rmTable .rmh>i{font-size:clamp(8.5px,.62vw,12px)}
+  .rmmid i{font-size:clamp(10px,.7vw,14px)} .rmmid b{font-size:clamp(12px,.95vw,20px)}
   #rmTip{justify-content:center}
   #rmTip .tx{flex:0 1 760px}
   #rmLeg{margin-top:8px}
@@ -1424,7 +1444,7 @@ const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+":"+String(s%
 function startTimer(){ if(timerId) return; startedAt=Date.now();
   timerId=setInterval(()=>$("hTime").textContent=fmt(Date.now()-startedAt),500); }
 function stopTimer(){ if(timerId){clearInterval(timerId);timerId=null;} }
-let tT; function toast(m,alert){ toastEl.textContent=m;
+let tT; function toast(m,alert){ toastEl.textContent=m; toastEl.classList.toggle("top",curGame==="rm");
   toastEl.classList.toggle("alert",!!alert); toastEl.classList.add("on");
   clearTimeout(tT); tT=setTimeout(()=>toastEl.classList.remove("on"),1800); }
 
@@ -1860,7 +1880,8 @@ function startGame(g){
   if(g==="sol") newGame();
   if(g==="mah"){ mahReady=true; mahNew(); }
   if(g==="car"){ carReady=true; carNew(cForm); }
-  if(g==="rm"){ rmNew(true);
+  if(g==="rm"){ const RA=$("rmApp"); RA.style.visibility="hidden"; rmNew(true);
+    requestAnimationFrame(()=>{ rmRender(); requestAnimationFrame(()=>{ rmRender(); RA.style.visibility=""; }); });
     let seen=false; try{ seen=localStorage.getItem("rmSeen")==="1"; localStorage.setItem("rmSeen","1"); }catch(e){}
     if(!seen) setTimeout(()=>openOv($("rmRules")),300); }
   renderTurns();
@@ -3104,6 +3125,25 @@ function rmBestDiscard(p){
   }
   return best;
 }
+/* ---- pravděpodobnosti pro rádce ---- */
+/* které dlaždice tě posunou blíž (c = 13 dlaždic v ruce) a kolik jich ještě nikdo neviděl */
+function rmUk(c,nm,seen){
+  const s=rmShanten(c,nm), kinds=[]; let live=0;
+  for(let x=0;x<34;x++){ const left=4-seen[x]; if(left<=0) continue;
+    c[x]++; if(rmShanten(c,nm)<s){ kinds.push(x); live+=left; } c[x]--; }
+  return {s,kinds,live};
+}
+/* nejlepší odhoz podle čisté rychlosti (pro srovnání s doporučením) */
+function rmFastest(c,nm,seen){
+  let b=null;
+  for(let d=0;d<34;d++){ if(!c[d]) continue; c[d]--; const u=rmUk(c,nm,seen); c[d]++;
+    if(!b||u.s<b.s||(u.s===b.s&&u.live>b.live)) b=Object.assign({d},u); }
+  return b;
+}
+const rmPct=x=>x<.01&&x>0?"<1":String(Math.round(x*100));
+/* šance, že z U neviděných dlaždic s M „dobrými“ lízneš aspoň jednu během D líznutí */
+function rmPdraw(M,U,D){ if(M<=0||U<=0||D<=0) return 0; let q=1; for(let i=0;i<D;i++){ if(U-i<=0) break; q*=Math.max(0,(U-M-i))/(U-i); } return 1-q; }
+const rmNum=(n,a,b,c)=>n===1?a:n>1&&n<5?b:c;
 function rmChows(c,k){
   const o=[]; if(k>=27) return o; const n=k%9;
   if(n>=2&&c[k-2]&&c[k-1]) o.push([k-2,k-1]);
@@ -3214,7 +3254,16 @@ function rmAdvice(){
     const why = !rec ? (rmMinFan>0&&!nm&&rm.opts.some(o=>o.t!=="win")?"NEVZAL BYCH — PŘIŠEL BYS O BONUS ZA SKRYTOU RUKU A NEMĚL BYS NA MINIMUM "+rmMinFan+" "+(rmMinFan===1?"FAN":"FANY")+". ŤUKNI NA DÁL.":"NEVZAL BYCH — NEPŘIBLÍŽÍ TĚ TO K VÝHŘE. ŤUKNI NA DÁL.")
       : rec.t==="win" ? "TOUHLE DLAŽDICÍ VYHRÁVÁŠ! ŤUKNI NA MAHJONG."
       : "VZAL BYCH — "+({pung:"MÁŠ DVĚ STEJNÉ, BUDE TROJICE.",kong:"MÁŠ TŘI STEJNÉ, BUDE ČTVEŘICE.",chow:"DOPLNÍ TI POSTUPKU."})[rec.t];
-    return {you:true, tag:"ROZHODUJEŠ TY", html:by+" ODHODIL "+rmT(k,22)+" A MŮŽEŠ SI HO VZÍT.<small>"+why+"</small>", recBtn:ri<0?"pass":String(ri)};
+    let pr="";
+    if(!rec||rec.t!=="win"){
+      const seen=rmSeen(0), U=136-seen.reduce((a,x)=>a+x,0), c0=rmCnt(rm.hands[0]), now=rmUk(c0,nm,seen);
+      pr="BEZ BRANÍ: CHYBÍ TI "+(now.s+1)+" "+rmNum(now.s+1,"DLAŽDICE","DLAŽDICE","DLAŽDIC")+", POSUNE TĚ "+now.live+" DLAŽDIC ("+rmPct(now.live/U)+" % NA LÍZNUTÍ).";
+      const o=rec||rm.opts.find(x=>x.t!=="win");
+      if(o){ const use=o.t==="pung"?[k,k]:o.t==="kong"?[k,k,k]:o.use; use.forEach(x=>c0[x]--);
+        const f=rmFastest(c0,nm+1,seen); use.forEach(x=>c0[x]++);
+        if(f) pr+=" S "+({pung:"PUNGEM",kong:"KONGEM",chow:"CHOWEM"})[o.t]+": CHYBÍ "+(f.s+1)+", POSUNE TĚ "+f.live+" ("+rmPct(f.live/U)+" %)"+(nm?"":" — ALE PŘIJDEŠ O SKRYTOU RUKU")+"."; }
+    }
+    return {you:true, tag:"ROZHODUJEŠ TY", html:by+" ODHODIL "+rmT(k,22)+" A MŮŽEŠ SI HO VZÍT.<small>"+why+(pr?"<br>"+pr:"")+"</small>", recBtn:ri<0?"pass":String(ri)};
   }
   if(rm.phase==="discard"&&rm.turn===0){
     const h=rm.hands[0];
@@ -3224,6 +3273,19 @@ function rmAdvice(){
     if(!rm.advC||rm.advC.key!==key) rm.advC={key,b:rmBestDiscard(0)};
     const b=rm.advC.b, idx=h.lastIndexOf(b.d);
     const h2=h.slice(); h2.splice(idx,1);
+    let prob=rm.advC.prob;
+    if(prob===undefined){
+    const seen=rmSeen(0), U=136-seen.reduce((a,x)=>a+x,0), D=Math.ceil(rm.wall.length/4);
+    const c3=rmCnt(h2), u=rmUk(c3,nm,seen);
+    if(u.s===0) prob="PROČ: PO ODHOZU ČEKÁŠ NA "+u.kinds.map(x=>rmT(x,18)).join("")+" — VE HŘE JE JEŠTĚ "+u.live+" "+rmNum(u.live,"KUS","KUSY","KUSŮ")+
+      " ZE "+U+" NEVIDĚNÝCH. ŠANCE, ŽE JI LÍZNEŠ HNED: "+rmPct(u.live/U)+" %, SÁM DO KONCE KOLA (~"+D+" "+rmNum(D,"LÍZNUTÍ","LÍZNUTÍ","LÍZNUTÍ")+"): "+rmPct(rmPdraw(u.live,U,D))+" %. MŮŽE TI JI TAKY ODHODIT SOUPEŘ.";
+    else prob="PROČ: PO ODHOZU TĚ POSUNE "+u.live+" Z "+U+" NEVIDĚNÝCH DLAŽDIC ("+u.kinds.length+" "+rmNum(u.kinds.length,"DRUH","DRUHY","DRUHŮ")+") — ŠANCE "+rmPct(u.live/U)+" %, ŽE TĚ POSUNE HNED PŘÍŠTÍ LÍZNUTÍ.";
+    const cAll=rmCnt(h), fst=rmFastest(cAll,nm,seen);
+    if(fst&&fst.d!==b.d){
+      if(fst.s<u.s||fst.live>u.live) prob+=" RYCHLEJŠÍ BY BYLO ODHODIT "+rmT(fst.d,18)+" ("+fst.live+" DLAŽDIC, "+rmPct(fst.live/U)+" %), ALE TAK BY RUKA MĚLA MENŠÍ HODNOTU.";
+      else prob+=" STEJNĚ DOBRÉ JE ODHODIT "+rmT(fst.d,18)+".";
+    }
+    rm.advC.prob=prob; }
     let line;
     if(b.s===0){ const w=rmWaits(h2,nm);
       line="PO ODHOZU ČEKÁŠ NA VÝHRU: "+w.map(x=>rmT(x,18)).join("")+" — STAČÍ JEDNA Z NICH."; }
@@ -3232,7 +3294,7 @@ function rmAdvice(){
     if(plan.length) line+=" "+plan.join(" · ")+".";
     if(rmMinFan>0) line+=" RUKA ZATÍM ZA ~"+pot+" "+(pot===1?"FAN":pot>1&&pot<5?"FANY":"FANŮ")+" (MINIMUM "+rmMinFan+").";
     if(short>=0) line="MÁŠ SLOŽENO, ALE JEN ZA "+short+" "+(short===1?"FAN":short>1&&short<5?"FANY":"FANŮ")+" — MINIMUM JE "+rmMinFan+", TAKŽE TÍM VYHRÁT NEJDE. HRAJ DÁL. "+line;
-    return {you:true, tag:"TVŮJ TAH", html:"ODHOĎ "+rmT(b.d,22)+" — ŤUKNI NA NI DVAKRÁT.<small>"+line+"</small>", recTile:idx};
+    return {you:true, tag:"TVŮJ TAH", html:"ODHOĎ "+rmT(b.d,22)+" — ŤUKNI NA NI DVAKRÁT.<small>"+prob+"<br>"+line+"</small>", recTile:idx};
   }
   if(rm.phase==="over") return {tag:"KONEC", html:"KOLO SKONČILO."};
   const who=rm.turn===0?"TY":RNAME[rm.turn];
@@ -3244,7 +3306,7 @@ function rmAdvice(){
 let rmTrad=true;
 try{ rmTrad = localStorage.getItem("rmTrad")!=="0"; }catch(e){}
 const RM_CN=["一","二","三","四","五","六","七","八","九"], RM_WIND={S:"北",J:"南",V:"東",Z:"西"};
-const RM_CJK='font-family="PingFang SC,Hiragino Sans GB,Noto Serif CJK SC,Noto Sans CJK SC,Songti SC,serif"';
+const RM_CJK='font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Microsoft JhengHei,Noto Sans CJK SC,Noto Serif CJK SC,SimHei,Songti SC,sans-serif"';
 const RM_DOTS={1:[[15,20,10.5]],2:[[15,11,6],[15,29,6]],3:[[8,8.5,5],[15,20,5],[22,31.5,5]],
   4:[[9,12,5.5],[21,12,5.5],[9,28,5.5],[21,28,5.5]],
   5:[[8.5,9,5],[21.5,9,5],[15,20,5],[8.5,31,5],[21.5,31,5]],
@@ -3339,16 +3401,24 @@ function rmRender(){
   /* velikost odhozených dlaždic: co největší, aby se na stůl vešlo celé kolo (až 22 odhozů na hráče);
      počítá se jen z rozměru stolu, takže se během hry nemění */
   const TB=$("rmTable"), W0=TB.clientWidth||innerWidth, H0=TB.clientHeight||400, MAXD=22, th=t=>Math.round(t*1.34)+6;
-  const fit=f=>{ for(let t=46;t>=16;t--){ const r=f(t); if(r) return Object.assign({t},r); } return Object.assign({t:16},f(16,1)); };
+  const fit=(f,mx)=>{ for(let t=mx||46;t>=16;t--){ const r=f(t); if(r) return Object.assign({t},r); } return Object.assign({t:16},f(16,1)); };
   TB.style.cssText="";
   if(L==="desk"||L==="seznam"){
-    let dz=34, dr=26;
+    let dz=34, dr=26, mz=20, MIDD=90;
+    if(L==="desk"){                      /* počítač: dlaždice rostou s oknem, aby se vešlo celé kolo a nezbývalo prázdno */
+      const z=fit((t,force)=>{ const sideW=4*(t+2)+28, cW=W0-2*sideW-40, n=Math.max(1,Math.floor((cW-28)/(t+2))),
+          rowH=46+Math.ceil(MAXD/n)*th(t)+14, sideH=48+Math.ceil(MAXD/4)*th(t)+Math.round(t*1.2)+20, midMin=Math.round(t*1.6)+40;
+          return (force||(cW>=W0*.3&&2*rowH+midMin+40<=H0&&sideH<=H0-20))?{sideW,rowH}:null; },84);
+      dz=dr=z.t; mz=Math.max(18,Math.round(z.t*.62));
+      TB.style.cssText="grid-template-columns:"+z.sideW+"px minmax(0,1fr) "+z.sideW+"px;grid-template-rows:"+z.rowH+"px minmax(0,1fr) "+z.rowH+"px";
+      MIDD=Math.round(Math.min(160,z.t*2.2));
+    }
     if(L==="seznam"){ const z=fit((t,force)=>{ const n=Math.max(1,Math.floor((W0-18)/(t+2))), h=34+Math.ceil(MAXD/n)*th(t)+8;
         return (force||4*h<=H0)?{}:null; }); dz=dr=z.t; }
     const blk=p=>'<div class="rmp p'+p+on(p)+'"><div class="rmh"><b>'+RNAME[p]+'</b><i>'+WN[rmWind(p)]+(p===rm.dealer?" · ROZDÁVÁ":"")+'</i>'+
-        (p?'<span class="rmbk">'+"<i></i>".repeat(rm.hands[p].length)+'</span>':"")+'<span class="rmml">'+mld(p,20)+'</span></div>'+
+        (p?'<span class="rmbk">'+"<i></i>".repeat(rm.hands[p].length)+'</span>':"")+'<span class="rmml">'+mld(p,mz)+'</span></div>'+
         '<div class="rmd">'+dsc(p,L==="desk"&&(p===1||p===3)?dz:dr)+'</div></div>';
-    html=blk(1)+blk(2)+blk(3)+blk(0)+(L==="desk"?midH(90):"");
+    html=blk(1)+blk(2)+blk(3)+blk(0)+(L==="desk"?midH(MIDD):"");
   } else if(L==="stul"){
     const MID=74;
     const z=fit((t,force)=>{ const sideW=3*t+4+18, cW=W0-2*sideW-24, n=Math.max(1,Math.floor((cW-18)/(t+2))),
@@ -3374,7 +3444,7 @@ function rmRender(){
   const mm=document.querySelector("#rmTable .rmmid");
   if(mm&&mm.offsetParent&&L!=="kompas"){ const t=mm.querySelector(".mt"), avail=mm.clientHeight-84;
     mm.classList.toggle("tight",L==="stul"||avail<70);
-    if(t){ const w=Math.max(24,Math.min(L==="stul"?46:90,Math.floor((L==="stul"?mm.clientHeight-30:mm.classList.contains("tight")?mm.clientHeight-14:avail)/1.34))); t.style.setProperty("--w",w+"px"); } }
+    if(t){ const w=Math.max(24,Math.min(L==="stul"?46:L==="desk"?160:90,Math.floor((L==="stul"?mm.clientHeight-30:mm.classList.contains("tight")?mm.clientHeight-14:avail)/1.34))); t.style.setProperty("--w",w+"px"); } }
   if(mm&&L==="kompas"){ const t=mm.querySelector(".mt"); if(t) t.style.setProperty("--w",Math.max(30,Math.min(52,Math.floor((mm.clientHeight-16)/1.34)))+"px"); }
   const adv0=rmAdvice(), tip=$("rmTip"), dk=rmDecKey();
   const showAdv=rmAdv||(rm.hintKey&&rm.hintKey===dk);
@@ -3406,7 +3476,7 @@ function rmRender(){
   /* PEVNÁ velikost dlaždic podle šířky displeje (počítá s nejhorším případem 14 dlaždic),
      aby se nic neposouvalo, když se ruka mění */
   const hw1=Math.floor((W-14*4-6)/14.2);
-  const two=hw1<40, hw=two?Math.min(56,Math.floor((W-46)/8)):Math.min(innerWidth>=860?(innerHeight<820?54:66):58,hw1);
+  const two=hw1<40, hw=two?Math.min(56,Math.floor((W-46)/8)):Math.min(innerWidth>=860?Math.max(54,Math.min(100,Math.round(innerHeight*.085))):58,hw1);
   const tiles=gs=>gs.reduce((a,g)=>a+g.ix.length,0);
   let rows=[G];
   if(two&&G.length>1){                      /* dvě řady: rozdělení s nejmenší delší řadou */
