@@ -437,6 +437,8 @@ body::before{
 #rmTop .c-ps i{white-space:nowrap; overflow:hidden; text-overflow:clip}
 #rmTop .c-ps b{font-variant-numeric:tabular-nums; white-space:nowrap; letter-spacing:-.02em}
 #rmTop .c-met{flex:0 0 54px; min-width:0; padding-left:8px; padding-right:4px}
+#rmTop .c-met.solo{flex:1 1 0}
+#rmTop .c-met.solo b{font-size:26px}
 .rmp{border-bottom:3px solid var(--line); padding:6px 8px 7px; background:rgba(0,0,0,.28)}
 .rmp.on{background:var(--deep); box-shadow:inset 5px 0 0 var(--acc)}
 .rmmid{grid-area:mid; flex-direction:column; align-items:center; justify-content:center; gap:10px;
@@ -3531,8 +3533,9 @@ function rmRender(){
   if(!rm) return;
   const live=rm.phase!=="over";
   const act = rm.phase==="claim" ? 0 : rm.turn;
-  $("rmTop").innerHTML=[0,1,2,3].map(p=>'<div class="cell c-ps'+(live&&act===p?" on":"")+'"><i>'+(innerWidth>=860?RSHORT[p]:p?"·ABC"[p]:"TY")+' · '+rmWind(p)+
-    '</i><b style="font-size:'+rmScoreFs(rmScores[p])+'px">'+rmScores[p]+'</b></div>').join("")+'<div class="cell c-met"><i>ZEĎ</i><b>'+rm.wall.length+'</b></div>';
+  const topP=innerWidth>=860?[0,1,2,3]:[0];
+  $("rmTop").innerHTML=topP.map(p=>'<div class="cell c-ps'+(live&&act===p?" on":"")+'"><i>'+(innerWidth>=860?RSHORT[p]:p?"·ABC"[p]:"TY")+' · '+rmWind(p)+
+    '</i><b style="font-size:'+(topP.length===1?26:rmScoreFs(rmScores[p]))+'px">'+rmScores[p]+'</b></div>').join("")+'<div class="cell c-met'+(topP.length===1?' solo':'')+'"><i>ZEĎ</i><b>'+rm.wall.length+'</b></div>';
   const L=innerWidth>=860?"desk":rmLay; $("rmApp").dataset.lay=L;
   const WN={V:"VÝCHOD",J:"JIH",Z:"ZÁPAD",S:"SEVER"};
   const isLast=(p,i)=>rm.last&&rm.last.by===p&&i===rm.disc[p].length-1;
@@ -3646,7 +3649,7 @@ function rmRender(){
   /* PEVNÁ velikost dlaždic podle šířky displeje (počítá s nejhorším případem 14 dlaždic),
      aby se nic neposouvalo, když se ruka mění */
   const hw1=Math.floor((W-14*4-6)/14.2);
-  const two=hw1<40, hw=two?Math.min(56,Math.floor((W-46)/8)):Math.min(innerWidth>=860?Math.max(54,Math.min(100,Math.round(innerHeight*.085))):58,hw1);
+  const two=hw1<40, hw=two?Math.min(62,Math.floor((W-40)/7)-2):Math.min(innerWidth>=860?Math.max(54,Math.min(100,Math.round(innerHeight*.085))):58,hw1);
   const tiles=gs=>gs.reduce((a,g)=>a+g.ix.length,0);
   let rows=[G];
   if(two&&G.length>1){                      /* dvě řady: rozdělení s nejmenší delší řadou */
@@ -3654,6 +3657,14 @@ function rmRender(){
     for(let c=1;c<G.length;c++){ const r=[G.slice(0,c),G.slice(c)], m=Math.max(tiles(r[0]),tiles(r[1]))*100+Math.abs(tiles(r[0])-tiles(r[1]));
       if(!best||m<best.m) best={m,r}; }
     rows=best.r;
+    /* větší dlaždice: do řady se vejde jen 7 — když to po skupinkách nejde, rozdělí se skupinka */
+    if(Math.max(tiles(rows[0]),tiles(rows[1]))>7){
+      const n=tiles(G), cut=Math.ceil(n/2), r0=[], r1=[]; let c=0;
+      for(const g of G){ if(c>=cut) r1.push(g); else if(c+g.ix.length<=cut) r0.push(g);
+        else { const k=cut-c; r0.push({t:g.t,ix:g.ix.slice(0,k)}); r1.push({t:g.t,ix:g.ix.slice(k)}); }
+        c+=g.ix.length; }
+      rows=[r0,r1];
+    }
   }
   const rowH=Math.round(hw*1.34)+6, nR=two?2:1;
   const HE=$("rmHand"), rg=rmCast?26:12; HE.style.height=(nR*rowH+(nR-1)*rg)+"px"; HE.style.gap=rg+"px";
