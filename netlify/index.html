@@ -157,6 +157,9 @@ body::before{
 .slot.hot{border-color:var(--bone); background:var(--bone)}
 .slot.hot::before{opacity:0}
 .slot.hint{border-color:var(--acc); border-width:6px}
+.card.kcur{outline:4px solid var(--acc); outline-offset:2px}
+.slot.kcur{border-color:var(--acc); border-width:6px}
+.card.ksel{box-shadow:0 0 0 4px var(--acc), 0 10px 24px rgba(0,0,0,.5); filter:brightness(1.06)}
 .slot.from{border-color:var(--acc)}
 .slot .sm{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); opacity:.85}
 .slot .kk{font-weight:900; font-size:calc(var(--cw)*.4); color:var(--slot); line-height:1; letter-spacing:-.08em}
@@ -1680,6 +1683,74 @@ board.addEventListener("dblclick",e=>{
   const c=e.target.closest(".card"); if(!c||finished) return;
   const l=locate(+c.dataset.id); if(l&&grabbable(l.key,l.n)) autoMove(l.key,l.n);
 });
+
+/* ---------- ovládání klávesnicí: šipky, Enter, Esc ---------- */
+let sk={key:"t0",n:-1}, skSel=null, skOn=false, skTip=false;
+const skTop=()=>["stock","waste"].concat(kapsa?["free"]:[]).concat(FND);
+const skCol=k=>k==="stock"?0:k==="waste"?1:k==="free"?2:k[0]==="f"?3+(+k[1]):+k[1];
+function skFix(){                                  /* kurzor vždy na platném místě */
+  const p=piles[sk.key]; if(!p){ sk={key:"t0",n:-1}; return skFix(); }
+  if(sk.key[0]==="t"){ if(!p.length) sk.n=-1;
+    else { const first=p.findIndex(id=>cards[id].up); sk.n=Math.max(first<0?p.length-1:first,Math.min(sk.n<0?p.length-1:sk.n,p.length-1)); } }
+  else sk.n=p.length-1;
+  if(skSel&&(!piles[skSel.from]||skSel.n>=piles[skSel.from].length)) skSel=null;
+}
+function skPaint(){
+  board.querySelectorAll(".kcur,.ksel").forEach(e=>e.classList.remove("kcur","ksel"));
+  if(!skOn||curGame!=="sol") return;
+  skFix();
+  const p=piles[sk.key], el=sk.n>=0&&p.length?els[p[sk.n]]:slots[sk.key];
+  if(el) el.classList.add("kcur");
+  if(skSel) piles[skSel.from].slice(skSel.n).forEach(id=>els[id].classList.add("ksel"));
+}
+{ const _lay=layout; layout=function(i){ _lay(i); skPaint(); }; }
+function skCan(to){
+  const ids=piles[skSel.from].slice(skSel.n), h=ids[0];
+  if(to===skSel.from) return false;
+  if(to[0]==="t") return canTab(h,to);
+  if(ids.length!==1) return false;
+  if(to[0]==="f") return canFnd(h,to);
+  if(to==="free") return skSel.from!=="free"&&canFree();
+  return false;
+}
+window.addEventListener("keydown",e=>{
+  if(curGame!=="sol"||e.ctrlKey||e.metaKey||e.altKey) return;
+  const k=e.key;
+  if(document.querySelector(".overlay.on")) return;
+  if(k==="Escape"&&skSel){ e.preventDefault(); e.stopImmediatePropagation(); skSel=null; skPaint(); return; }
+  if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Enter"].includes(k)) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  if(finished||autoRunning) return;
+  if(!skOn){ skOn=true; if(!skTip){ skTip=true; toast("ŠIPKY POHYB · ENTER VZÍT / POLOŽIT · 2× ENTER SÁM KAM PATŘÍ · MEZERNÍK LÍZNOUT · ESC ZRUŠIT"); } skPaint(); if(k!=="Enter") return; }
+  skFix();
+  const top=sk.key[0]!=="t", row=top?skTop():TAB;
+  if(k==="ArrowLeft"||k==="ArrowRight"){
+    let i=row.indexOf(sk.key); if(i<0) i=0;
+    i=Math.max(0,Math.min(row.length-1,i+(k==="ArrowRight"?1:-1)));
+    sk={key:row[i],n:-1}; sDraw(); skPaint(); return; }
+  if(k==="ArrowUp"){
+    const p=piles[sk.key];
+    if(!top&&!skSel&&sk.n>0&&cards[p[sk.n-1]].up){ sk.n--; sDraw(); skPaint(); return; }
+    if(!top){ const c=skCol(sk.key), tr=skTop(); let best=tr[0], bd=99;
+      tr.forEach(t=>{ const d=Math.abs(skCol(t)-c); if(d<bd){ bd=d; best=t; } }); sk={key:best,n:-1}; sDraw(); skPaint(); }
+    return; }
+  if(k==="ArrowDown"){
+    if(top){ sk={key:TAB[Math.min(6,skCol(sk.key))],n:-1}; sDraw(); skPaint(); return; }
+    const p=piles[sk.key]; if(!skSel&&sk.n>=0&&sk.n<p.length-1){ sk.n++; sDraw(); skPaint(); }
+    return; }
+  /* Enter */
+  if(sk.key==="stock"){ skSel=null; draw(); skPaint(); return; }
+  if(sk.key==="free"&&!kapsa){ askKapsa(); return; }
+  if(!skSel){
+    if(sk.n>=0&&grabbable(sk.key,sk.n)){ skSel={from:sk.key,n:sk.n}; sDraw(); skPaint(); }
+    else { sNo(); }
+    return; }
+  if(sk.key===skSel.from&&sk.n===skSel.n){ const d=skSel; skSel=null;      /* druhý Enter na stejné kartě: sama kam patří */
+    if(!autoMove(d.from,d.n)){ sNo(); skPaint(); } return; }
+  if(skCan(sk.key)){ const d=skSel; skSel=null; move(d.from,d.n,sk.key); sk.n=-1; skPaint(); }
+  else { sNo(); toast("SEM TO NEJDE",1); }
+},true);
+board.addEventListener("pointerdown",()=>{ skOn=false; skSel=null; skPaint(); },true);
 
 /* ---------- cash or card ---------- */
 let kapsaAsk=0;
