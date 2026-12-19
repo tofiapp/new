@@ -481,7 +481,9 @@ body::before{
 .rmseg button:first-child{margin-left:0}
 .rmseg button.on{background:var(--bone); color:var(--black)}
 .mt.kf{outline:3px solid var(--acc); outline-offset:2px}
-.rmacts button.kf{outline:4px solid var(--acc); outline-offset:-7px}
+.rmacts button.kf{outline:none; box-shadow:inset 0 0 0 4px var(--black), inset 0 0 0 8px var(--bone), inset 0 0 0 11px var(--black); position:relative}
+.rmacts button.kf::before, .rmacts button.kf::after{position:absolute; top:50%; transform:translateY(-50%); font-size:14px; line-height:1}
+.rmacts button.kf::before{content:"▶"; left:18px} .rmacts button.kf::after{content:"◀"; right:18px}
 .rmacts button.picked{box-shadow:inset 0 0 0 4px var(--bone)}
 .rmacts button.picked::before{content:"TVOJE VOLBA"; display:block; font-size:8px; letter-spacing:.16em; opacity:.8; margin-bottom:2px}
 .rmmid.tight{flex-direction:row; gap:14px} .rmmid.tight i:last-child{display:none}
@@ -3680,9 +3682,12 @@ function rmRender(){
       "";
   }
   A.innerHTML=a;
-  if(rmKbd){ const bs=[...A.querySelectorAll("button")];
-    if(bs.length){ if(rmAF<0||rmAF>=bs.length){ const r=bs.findIndex(b=>b.classList.contains("rec")); rmAF=r>=0?r:bs.length-1; }
+  const kbdUI=rmKbd||(innerWidth>=860&&matchMedia("(hover:hover)").matches);
+  if(kbdUI){ const bs=[...A.querySelectorAll("button")];
+    if(bs.length){ if(rmAF<0||rmAF>=bs.length){ const w=bs.findIndex(b=>b.classList.contains("win")), r=bs.findIndex(b=>b.classList.contains("rec"));
+        rmAF=w>=0?w:r>=0?r:bs.length-1; }
       if(rm.phase==="claim") rmZone="acts";
+      const dk2=rmDecKey(); if(rm.phase==="discard"&&bs.some(b=>b.classList.contains("win"))&&rm.tsumoKey!==dk2){ rm.tsumoKey=dk2; rmZone="acts"; }
       if(rmZone==="acts") bs[rmAF].classList.add("kf"); }
     else { rmAF=-1; rmZone="hand"; } }
   const hasB=a.indexOf("<button")>=0, C=$("rmCtl");
