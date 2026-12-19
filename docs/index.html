@@ -478,6 +478,8 @@ body::before{
   background:var(--black); color:var(--bone); border:3px solid var(--bone); margin-left:-3px}
 .rmseg button:first-child{margin-left:0}
 .rmseg button.on{background:var(--bone); color:var(--black)}
+.mt.kf{outline:3px solid var(--acc); outline-offset:2px}
+.rmacts button.kf{outline:4px solid var(--acc); outline-offset:-7px}
 .rmacts button.picked{box-shadow:inset 0 0 0 4px var(--bone)}
 .rmacts button.picked::before{content:"TVOJE VOLBA"; display:block; font-size:8px; letter-spacing:.16em; opacity:.8; margin-bottom:2px}
 .rmmid.tight{flex-direction:row; gap:14px} .rmmid.tight i:last-child{display:none}
@@ -995,7 +997,7 @@ body::before{
   <div class="opt" style="cursor:default"><span class="code">2</span><span class="tx">CO SKLÁDÁŠ<small>CELÁ RUKA = 4 SKUPINKY + 1 PÁR (DVĚ STEJNÉ). SKUPINKA JE BUĎ TROJICE STEJNÝCH (TŘIKRÁT 7 BAMBUSŮ), NEBO POSTUPKA TŘÍ ČÍSEL Z JEDNÉ BARVY (3-4-5 KRUHŮ). VĚTRY A DRACI TVOŘÍ JEN TROJICE.</small></span></div>
   <div class="opt" style="cursor:default"><span class="code">3</span><span class="tx">CO JE NA DLAŽDICÍCH<small>TŘI BARVY ČÍSEL 1–9: KRUHY (KOLEČKA), BAMBUSY (TYČKY, JEDNIČKA JE PTÁK) A ZNAKY (ČÍNSKÉ ČÍSLO NAD ČERVENÝM 萬). ČÍSLO JE I MALÉ V ROHU. VĚTRY: 東 VÝCHOD, 南 JIH, 西 ZÁPAD, 北 SEVER. DRACI: 中 ČERVENÝ, 發 ZELENÝ, PRÁZDNÝ RÁMEČEK BÍLÝ. ČÁRY POD TVOU RUKOU: BAREVNÁ = HOTOVÁ SADA, BÍLÁ = PÁR, ČÁRKOVANÁ = ROZDĚLANÁ.</small></span></div>
   <div class="opt" style="cursor:default"><span class="code">4</span><span class="tx">BRANÍ CIZÍ DLAŽDICE<small>KDYŽ NĚKDO ODHODÍ DLAŽDICI, KTERÁ TI DOPLNÍ SKUPINKU, MŮŽEŠ SI JI VZÍT: PUNG = TROJICE, KONG = ČTVEŘICE, CHOW = POSTUPKA (JEN OD HRÁČE PŘED TEBOU). TA SKUPINKA PAK LEŽÍ VYLOŽENÁ A UŽ SE NEMĚNÍ. KDYŽ NECHCEŠ, DÁŠ DÁL.</small></span></div>
-  <div class="opt" style="cursor:default"><span class="code">5</span><span class="tx">RÁDCE A NÁPOVĚDA<small>ZAPNUTÝ RÁDCE TI V PRUHU NAD RUKOU RADÍ KAŽDÝ TAH: DOPORUČENÁ DLAŽDICE MÁ RÁMEČEK, DOPORUČENÉ TLAČÍTKO JE ZVÝRAZNĚNÉ. KDYŽ HO VYPNEŠ, MÁŠ JEDNU NÁPOVĚDU ZA KOLO — ČTVEREČEK ? NAHOŘE TI PORADÍ S JEDNÍM TAHEM. VŠE OSTATNÍ NAJDEŠ V MENU VPRAVO NAHOŘE.</small></span></div>
+  <div class="opt" style="cursor:default"><span class="code">5</span><span class="tx">RÁDCE A NÁPOVĚDA<small>ZAPNUTÝ RÁDCE TI V PRUHU NAD RUKOU RADÍ KAŽDÝ TAH: DOPORUČENÁ DLAŽDICE MÁ RÁMEČEK, DOPORUČENÉ TLAČÍTKO JE ZVÝRAZNĚNÉ. KDYŽ HO VYPNEŠ, MÁŠ JEDNU NÁPOVĚDU ZA KOLO — ČTVEREČEK ? NAHOŘE TI PORADÍ S JEDNÍM TAHEM. VŠE OSTATNÍ NAJDEŠ V MENU VPRAVO NAHOŘE. NA POČÍTAČI: ← → VÝBĚR, ENTER ODHODIT/POTVRDIT, ↑ ↓ MEZI RUKOU A TLAČÍTKY, H NÁPOVĚDA, ESC MENU.</small></span></div>
   <div class="opt" style="cursor:default"><span class="code">6</span><span class="tx">BODY<small>ZÁKLAD 10 BODŮ, KAŽDÝ BONUS ZDVOJNÁSOBUJE: LÍZNUTÁ VÝHERNÍ DLAŽDICE, NIC NEVYLOŽENO, TROJICE DRAKŮ, SVŮJ VÍTR, VŠECHNO V JEDNÉ BARVĚ A DALŠÍ.</small></span></div>
   <div class="spacer"></div>
   <button class="opt" data-close><span class="code">OK</span><span class="tx">JDEME HRÁT</span></button>
@@ -3448,6 +3450,7 @@ function rmT(k,w,cls,attr){
 let rmLay="kompas";
 try{ rmLay=localStorage.getItem("rmLay")||"kompas"; }catch(e){}
 const RM_LAYS={stul:"MALÝ STŮL",kompas:"KOMPAS",seznam:"SEZNAM"};
+var rmKbd=false, rmKF=-1, rmAF=-1, rmZone="hand";      /* ovládání klávesnicí */
 function rmDecKey(){ return rm.phase+"|"+rm.turn+"|"+rm.wall.length+"|"+(rm.last?rm.last.by+":"+rm.last.k:"")+"|"+rm.hands[0].length+"|"+rm.melds[0].length; }
 /* skóre: pevná šířka buněk, delší čísla menším písmem — nic se nesmršťuje */
 function rmScoreFs(v){ const n=String(v).length, wide=innerWidth>=860; return wide?(n<=4?30:n===5?26:22):(n<=2?22:n===3?20:n===4?17:n===5?14:12); }
@@ -3533,13 +3536,14 @@ function rmRender(){
   if(adv0&&!showAdv){                       /* rádce vypnutý: jen co se děje, bez rady */
     const hl=rmQuiz?(rm.phase==="claim"?"CVIČENÍ: CO UDĚLÁŠ? ŤUKNI NA SVOU VOLBU — PAK ODKRYJU, CO BY UDĚLAL RÁDCE.":adv0.tag==="TVŮJ TAH"?"CVIČENÍ: NEJDŘÍV SE ROZHODNI SÁM — ŤUKNI NA DLAŽDICI. PAK ODKRYJU RADU.":"")
       :rm.hintNote===dk?"NÁPOVĚDA FUNGUJE, AŽ BUDEŠ NA TAHU.":(adv0.tag==="TVŮJ TAH"&&rmSel>=0)?"ŤUKNI NA NI ZNOVU = ODHODIT.":"";
+    const kh=innerWidth>=860?(rm.phase==="claim"?"KLÁVESY: ← → VOLBA · ENTER POTVRDIT":"KLÁVESY: ← → VÝBĚR DLAŽDICE · ENTER ODHODIT · H NÁPOVĚDA · ESC MENU"):"";
     let h0;
     if(rm.phase==="claim") h0=RNAME[rm.last.by]+" ODHODIL "+rmT(rm.last.k,22)+" — MŮŽEŠ SI HO VZÍT, NEBO DÁT DÁL.";
     else if(adv0.tag==="VÝHRA") h0="MÁŠ SLOŽENO!";
     else if(adv0.tag==="TVŮJ TAH") h0="ODHOĎ JEDNU DLAŽDICI — DVAKRÁT NA NI ŤUKNI.";
     else if(adv0.tag==="KONEC") h0="KOLO SKONČILO.";
     else h0=rm.turn===0?"ODHODIL JSI — AUTOMATY SE ROZHODUJÍ.":"HRAJE "+RNAME[rm.turn]+".";
-    adv={you:adv0.you, tag:adv0.tag, html:h0+(hl?"<small>"+hl+"</small>":"")};
+    adv={you:adv0.you, tag:adv0.tag, html:h0+(hl||kh?"<small>"+[hl,kh].filter(Boolean).join(" · ")+"</small>":"")};
   }
   if(quizRev&&adv0){                         /* CVIČENÍ: odkrytí rady a srovnání s tvou volbou */
     const why=(adv0.html.split("<small>")[1]||"").replace("</small>","");
@@ -3562,7 +3566,7 @@ function rmRender(){
   let hold=-1; if(rm.drawn>=0) hold=h.lastIndexOf(rm.drawn);
   const rest=idx.filter(i=>i!==hold).sort((a,b)=>h[a]-h[b]||a-b);
   const W=$("rmStage").clientWidth-10;
-  const cls=i=>(rmSel===i?" sel":"")+(showAdv&&adv&&adv.recTile===i?" adv":"");
+  const cls=i=>(rmSel===i?" sel":"")+(showAdv&&adv&&adv.recTile===i?" adv":"")+(rmKbd&&rmZone==="hand"&&(rmQuiz?rmKF:rmSel)===i?" kf":"");
   /* skupinky (hotové / rozdělané / samotné), líznutá dlaždice jako poslední samostatná */
   const G=rmGroups(rest.map(i=>h[i])).map(g=>({t:g.t,ix:g.p.map(n=>rest[n])}));
   if(hold>=0) G.push({t:"new",ix:[hold]});
@@ -3606,6 +3610,11 @@ function rmRender(){
       "";
   }
   A.innerHTML=a;
+  if(rmKbd){ const bs=[...A.querySelectorAll("button")];
+    if(bs.length){ if(rmAF<0||rmAF>=bs.length){ const r=bs.findIndex(b=>b.classList.contains("rec")); rmAF=r>=0?r:bs.length-1; }
+      if(rm.phase==="claim") rmZone="acts";
+      if(rmZone==="acts") bs[rmAF].classList.add("kf"); }
+    else { rmAF=-1; rmZone="hand"; } }
   const hasB=a.indexOf("<button")>=0, C=$("rmCtl");
   C.classList.toggle("act",hasB); C.classList.toggle("flow",rmAdv);
   C.classList.toggle("show",!rmAdv&&(hasB||hintOn||quizRev||rm.hintNote===dk));
@@ -3624,7 +3633,7 @@ function rmNew(reset){
 function rmDrawFor(p,fromBack){
   if(!rm.wall.length){ rmEnd(null); return; }
   const k=fromBack?rm.wall.shift():rm.wall.pop();
-  rm.hands[p].push(k); rm.turn=p; rm.drawn=p===0?k:-1; rm.phase="discard"; rm.last=null; rmSel=-1;
+  rm.hands[p].push(k); rm.turn=p; rm.drawn=p===0?k:-1; rm.phase="discard"; rm.last=null; rmSel=-1; rmKF=-1;
   rmRender();
   if(p!==0) rmTimer=setTimeout(()=>rmBotTurn(p),650);
 }
@@ -3700,10 +3709,56 @@ function rmEnd(w){
   rmRender();
   setTimeout(()=>{ if(curGame==="rm") openOv($("rmEnd")); },w?700:300);
 }
+/* ---- klávesnice: šipky, Enter, H, Esc ---- */
+window.addEventListener("keydown",e=>{
+  if(curGame!=="rm"||!rm||e.ctrlKey||e.metaKey||e.altKey) return;
+  const k=e.key, ovOn=document.querySelector(".overlay.on");
+  if(k==="Escape"){ e.preventDefault(); e.stopImmediatePropagation(); if(ovOn) closeOv(); else openOv($("rmMenu")); return; }
+  if($("rmEnd").classList.contains("on")){ if(k==="Enter"||k===" "){ e.preventDefault(); $("reNext").click(); } return; }
+  if(ovOn) return;
+  if(k==="h"||k==="H"){ e.preventDefault(); if(typeof rmHint==="function") rmHint(); return; }
+  if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Enter"," "].includes(k)) e.stopImmediatePropagation();
+  if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Enter"," "].includes(k)) return;
+  e.preventDefault(); rmKbd=true;
+  const bs=[...$("rmActs").querySelectorAll("button")];
+  const myTurn=rm.phase==="discard"&&rm.turn===0;
+  if(rm.phase==="claim") rmZone="acts";
+  if((k==="ArrowUp"||k==="ArrowDown")&&bs.length&&myTurn){
+    /* na mobilu se šipkami nahoru/dolů přechází mezi řadami ruky, jinak mezi rukou a tlačítky */
+    const rows=[...$("rmHand").querySelectorAll(".rmrow")];
+    if(rows.length<2||rmZone==="acts"){ rmZone=rmZone==="hand"?"acts":"hand"; rmRender(); return; } }
+  if(rmZone==="acts"&&bs.length){
+    if(k==="ArrowLeft") rmAF=(rmAF-1+bs.length)%bs.length;
+    else if(k==="ArrowRight") rmAF=(rmAF+1)%bs.length;
+    else if(k==="Enter"||k===" "){ const b=bs[Math.max(0,rmAF)]; rmAF=-1; b.click(); return; }
+    rmRender(); return;
+  }
+  if(!myTurn) return;
+  const tiles=[...$("rmHand").querySelectorAll(".mt[data-h]")], order=tiles.map(t=>+t.dataset.h);
+  let cur=rmQuiz?rmKF:rmSel, pos=order.indexOf(cur);
+  if(k==="ArrowLeft"||k==="ArrowRight"){
+    if(pos<0) pos=order.length-1; else pos=(pos+(k==="ArrowRight"?1:-1)+order.length)%order.length;
+    if(rmQuiz) rmKF=order[pos]; else rmSel=order[pos];
+    sDraw(); rmRender(); return; }
+  if(k==="ArrowUp"||k==="ArrowDown"){
+    if(pos<0) pos=order.length-1;
+    const r0=tiles[pos].getBoundingClientRect(), x=r0.left+r0.width/2;
+    let best=-1, bd=1e9;
+    tiles.forEach((t,i)=>{ const r=t.getBoundingClientRect(); if((k==="ArrowUp"?r.bottom<r0.top:r.top>r0.bottom)){ const d=Math.abs(r.left+r.width/2-x); if(d<bd){ bd=d; best=i; } } });
+    if(best>=0){ if(rmQuiz) rmKF=order[best]; else rmSel=order[best]; sDraw(); rmRender(); }
+    return; }
+  /* Enter: vybraná dlaždice -> odhodit (v CVIČENÍ nejdřív odkrýt radu, druhý Enter odhodí) */
+  const tgt=cur>=0?cur:order[order.length-1];
+  const el=$("rmHand").querySelector('.mt[data-h="'+tgt+'"]');
+  if(!el) return;
+  if(!rmQuiz&&rmSel!==tgt) rmSel=tgt;
+  el.click();
+},true);
+$("rmHand").addEventListener("pointerdown",()=>{ rmKbd=false; });
 $("rmHand").addEventListener("click",e=>{
   const el=e.target.closest(".mt"); if(!el||!rm||rm.turn!==0||rm.phase!=="discard") return;
   const i=+el.dataset.h;
-  if(rmSel===i){ rmDiscard(0,rm.hands[0][i]); }
+  if(rmSel===i){ rmKF=-1; rmDiscard(0,rm.hands[0][i]); }
   else { rmSel=i; sDraw();
     if(rmQuiz){ const dk=rmDecKey(); if(rm.quizSelKey!==dk){ rm.quizSelKey=dk; rmQ.n++; if(rmQuizOk(i).ok) rmQ.ok++; } }
     rmRender(); }
